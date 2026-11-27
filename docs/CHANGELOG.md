@@ -429,3 +429,4 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 
 ## 10.64
 - 게임 이름 통일: 한글 "먹이에서 마왕까지" · 영문 "From Prey to Demon Lord" (탭 제목·og 태그·타이틀 alt·세이브 오류 문구·빌드 스크립트 제목·README). 내부 세이브 키·파일명 규칙(hell survive v.N.NN)은 그대로.
+- 10.65 pixelfx(patch-gg/pixelfx, MIT) 스킬 이펙트 리워크: 받은 에셋 대신 pixelfx로 그려 구운 시트 `src/assets/pfx/pfx.webp`(LAZY, 템플릿 `PXL`·`pfx()`·`stepPfx`·`drawPfx`). 직접 그린 새 이펙트 2개(울부짖음 hs/howl · 광란 hs/berserk) + 라이브러리 이펙트 재색칠 12종. 적용: 지옥의 울부짖음·피의 갈취·광란·물의 주술·천공 강하 착지·천안 난무 타격·혈왕의 진·수호령 소환·잃어버린 머리·차지 샷 총구·삼두 연쇄 물기·반격의 갑주(몸을 감싸는 막, 지속)·맹독 대폭파·폭탄/용암 폭발·달팽이 기본 피격(옛 hit1~3 시트 대신). 그림이 아직 안 받아졌으면 옛 고리·파편으로 대신. 수치 변경 없음. 만들기 도구 `tools/pfx/`, 테스트 `tools/tests/pfx1065.py`(스크린샷)
