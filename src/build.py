@@ -163,10 +163,10 @@ ASSETS = {
     '__UIARL__': 'ui/arl.webp',
     '__UIARR__': 'ui/arr.webp',
     '__TITLE__': 'title/title.webp',
-    '__PFX__': 'pfx/pfx.webp', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
+    '__PFX__': 'pfx/pfx.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
 }
-def b64(p): return 'data:image/' + ('webp' if p.endswith('.webp') else 'png') + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
+def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
 SPLIT = '--split' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
 def url(p):   # 분리 배포: 내용 해시를 붙여 그림이 바뀌면 브라우저 캐시도 자동으로 새로 받는다
     h = hashlib.md5(open(os.path.join(HERE, 'assets', p), 'rb').read()).hexdigest()[:8]
@@ -175,6 +175,9 @@ s = open(os.path.join(HERE, 'game_template.html'), encoding='utf8').read()
 for k, p in ASSETS.items():
     assert s.count("'" + k + "'") == 1, k
     s = s.replace("'" + k + "'", "'" + (url(p) if SPLIT else b64(p)) + "'")
+if '--release' in sys.argv:   # v10.66 출시 빌드: 개발 흔적(패치노트·쿠폰·마왕전 체험) 숨김
+    assert s.count('const REL = false;') == 1
+    s = s.replace('const REL = false;', 'const REL = true;')
 if BRO:   # 보스 러시 전용 빌드: 플래그와 제목만 바꾼다
     assert s.count('const BRO = false;') == 1 and s.count('<title>먹이에서 마왕까지</title>') == 1
     s = s.replace('const BRO = false;', 'const BRO = true;').replace('<title>먹이에서 마왕까지</title>', '<title>먹이에서 마왕까지 — 보스 러시</title>')
