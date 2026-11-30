@@ -14600,7 +14600,7 @@ function chCardPick() {   // 무료 카드 고르기 (룰렛 · 잭팟 카드 ·
   chal.cardQ = Math.max(0, (chal.cardQ || 0) - 1);
   const items = rollCards(3, []).map(cardView);
   while (items.length < 3) items.push(items.length ? shardCard() : restCard());
-  openChoice('🃏 스킬 카드!  1장 고르기' + (chal.cardQ ? `  (남은 ${chal.cardQ}장)` : ''), items, u => { takeCard(u); state = 'play'; if (chal.cardQ > 0) { chCardPick(); return; } if (P.exp >= P.need) levelUp(); });
+  openChoice('스킬 카드  1장 고르기' + (chal.cardQ ? `  (남은 ${chal.cardQ}장)` : ''), items, u => { takeCard(u); state = 'play'; if (chal.cardQ > 0) { chCardPick(); return; } if (P.exp >= P.need) levelUp(); });
 }
 
 /* ---------- 영혼 조각 금화 · 스킬 카드 · 주사기 (챌린지 전리품) ---------- */
@@ -21436,6 +21436,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.69', '챌린지 보상 스킬 카드 선택 창 제목의 남은 이모지 제거'],
   ['v10.68', '스킬 카드 문구 정리 — 긴 카드는 앞면에 핵심 효과만 보이고, 보조 수치(마왕 추가 피해·챌린지 예외·지속 시간 등)는 마우스를 올리면 카드 위에 뜬다 · 모바일은 카드를 눌러 뒤집은 면에서 본다'],
   ['v10.67', '화면 문구의 이모지를 모두 정리 — 필요한 아이콘(잠금·업적·영혼 조각·금화·주사기·마석·심장·열기·산소 등 31종)은 직접 찍은 16×16 도트 아이콘으로 바꾸고 나머지는 삭제 · 업적 아이콘도 도트로'],
   ['v10.49','[공허의 마해룡] 스킬 포식자의 파도 쿨타임 12→8초 · 마왕·미니 보스·유니크에게 최대 체력 3%를 더 입힘 (추가분은 공격력의 최대 ×25) / [버서커 리자드] 진화 조건(체력 10 이하) — 죽어서 부활한 것도 인정'],
