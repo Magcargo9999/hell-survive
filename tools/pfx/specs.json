@@ -141,5 +141,16 @@
   "t0": 0,
   "t1": 0.8,
   "fps": 20
+ },
+ {
+  "name": "bpillar",
+  "id": "spawn/respawn-beam",
+  "opts": {
+   "palette": "PAL.blood"
+  },
+  "t0": 0,
+  "t1": 1.6,
+  "fps": 12,
+  "margin": 20
  }
 ]

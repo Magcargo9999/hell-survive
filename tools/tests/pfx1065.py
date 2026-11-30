@@ -7,7 +7,7 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import re
 _src=open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'smoke.py')).read()
 SJS=re.search(r'JS="""(.*?)"""',_src,re.S).group(1)
-CASES=[('wolf','abyss','','howl',[6,14]),('wolf','crimson','blood','drain',[6,14]),('wolf','twin','','cerb',[8,16]),
+CASES=[('wolf','abyss','','howl',[6,14]),('wolf','crimson','holy','bloodrain',[24,34]),('wolf','crimson','blood','drain',[6,14]),('wolf','twin','','cerb',[8,16]),
 ('snail','venom','','blast',[4,10]),('snail','lava','','lava',[10,20]),('snail','bomb','','bomb',[14,24]),
 ('chimera','','','dive',[40,46]),('chimera','dream','','rush',[12,22]),('lizard','','rage','rage',[6,12]),('lizard','','water','tide',[6,12]),
 ('lizard','','rage','shell',[10,30]),('ghost','','','gsummon',[6,12]),('ghost','','','lhead',[6,12]),('ghost','','','gcharge',[3,8]),('snail','venom','','venomhit',[20,26]),('snail','lava','','lavahit',[20,26])]
