@@ -400,7 +400,7 @@
 <div class="overlay show" id="startBox">
   <div id="topBtns"><button id="fsBtn"><span class="pi pi-full"></span>전체화면</button><button id="achBtn" title="업적"><span class="pi pi-trophy"></span>업적<i></i></button><button id="setBtn"><span class="pi pi-gear"></span>설정</button></div>
   <h1><img id="titleImg" alt="먹이에서 마왕까지"></h1>
-  <p>무너져 겹친 열 개의 지옥. 먹이로 떨어진 작은 마물이 마왕을 잡아먹으며 마왕이 되어 간다.<br>캐릭터를 골라라. <span id="shardTxt" style="color:var(--gold)"></span></p>
+  <p>무너져 겹친 아홉 개의 지옥. 먹이로 떨어진 작은 마물이 마왕을 잡아먹으며 마왕이 되어 간다.<br>캐릭터를 골라라. <span id="shardTxt" style="color:var(--gold)"></span></p>
   <div class="cards" id="charCards"></div>
   <div id="hint"></div>
   <div id="diffRow"><button id="diffMinus" class="sm">◀</button><b id="diffTxt"></b><button id="diffPlus" class="sm">▶</button></div>
@@ -552,7 +552,7 @@
     <div class="etcrow"><div><b>연습장</b><br><small>선택한 캐릭터로 조작·레벨업을 단계별로 연습한다 · 죽지 않고 영혼 조각은 없다</small></div><button class="sm" id="pracBtn">연습 시작</button></div>
     <div class="etcrow"><div><b>각성한 원숭이 마왕 — 마왕전 체험</b><br><small>선택한 캐릭터로 Lv.25까지 스킬 카드를 직접 고른 뒤 곧바로 마왕과 싸운다 · 층에 넣기 전 미리 보기 · 영혼 조각·보상은 없다</small></div><button class="sm" id="amkBtn">도전</button></div>
     <div class="etcrow"><div><b>타락천사 (새 도트) — 마왕전 체험</b><br><small>새 도트·새 패턴(창 비·심판의 원진·절망의 날개)과 후반층 난이도로 다시 만든 타락천사 · Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="an3Btn">도전</button></div>
-    <div class="etcrow"><div><b>종말의 쌍두천사 (새 마왕) — 마왕전 체험</b><br><small>움직이지 않는 거대 석상 · 극성 흡수 · 여섯 팔 가위질 · 피눈물 레이저 · 광륜 칼날 · 종말의 찬가 — 10지옥 지옥 성당에서 Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="twaBtn">도전</button></div>
+    <div class="etcrow"><div><b>종말의 쌍두천사 (새 마왕) — 마왕전 체험</b><br><small>움직이지 않는 거대 석상 · 극성 흡수 · 여섯 팔 가위질 · 피눈물 레이저 · 광륜 칼날 · 종말의 찬가 — 9지옥 지옥 성당에서 Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="twaBtn">도전</button></div>
   </div>
   <button id="etcClose" class="sm">닫기</button>
 </div>
@@ -1143,7 +1143,7 @@ const SAVE_DEF = () => ({
   heart: { inv: [], eq: [], n: 0, got: {} },   // v8.01 보스 심장 (인벤토리 · 장착 슬롯 · 다음 id)
   ach: { done: {}, got: {} },   // v8.80 업적 (달성 · 보상 받음)
 });
-const OPEN_TIER = 39, TOP_TIER = 39;   // v10.38: 지하 40층(암전의 사냥꾼)까지 전부 열림 — 8지옥 완성 · v10.25: 8지옥 타르타로스(지하 36~40층, 내부 35~39) — 39층까지 열림, 40층(최종 마왕)은 준비 중 ·   // v10.22: 지하 35층(철식 강철이)까지 전부 열림 — 7지옥 완성 · v10.21: 지하 33·34층(업경의 심판수 반업수) 열림   // v9.86: 지하 31·32층(검 도깨비 마왕) 열림 — 33층부터 잠금(열 때는 OPEN_TIER를 올린다);   // v9.71: 7지옥 도산과 업경의 심판정(지하 31~35층, 내부 30~34) 필드는 만들어 두고 잠금 — 열 때는 OPEN_TIER를 34로
+const OPEN_TIER = 44, TOP_TIER = 44;   // v10.71: 판데모니움이 9지옥(지하 41~45층, 내부 40~44)으로 당겨짐 — 지하 45층(종말의 쌍두천사)까지 전부 열림, 지옥은 아홉 개가 끝 ·   // v10.38: 지하 40층(암전의 사냥꾼)까지 전부 열림 — 8지옥 완성 · v10.25: 8지옥 타르타로스(지하 36~40층, 내부 35~39) — 39층까지 열림, 40층(최종 마왕)은 준비 중 ·   // v10.22: 지하 35층(철식 강철이)까지 전부 열림 — 7지옥 완성 · v10.21: 지하 33·34층(업경의 심판수 반업수) 열림   // v9.86: 지하 31·32층(검 도깨비 마왕) 열림 — 33층부터 잠금(열 때는 OPEN_TIER를 올린다);   // v9.71: 7지옥 도산과 업경의 심판정(지하 31~35층, 내부 30~34) 필드는 만들어 두고 잠금 — 열 때는 OPEN_TIER를 34로
    // v9.24: 6지옥 팔열지옥(지하 26~30층, 내부 25~29) · v9.63: 30층(화염 호랑이)까지 전부 열림 — 7지옥을 만들면 TOP_TIER·HELL_SET을 늘리고 OPEN_TIER를 올린다
    // v9.10: 지하 24층(내부 23)까지 개방 · v9.20: 지하 25층(내부 24) 개방 — 5지옥 완성   // v8.99 팔한지옥(5지옥): 층은 25층(0~24)까지 만들어 두고, 지금 열린 곳은 지하 22층(내부 21)까지 — 23~25층은 잠금 (MAX_TIER 19 = 예전 20층 기준: 보스 러시·업적)
 let SAVE = SAVE_DEF();
@@ -2059,11 +2059,11 @@ function clearField() {   // 마왕전 입장처럼 맵을 옮길 때: 필드의
 }
 function enterArena() {
   if (trans) return;
-  if (!imgReady(['arena'].concat(P.bossK === 'whl' ? ['whl', 'whlfx'] : P.bossK === 'dok' ? ['dok', 'dokfx'] : P.bossK === 'byu' ? ['byu'] : P.bossK === 'stl' ? ['stl'] : P.bossK === 'ttn' ? ['ttn'] : P.bossK === 'hnt' ? ['hnt'] : P.bossK === 'slm' ? ['slm', 'slmfx'] : P.bossK === 'amk' ? ['amk', 'amkfx'] : P.bossK === 'twa' ? ['twa', 'twafx'] : []).concat((FSET_ARENA[P.fset] || P.fset) === 'dosan' ? ['dmap'] : (rush ? P.fset : FSET_ARENA[P.fset] || P.fset) === 'tar' ? [P.bossK === 'ttn' ? 'tmap' : 'tmap2'] : (rush ? P.fset : FSET_ARENA[P.fset] || P.fset) === 'pan' ? ['pmap'] : []))) { if (!enterArena.w) { enterArena.w = 1; setTimeout(() => { enterArena.w = 0; enterArena(); }, 250); } return; }   // v9.69 보스방 그림이 아직 안 왔으면 잠깐 기다린다
+  if (!imgReady(['arena'].concat(P.bossK === 'whl' ? ['whl', 'whlfx'] : P.bossK === 'dok' ? ['dok', 'dokfx'] : P.bossK === 'byu' ? ['byu'] : P.bossK === 'stl' ? ['stl'] : P.bossK === 'ttn' ? ['ttn'] : P.bossK === 'hnt' ? ['hnt'] : P.bossK === 'slm' ? ['slm', 'slmfx'] : P.bossK === 'amk' ? ['amk', 'amkfx'] : P.bossK === 'twa' ? ['twa', 'twafx'] : []).concat((FSET_ARENA[P.fset] || P.fset) === 'dosan' ? ['dmap'] : arenaSetOf() === 'tar' ? [P.bossK === 'ttn' ? 'tmap' : 'tmap2'] : arenaSetOf() === 'pan' ? ['pmap'] : []).concat(P.bossK === 'angel' && an3Want() ? ['an3', 'an3fx'] : []))) { if (!enterArena.w) { enterArena.w = 1; setTimeout(() => { enterArena.w = 0; enterArena(); }, 250); } return; }   // v9.69 보스방 그림이 아직 안 왔으면 잠깐 기다린다
   startTrans(() => {
     const sealed = P.exitLeft <= 0, an = P.bossK === 'angel';
     arena = an ? { sealed, hold: 0, k: 'angel' } : { sealed, hold: 0 }; if (castle) castle.force = 0;
-    const bset = rush ? P.fset : (FSET_ARENA[P.fset] || P.fset);   // v9.30: 보스방 맵은 층(지옥)이 정한다 — 마왕이 누구든 같은 맵 (보스 러시만 마왕별 맵)
+    const bset = arenaSetOf();   // v9.30: 보스방 맵은 층(지옥)이 정한다 — 마왕이 누구든 같은 맵 (보스 러시만 마왕별 맵)
     if (bset === 'pan') { arena.mush = true; arena.ice = true; arena.pan = true; useIMap('pan'); }   // v10.39 10지옥 판데모니움 보스맵(타일 조합)
     else if (bset === 'tar') { arena.mush = true; arena.ice = true; arena.tar = true; useIMap(P.bossK === 'ttn' ? 'tar' : 'tar2'); }   // v10.25 8지옥 타르타로스 보스맵 (v10.41: 티탄만 보라 맵, 나머지 마왕은 푸른 맵 tar2)
     else if (bset === 'dosan') { arena.mush = true; arena.ice = true; arena.dosan = true; useIMap('dosan'); }   // v9.86 7지옥 보스맵
@@ -8606,7 +8606,7 @@ const AN3 = { hp: 1.7, dm: 1.3, tier: 9, lv: 25, K: 1.45, ph2: 0.6, ph3: 0.25, t
   jgR: 400, jgHole: 150, jgTele: 1.8, jgR2: 210, jgTele2: 1.0, jgDm: 30, jgCd: 12,
   wvBand: 190, wvN: 3, wvTele: 1.0, wvGap: 0.55, wvDm: 26, wvCd: 11 };
 let anV = false;   // 마지막으로 만든 타락천사가 새 버전인지 (죽은 뒤 이펙트·쓰러지는 모습까지 새 그림으로)
-const an3Want = () => !!(rush && rush.trial && rush.trialK === 'an3');
+const an3Want = () => !!(rush && rush.trial && rush.trialK === 'an3') || !!(!rush && !chal && P && P.bossK === 'angel' && (P.tier | 0) >= 40);   // v10.71 9지옥(지하 41층~)의 타락천사는 새 도트 버전
 const an3M = e => anM() / (e.ph === 3 ? AN3.t3 : 1);
 function an3Spr(an, f, x, y, face, alpha, lighter) {
   const L = AN3B[an], img = IMG.an3; if (!L || !img) return; const r = L[clamp(f | 0, 0, L.length - 1)], k = AN3.K;
@@ -9856,7 +9856,7 @@ const floorName = t => '지하 ' + ((t | 0) + 1) + '층';
    보스 패턴의 속도·횟수·추가 패턴은 5단계(지하 6층) 값에서 멈춘다 → 규칙 9(최고 단계에도 피할 곳이 남아야 함) 보장. 새 패턴은 새 맵·몹 시트가 오면 여기에 단계를 더한다. */
 const TP = () => Math.min(P.tier | 0, 5);
 /* 층별 맵·잡몹 세트: 지하 1~10층 모두 지금은 같은 지옥 맵·몹(자리만 잡아 둠). 지하 6~10층 새 도트 시트가 오면 여기서 갈라 쓴다. */
-const floorSet = t => (t | 0) >= 45 ? 'pan' : (t | 0) >= 35 ? 'tar' : (t | 0) >= 30 ? 'dosan' : (t | 0) >= 25 ? 'fire' : (t | 0) >= 20 ? 'ice' : (t | 0) >= 15 ? 'sea' : (t | 0) >= 10 ? 'gard' : (t | 0) >= 5 ? 'mush' : 'hell';   // v7.10: 어인섬 · v8.64: 지하 11~15층 = 악마 식물원, 16~20층 = 어인섬
+const floorSet = t => (t | 0) >= 40 ? 'pan' : (t | 0) >= 35 ? 'tar' : (t | 0) >= 30 ? 'dosan' : (t | 0) >= 25 ? 'fire' : (t | 0) >= 20 ? 'ice' : (t | 0) >= 15 ? 'sea' : (t | 0) >= 10 ? 'gard' : (t | 0) >= 5 ? 'mush' : 'hell';   // v7.10: 어인섬 · v8.64: 지하 11~15층 = 악마 식물원, 16~20층 = 어인섬
    // v6.52: 지하 6~10층 = 버섯 군락 맵 · 버섯형 악마 · 버섯 보스맵
 /* v7.13 어인섬 첫 장면 끊김 방지: 바닥 타일·소품·잡몹 그림을 한 번씩 미리 그려 GPU에 올려 둔다 */
 function warmSea() {
@@ -15827,7 +15827,7 @@ function drawFrwDeath(m, x, y) {
  *  규칙 9: 십자가 피해 · 바람 · 산소 감소는 마왕의 큰 패턴 중(tierEx가 멈추는 때 `bossExPaused`)·흡혈 고리(통로 패턴) 중에는 멈춘다 · 바람은 내 실제 이속의 45% 이하 · 기절·속박·매혹·빙결 중엔 바람 없음
  *            같은 기믹을 가진 마왕(어인왕 = 산소 · 화염 호랑이 = 십자가 · 백곰 = 눈보라 바람)은 그 라운드 기믹을 겹치지 않는다
  * ============================================================ */
-const BR_ORDER = ['monkey', 'eye', 'slm', 'skel', 'angel', 'shk', 'tox', 'vft', 'qn', 'adm', 'whl', 'kng', 'bear', 'rud', 'lil', 'cvt', 'snk', 'tig', 'dok', 'byu', 'stl', 'ttn', 'hnt'];   // 보스 러시에 나올 수 있는 마왕 (이 중 도감에 처치 기록이 있는 마왕만)
+const BR_ORDER = ['monkey', 'eye', 'slm', 'skel', 'angel', 'shk', 'tox', 'vft', 'qn', 'adm', 'whl', 'kng', 'bear', 'rud', 'lil', 'cvt', 'snk', 'tig', 'dok', 'byu', 'stl', 'ttn', 'hnt', 'amk', 'twa'];   // 보스 러시에 나올 수 있는 마왕 (이 중 도감에 처치 기록이 있는 마왕만)
 let BR_N = 4;   // 라운드 수 (v10.27 보스 러시 전용 빌드는 큐 길이)
 const BR_NAME = { twa: '종말의 쌍두천사', amk: '각성한 원숭이 마왕', monkey: '원숭이 마왕', eye: '심연의 마안군주', slm: '분열체 슬라임 왕', skel: '스켈레톤 마왕', angel: '타락천사', shk: '거대 버섯마귀', tox: '이독버섯 마왕', adm: '썩어버린 해군 제독', qn: '타락한 원예의 여왕', vft: '파리지옥 마왕', kng: '타락한 어인왕', bear: '팔한지옥의 백곰 마왕', rud: '마하칼 루드라', lil: '팔한지옥의 대공작 릴세르카', whl: '심해의 시체고래', cvt: '영벌의 화염죄수', snk: '불구렁이', tig: '지옥의 화염 호랑이', dok: '검 도깨비 마왕', byu: '업경의 심판수 반업수', stl: '철식 강철이', ttn: '타르타로스의 티탄', hnt: '암전의 사냥꾼' };
 const BR = { lv: 20, per: 60, clear: 400, rest: 3.2, tier: [3, 5, 7, 9], spdMin: 270, spdMax: 313, cdK: 0.1 };   // v10.28 QA: 이속 소폭 상향 +8% (250~290 → 270~313)
@@ -15844,7 +15844,7 @@ const brRewardOf = n => BR_REWARD.find(r => n <= r.n) || BR_REWARD[BR_REWARD.len
 const BR_WIND = { sp: 85, k: 0.45, T: 10, warn: 1.5 };   // 바람: 초당 85px(내 실제 이속의 45%를 넘지 않음) · 10초마다 방향 전환 · 1.5초 전 예고
 const BR_O2 = { drain: 6, gyN: 2 };   // 산소: 초당 -6 (100 → 약 17초) · 간헐천 2개 (산소 수치·간헐천은 어인왕 KG 값을 그대로 쓴다)
 const BR_X = { crDm: 24, crIcd: 1.0 };   // 불의 십자가 피해 · 다시 맞는 간격
-const BOSS_FLOOR = { monkey: 0, eye: 1, slm: 2, skel: 3, angel: 4, shk: 5, tox: 7, vft: 10, qn: 14, adm: 15, whl: 17, kng: 19, bear: 20, rud: 22, lil: 24, cvt: 25, snk: 27, tig: 29, dok: 30, byu: 32, stl: 34, ttn: 35, hnt: 39 };   // v10.27 마왕이 처음 나오는 층(P.tier)
+const BOSS_FLOOR = { monkey: 0, eye: 1, slm: 2, skel: 3, angel: 4, shk: 5, tox: 7, vft: 10, qn: 14, adm: 15, whl: 17, kng: 19, bear: 20, rud: 22, lil: 24, cvt: 25, snk: 27, tig: 29, dok: 30, byu: 32, stl: 34, ttn: 35, amk: 37, hnt: 39, twa: 44 };   // v10.27 마왕이 처음 나오는 층(P.tier)
 let BRO_OPT = { tier: 'rush', mods: 'rush', lv: 20, mid: 3 }, broQ = [];   // v10.27 보스 러시 전용 빌드: 난이도 · 맵 기믹 · 시작 레벨 · 라운드 사이 증강 수 / 마왕 큐
 if (BRO) try { const o = JSON.parse(localStorage.getItem('hsBroOpt') || 'null'); if (o) { Object.assign(BRO_OPT, o.opt || {}); broQ = (o.q || []).filter(k => BR_ORDER.includes(k)); } } catch (_) {}
 const broSave = () => { try { localStorage.setItem('hsBroOpt', JSON.stringify({ opt: BRO_OPT, q: broQ })); } catch (_) {} };
@@ -15861,6 +15861,7 @@ function brModsAt(i) {   // 라운드 i의 맵 기믹
   return BRO_OPT.mods === 'all' ? ['o2', 'cross', 'wind'] : [];
 }
 const BR_IMGS = { twa: ['twa', 'twafx', 'pmap'], amk: ['amk', 'amkfx', 'tmap2'], slm: ['slm', 'slmfx'], skel: ['skb'], angel: ['an', 'anfx', 'amap', 'an2'], shk: ['shk', 'mmap'], tox: ['tox', 'mmap'], vft: ['vft', 'gmap'], qn: ['qn', 'gmap'], adm: ['adm', 'smap'], kng: ['kng', 'smap'], whl: ['whl', 'whlfx', 'smap'], bear: ['bear', 'bearfx', 'imap'], rud: ['rud', 'rudfx', 'imap'], lil: ['lil', 'lfx', 'imap'], cvt: ['cvt', 'fmap'], snk: ['snk', 'fmap'], tig: ['tig', 'tigfx', 'fmap'], dok: ['dok', 'dokfx', 'dmap'], byu: ['byu', 'dmap'], stl: ['stl', 'dmap'], ttn: ['ttn', 'tmap'], hnt: ['hnt', 'tmap2'] };   // 입장 전에 받아 둘 그림
+const arenaSetOf = () => { const b = rush ? P.fset : (FSET_ARENA[P.fset] || P.fset); return (b === 'pan' && !rush && P.bossK !== 'twa') ? 'tar' : b; };   // v10.71 9지옥 보스방: 종말의 쌍두천사만 지옥 성당 · 나머지 마왕은 8지옥 푸른 보스맵
 const FSET_ARENA = { ice: 'ice', fire: 'fire', dosan: 'dosan', tar: 'tar', pan: 'pan' };   // v10.39 10지옥 판데모니움 보스맵   // v9.71 7지옥은 보스맵이 생길 때까지 용암 보스맵(잠긴 층)   // v9.30 팔한지옥 보스방 = 빙결 투기장 고정 · 팔열지옥은 보스맵이 생길 때까지 마왕성
 const BR_SET = { twa: 'pan', amk: 'tar', slm: 'hell', lil: 'ice', rud: 'ice', bear: 'ice', monkey: 'hell', eye: 'hell', skel: 'hell', angel: 'hell', shk: 'mush', tox: 'mush', vft: 'gard', qn: 'gard', adm: 'sea', kng: 'sea', whl: 'sea', cvt: 'fire', snk: 'fire', tig: 'fire', dok: 'dosan', byu: 'dosan', stl: 'dosan', ttn: 'tar', hnt: 'tar' };   // 마왕이 나오는 지옥의 맵
 const rushFset = bk => { const q = BR_SET[bk]; return (q === 'ice' || q === 'fire' || q === 'dosan' || q === 'tar' || q === 'pan') ? q : q === 'gard' && IMG.gfloor && IMG.gprops && MSPECIES.length ? 'gard' : q === 'sea' && IMG.sfloor && IMG.sprops && SSPECIES.length ? 'sea' : q !== 'hell' && IMG.mfloor && IMG.mprops && MSPECIES.length ? 'mush' : 'hell'; };
@@ -16986,8 +16987,14 @@ function pickBossK(t) {
   if (t === 32) return 'byu';   // v10.21 업경의 심판수 반업수: 33층 100% · 34층 70% · 35층부터 균등
   if (t === 33) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok'); return rand() < 0.7 ? 'byu' : L[(rand() * L.length) | 0]; }
   if (t === 35) return 'ttn';   // v10.25 타르타로스의 티탄: 36층 100% · 37층 70% · 38·39층 균등
-  if (t >= 36 && t <= 38) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok', 'byu'); return t === 36 ? (rand() < 0.7 ? 'ttn' : L[(rand() * L.length) | 0]) : L.concat('ttn')[(rand() * (L.length + 1)) | 0]; }
-  if (t >= 39) return 'hnt';   // v10.38 지하 40층: 8지옥 최종 마왕 암전의 사냥꾼만
+  if (t === 36) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok', 'byu'); return rand() < 0.7 ? 'ttn' : L[(rand() * L.length) | 0]; }
+  if (t === 37) return 'amk';   // v10.71 각성한 원숭이 마왕: 38층 100% · 39층 70% (8지옥 푸른 보스맵)
+  if (t === 38) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok', 'byu', 'ttn'); return rand() < 0.7 ? 'amk' : L[(rand() * L.length) | 0]; }
+  if (t === 39) return 'hnt';   // v10.38 지하 40층: 8지옥 최종 마왕 암전의 사냥꾼만
+  if (t === 40) return 'angel';   // v10.71 9지옥 판데모니움: 41층 타락천사(새 도트 · 후반층 버전 an3Want) 100% · 42층 70% · 43·44층 균등 · 45층 종말의 쌍두천사만
+  if (t === 41) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok', 'byu', 'stl', 'ttn', 'amk', 'hnt'); return rand() < 0.7 ? 'angel' : L[(rand() * L.length) | 0]; }
+  if (t === 42 || t === 43) { const L = ICE_L.concat('rud', 'cvt', 'snk', 'tig', 'dok', 'byu', 'stl', 'ttn', 'amk', 'hnt'); return L[(rand() * L.length) | 0]; }
+  if (t >= 44) return 'twa';   // v10.71 지하 45층: 9지옥 최종 마왕 종말의 쌍두천사만 (지옥 성당 보스맵)
   if (t >= 34) return 'stl';   // v10.22 지하 35층 = 7지옥 최종 마왕 철식 강철이 전용   // v9.63 지하 30층 = 6지옥 최종 마왕 지옥의 화염 호랑이 전용
   if (t === 19) return 'kng';   // v8.80: 지하 20층은 타락한 어인왕만 (최종 마왕)
   if (t >= 10 && t <= 13) { const L = VFT_L; return t >= 12 ? L[(rand() * L.length) | 0] : (rand() < 0.7 ? L[0] : L[1 + ((rand() * (L.length - 1)) | 0)]); }   // v8.70: 11층 파리지옥 100% · 12층 70% · 13·14층 7종 균등 (v8.64엔 이독버섯) (제독은 바다 보스라 16층부터)
@@ -20662,7 +20669,7 @@ function broRender() {
   on('broTier', v => BRO_OPT.tier = v === 'rush' || v === 'own' ? v : +v); on('broMods', v => BRO_OPT.mods = v); on('broLv', v => BRO_OPT.lv = +v); on('broMid', v => BRO_OPT.mid = +v);
 }
 /* v8.61 지옥 고르기: 5층씩 묶어 1지옥(지하 1~5층) · 2지옥(6~10층) … — 지옥을 누르면 그 지옥에서 갈 수 있는 가장 깊은 층, 층 버튼으로 바로 고른다 */
-const HELL_SUB = { hell: '제1지옥 · 마왕들이 처음 떨어지는 무너진 성', mush: '제2지옥 · 썩은 포자가 뒤덮은 동굴', gard: '제3지옥 · 피를 머금고 자라는 악마의 정원', sea: '제4지옥 · 가라앉은 마물들의 섬', ice: '제5지옥 · 불경 속 여덟 겹 얼음 지옥', fire: '제6지옥 · 불경 속 여덟 겹 불의 지옥', dosan: '제7지옥 · 칼날 산과 죄를 비추는 거울의 법정', tar: '제8지옥 · 그리스 신화 밑바닥의 감옥', duat: '제9지옥 · 이집트 저승의 모래', pan: '제10지옥 · 모든 악마가 모이는 수도' };   // v10.66 세계관: 여러 세계의 지옥이 무너져 겹친 열 개의 지옥
+const HELL_SUB = { hell: '제1지옥 · 마왕들이 처음 떨어지는 무너진 성', mush: '제2지옥 · 썩은 포자가 뒤덮은 동굴', gard: '제3지옥 · 피를 머금고 자라는 악마의 정원', sea: '제4지옥 · 가라앉은 마물들의 섬', ice: '제5지옥 · 불경 속 여덟 겹 얼음 지옥', fire: '제6지옥 · 불경 속 여덟 겹 불의 지옥', dosan: '제7지옥 · 칼날 산과 죄를 비추는 거울의 법정', tar: '제8지옥 · 그리스 신화 밑바닥의 감옥', pan: '제9지옥 · 모든 악마가 모이는 수도' };   // v10.71 세계관: 여러 세계의 지옥이 무너져 겹친 아홉 개의 지옥 (v10.66엔 열 개)
 const HELL_N = 5, HELL_SET = { hell: '마왕성', mush: '버섯 동굴', sea: '어인섬', gard: '악마 식물원', ice: '팔한지옥', fire: '팔열지옥', dosan: '업경의 심판정', tar: '타르타로스', pan: '판데모니움' };
 const hellOf = t => Math.floor((t | 0) / HELL_N);
 function pickFloor(n) {   // 층 고르기 (참가비 확인) → 성공하면 true
@@ -20862,8 +20869,8 @@ function openDex() {
     add(gr, { on: d.kills.mini2, name: '마안 감시자', sub: d.kills.mini2 + '회 처치', hint: '<br>미니 보스 (Lv.15)', draw: (g, w, h, l) => dexSprite(g, w, h, IMG.chimfx, ro[0], ro[1], ro[2], ro[3], false, l, true) });
     add(gr, { on: d.kills.boss2, trophy: true, name: '심연의 마안군주', sub: d.kills.boss2 + '회 처치', hint: '<br>마왕 (지하 2층부터 등장)', draw: (g, w, h, l) => dexSprite(g, w, h, IMG.chimfx, rb[0], rb[1], rb[2], rb[3], false, l, true) }); }
   add(gr, { on: d.kills.boss3, trophy: true, name: '타락한 혈랑왕', sub: (d.kills.boss3 || 0) + '회 처치', hint: '<br>숨은 마왕 · 혈랑·성혈랑으로 각각 클리어하면 난이도 목록에 나타남', draw: (g, w, h, l) => dexSprite(g, w, h, IMG.fwb, 55, 92, 190, 86, false, l, true) });
-  add(gr, { on: d.kills.boss29, trophy: true, name: '종말의 쌍두천사', sub: (d.kills.boss29 || 0) + '회 처치', hint: '<br>층 미정 — 시작 화면 [기타]의 마왕전 체험에서 만난다 · 움직이지 않는 거대 석상(옆·뒤 피해 −60%) · 미소와 탄식의 성가(같은 색 흡수) · 여섯 팔의 단두대 · 피눈물의 성배(웅덩이 레이저) · 부서진 광륜의 궤도 · 체력 35%에 종말의 찬가(봉인석 6개 중 4개)', draw: twaDexArt });   // v10.61
-  add(gr, { on: d.kills.boss28, trophy: true, name: '각성한 원숭이 마왕', sub: (d.kills.boss28 || 0) + '회 처치', hint: '<br>층 미정 — 시작 화면 [기타]의 마왕전 체험에서 만난다 · 대지 파열 · 멸망의 휠윈드 · 마그마 융기 · 무한 난타 · 잔류 회오리 · 체력 50%에 폭주(살기 오라 · 환영 쇄도 · 광폭 질주)', draw: amkDexArt });   // v10.46
+  add(gr, { on: d.kills.boss29, trophy: true, name: '종말의 쌍두천사', sub: (d.kills.boss29 || 0) + '회 처치', hint: '<br>지하 45층 마왕 (9지옥 최종) — 움직이지 않는 거대 석상(옆·뒤 피해 −60%) · 미소와 탄식의 성가(같은 색 흡수) · 여섯 팔의 단두대 · 피눈물의 성배(웅덩이 레이저) · 부서진 광륜의 궤도 · 체력 35%에 종말의 찬가(봉인석 6개 중 4개)', draw: twaDexArt });   // v10.61
+  add(gr, { on: d.kills.boss28, trophy: true, name: '각성한 원숭이 마왕', sub: (d.kills.boss28 || 0) + '회 처치', hint: '<br>지하 38층부터 등장 (39층 70%) — 대지 파열 · 멸망의 휠윈드 · 마그마 융기 · 무한 난타 · 잔류 회오리 · 체력 50%에 폭주(살기 오라 · 환영 쇄도 · 광폭 질주)', draw: amkDexArt });   // v10.46
   add(gr, { on: d.kills.boss27, trophy: true, name: '분열체 슬라임 왕', sub: (d.kills.boss27 || 0) + '회 처치', hint: '<br>마왕 (지하 3층부터 등장) — 체력을 나눠 가진 슬라임들이 75%·50%·25%에 분열하고, 18~22초마다 모여 합체한다', draw: slmDexArt });   // v10.42
   { const a0 = SKW.sw_idle[0], b0 = SKB.idle[0];
     add(gr, { on: d.kills.mini3, name: '해골 전사', sub: (d.kills.mini3 || 0) + '회 처치', hint: '<br>미니 보스 (Lv.15 · 검사와 창병 둘이 함께)', draw: (g, w, h, l) => dexSprite(g, w, h, IMG.skw, a0[0], a0[1], a0[2], a0[3], false, l, true) });
@@ -21359,6 +21366,9 @@ ACH.push({ id: 'k_whl', icon: 'skull', name: '가라앉은 고래의 장례', de
 ACH.push({ id: 'k_tig', icon: 'skull', name: '염주를 끊은 자', desc: '지옥의 화염 호랑이 처치 (지하 30층)', kill: 'boss19', need: 1, reward: 20000 });   // v9.63
 ACH.splice(ACH.findIndex(a => a.id === 'h5') + 1, 0, { id: 'h6', icon: 'crown', name: '팔열지옥의 지배자', desc: '지하 30층 마왕(지옥의 화염 호랑이) 처치 — 6지옥 팔열지옥 정복', tier: 29, reward: 30000 });   // v9.63
 ACH.splice(ACH.findIndex(a => a.id === 'h6') + 1, 0, { id: 'h7', icon: 'crown', name: '도산지옥의 지배자', desc: '지하 35층 마왕(철식 강철이) 처치 — 7지옥 도산지옥 정복', tier: 34, reward: 40000 });   // v10.22
+ACH.push({ id: 'k_amk', icon: 'skull', name: '각성을 꺾은 자', desc: '각성한 원숭이 마왕 처치 (지하 38층~)', kill: 'boss28', need: 1, reward: 20000 });   // v10.71
+ACH.push({ id: 'k_twa', icon: 'skull', name: '성가를 멈춘 자', desc: '종말의 쌍두천사 처치 (지하 45층)', kill: 'boss29', need: 1, reward: 30000 });   // v10.71
+ACH.splice(ACH.findIndex(a => a.id === 'h7') + 1, 0, { id: 'h9', icon: 'crown', name: '판데모니움의 지배자', desc: '지하 45층 마왕(종말의 쌍두천사) 처치 — 9지옥 판데모니움 정복', tier: 44, reward: 60000 });   // v10.71
 ACH.splice(ACH.findIndex(a => a.id === 'h7') + 1, 0, { id: 'h8', icon: 'crown', name: '타르타로스의 지배자', desc: '지하 40층 마왕(암전의 사냥꾼) 처치 — 8지옥 타르타로스 정복', tier: 39, reward: 50000 });   // v10.38
 ACH.push({ id: 'k_cvt', icon: 'skull', name: '영벌의 끝', desc: '영벌의 화염죄수 처치 (지하 26층)', kill: 'boss17', need: 1, reward: 14000 });   // v9.40
 ACH.push({ id: 'rud_clean', icon: 'sparkle', name: '업보 없는 해탈', desc: '업보 폭발을 한 번도 일으키지 않고 마하칼 루드라 처치', manual: true, reward: 15000 });
@@ -21436,6 +21446,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.71', '판데모니움이 9지옥으로 — 지하 38~45층에 암전·각성 원숭이·새 타락천사·종말의 쌍두천사 배치, 업적 추가'],
   ['v10.70', '성혈랑 신성한 피의 비 — 기둥 이펙트를 도트(붉은 빛기둥 + 마법진)로 교체'],
   ['v10.69', '챌린지 보상 스킬 카드 선택 창 제목의 남은 이모지 제거'],
   ['v10.68', '스킬 카드 문구 정리 — 긴 카드는 앞면에 핵심 효과만 보이고, 보조 수치(마왕 추가 피해·챌린지 예외·지속 시간 등)는 마우스를 올리면 카드 위에 뜬다 · 모바일은 카드를 눌러 뒤집은 면에서 본다'],
