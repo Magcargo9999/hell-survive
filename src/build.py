@@ -162,6 +162,8 @@ ASSETS = {
     '__UIBTNR__': 'ui/btnred.webp',
     '__UIARL__': 'ui/arl.webp',
     '__UIARR__': 'ui/arr.webp',
+    '__UIICON__': 'ui/icons.png',
+    '__UIICONC__': 'ui/icons.png',
     '__TITLE__': 'title/title.webp',
     '__PFX__': 'pfx/pfx.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
