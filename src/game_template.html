@@ -18,9 +18,9 @@
 <style>
   /* v10.67 UI 도트 아이콘 (이모지 대신 · tools/atlas/icons_build.py · 16×16 정수 배율) */
   :root { --uiIc: url('__UIICONC__'); }
-  .pi { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 4px; background: var(--uiIc) no-repeat; background-size: 496px 16px; background-position: calc(var(--i) * -16px) 0; image-rendering: pixelated; }
-  .pi.x2 { width: 32px; height: 32px; vertical-align: -10px; background-size: 992px 32px; background-position: calc(var(--i) * -32px) 0; }
-  .pi-lock { --i: 0; } .pi-unlock { --i: 1; } .pi-trophy { --i: 2; } .pi-syringe { --i: 3; } .pi-soul { --i: 4; } .pi-coin { --i: 5; } .pi-ticket { --i: 6; } .pi-stone { --i: 7; } .pi-heart { --i: 8; } .pi-snow { --i: 9; } .pi-fire { --i: 10; } .pi-bubble { --i: 11; } .pi-gear { --i: 12; } .pi-full { --i: 13; } .pi-book { --i: 14; } .pi-sparkle { --i: 15; } .pi-clock { --i: 16; } .pi-warn { --i: 17; } .pi-ok { --i: 18; } .pi-no { --i: 19; } .pi-sword { --i: 20; } .pi-skull { --i: 21; } .pi-chain { --i: 22; } .pi-mute { --i: 23; } .pi-wind { --i: 24; } .pi-crown { --i: 25; } .pi-note { --i: 26; } .pi-up { --i: 27; } .pi-dice { --i: 28; } .pi-drop { --i: 29; } .pi-sigil { --i: 30; }
+  .pi { display: inline-block; width: 16px; height: 16px; flex: none; vertical-align: -3px; margin-right: 4px; background: var(--uiIc) no-repeat; background-size: 512px 16px; background-position: calc(var(--i) * -16px) 0; image-rendering: pixelated; }
+  .pi.x2 { width: 32px; height: 32px; vertical-align: -10px; background-size: 1024px 32px; background-position: calc(var(--i) * -32px) 0; }
+  .pi-lock { --i: 0; } .pi-unlock { --i: 1; } .pi-trophy { --i: 2; } .pi-syringe { --i: 3; } .pi-soul { --i: 4; } .pi-coin { --i: 5; } .pi-ticket { --i: 6; } .pi-stone { --i: 7; } .pi-heart { --i: 8; } .pi-snow { --i: 9; } .pi-fire { --i: 10; } .pi-bubble { --i: 11; } .pi-gear { --i: 12; } .pi-full { --i: 13; } .pi-book { --i: 14; } .pi-sparkle { --i: 15; } .pi-clock { --i: 16; } .pi-warn { --i: 17; } .pi-ok { --i: 18; } .pi-no { --i: 19; } .pi-sword { --i: 20; } .pi-skull { --i: 21; } .pi-chain { --i: 22; } .pi-mute { --i: 23; } .pi-wind { --i: 24; } .pi-crown { --i: 25; } .pi-note { --i: 26; } .pi-up { --i: 27; } .pi-dice { --i: 28; } .pi-drop { --i: 29; } .pi-sigil { --i: 30; } .pi-inf { --i: 31; }
 
   /* v10.66 톤앤매너: 도트 한글 글꼴(갈무리 Galmuri11 Bold, SIL OFL 1.1 — src/assets/font/Galmuri_OFL.md)은 제목·버튼·카드 이름·큰 안내 글씨에만 */
   @font-face { font-family: 'HSPix'; src: url('__FONT_GAL__') format('woff2'); font-display: swap; }
@@ -73,31 +73,6 @@
   .achrow .ai { font-size: 30px; width: 40px; text-align: center; filter: grayscale(1) brightness(0.6); } .achrow.done .ai { filter: none; }
   .achrow .at { flex: 1; text-align: left; } .achrow .at b { color: var(--gold); font-size: 16px; } .achrow .at small { display: block; color: #d8c0b0; font-size: 13px; margin-top: 2px; }
   .achrow .ar { color: var(--gold); font-size: 13px; white-space: nowrap; }
-  /* v10.32 챌린지 입장 창 — 리듬 게임 결과 화면 느낌 (4레인 노트 · 판정선 · 랭크 글자 · 막대 · 칩) */
-  #chBox .chw { width: min(780px, 94vw); margin: auto; background: linear-gradient(180deg, #1a0c2c 0%, #0b0613 100%); border: 2px solid #8a4aff; border-radius: 14px; overflow: hidden; box-shadow: 0 0 44px rgba(138,74,255,0.38), inset 0 0 40px rgba(0,0,0,0.5); text-align: left; }
-  .chhd { position: relative; height: 104px; overflow: hidden; background: linear-gradient(180deg, #07030c, #160a26); border-bottom: 2px solid #8a4aff; }
-  .chhd .ln { position: absolute; top: 0; bottom: 0; width: 25%; border-right: 1px solid rgba(180,130,255,0.2); background: linear-gradient(180deg, rgba(138,74,255,0), rgba(138,74,255,0.1)); }
-  .chhd .nt { position: absolute; width: 21%; height: 13px; border-radius: 3px; top: -20px; animation: chfall 2.4s linear infinite; box-shadow: 0 0 10px currentColor; background: currentColor; }
-  @keyframes chfall { 0% { top: -20px; opacity: 0; } 12% { opacity: 0.9; } 100% { top: 84px; opacity: 0.25; } }
-  .chhd .jl { position: absolute; left: 0; right: 0; bottom: 14px; height: 3px; background: #ffe28a; box-shadow: 0 0 14px #ffd23a, 0 0 28px rgba(255,210,58,0.5); }
-  .chhd .ttl { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 34px; font-weight: 900; letter-spacing: 6px; color: #fff; text-shadow: 0 0 14px #b47aff, 0 0 30px #8a4aff, 0 3px 0 #2a0c48; }
-  .chhd .ttl small { display: block; font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #d6a8ff; text-shadow: none; margin-top: 2px; }
-  .chbody { display: flex; gap: 18px; padding: 18px 22px 8px; align-items: stretch; flex-wrap: wrap; }
-  .chrk { flex: 0 0 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #4a2a7a; border-radius: 10px; background: radial-gradient(circle at 50% 40%, rgba(138,74,255,0.28), rgba(10,4,20,0.8)); padding: 10px 6px; }
-  .chrk b { font-size: 112px; line-height: 1; font-weight: 900; font-style: italic; text-shadow: 0 0 22px currentColor, 0 4px 0 rgba(0,0,0,0.6); }
-  .chrk small { color: #c8b8e8; letter-spacing: 3px; font-size: 11px; } .chrk em { font-style: normal; color: #fff; font-size: 15px; font-weight: 800; margin-top: 4px; }
-  .chst { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 9px; justify-content: center; }
-  .chrow { display: grid; grid-template-columns: 74px 1fr 118px; align-items: center; gap: 10px; }
-  .chrow span { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #b8a0e8; }
-  .chrow .bar { height: 13px; background: #140a24; border: 1px solid #4a2a7a; transform: skewX(-18deg); overflow: hidden; }
-  .chrow .bar i { display: block; height: 100%; background: linear-gradient(90deg, #6a3aff, #c050ff 55%, #ffd23a); box-shadow: 0 0 10px rgba(192,80,255,0.7); }
-  .chrow b { text-align: right; font-size: 20px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(180,120,255,0.7); } .chrow b small { font-size: 11px; color: #b8a0e8; font-weight: 700; }
-  .chchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 22px 4px; }
-  .chchips div { flex: 1 1 110px; border: 1px solid #4a2a7a; border-radius: 8px; background: rgba(20,10,36,0.8); padding: 6px 8px; text-align: center; font-size: 11px; color: #b8a0e8; letter-spacing: 1px; } .chchips b { display: block; font-size: 20px; color: #ffe28a; letter-spacing: 0; }
-  .chtr { padding: 8px 22px 0; font-size: 13px; color: #d8c8f0; display: flex; flex-wrap: wrap; gap: 8px; } .chtr div { flex: 1 1 200px; border: 1px solid #4a2a7a; border-radius: 8px; padding: 6px 10px; background: rgba(20,10,36,0.6); } .chtr .ok { border-color: #ffc247; color: #ffe28a; } .chtr small { display: block; color: #a898c8; margin-top: 1px; }
-  .chft { display: flex; align-items: center; gap: 12px; padding: 14px 22px 18px; flex-wrap: wrap; } .chft .who { flex: 1; color: #d6a8ff; font-size: 14px; }
-  .chft #chGo { font-size: 20px; font-weight: 900; letter-spacing: 3px; padding: 11px 34px; border-radius: 10px; border: 2px solid #ffd23a; color: #1a0c00; background: linear-gradient(180deg, #ffe28a, #ffb02a); box-shadow: 0 0 20px rgba(255,200,60,0.55); cursor: pointer; animation: chpulse 1.2s ease-in-out infinite; }
-  @keyframes chpulse { 50% { box-shadow: 0 0 34px rgba(255,210,70,0.95); } }
   #gachaBtn small { font-size: 13px; font-weight: normal; color: #d8b8ff; }
   #gachaBtn .lk { font-size: 20px; filter: drop-shadow(0 0 6px #ffc247); }
   @keyframes gachaGlow { 0%, 100% { box-shadow: 0 0 12px rgba(255, 194, 71, 0.4), inset 0 0 12px rgba(255, 120, 220, 0.2); transform: translateY(0); } 50% { box-shadow: 0 0 30px rgba(255, 194, 71, 0.95), inset 0 0 18px rgba(255, 120, 220, 0.4); transform: translateY(-3px); } }
@@ -219,7 +194,7 @@
   .dex.lock b { color: #6a5650; }
   .dex.trophy { border: 2px solid var(--gold); background: linear-gradient(#3a2608, #1a0a0c); box-shadow: 0 0 14px rgba(255,194,71,.55); }
   .dex.trophy b { color: var(--gold); }
-  .dex.trophy::after { content: ''; position: absolute; top: 3px; right: 4px; width: 16px; height: 16px; background: var(--uiIc) no-repeat; background-size: 496px 16px; background-position: -32px 0; image-rendering: pixelated; }
+  .dex.trophy::after { content: ''; position: absolute; top: 3px; right: 4px; width: 16px; height: 16px; background: var(--uiIc) no-repeat; background-size: 512px 16px; background-position: -32px 0; image-rendering: pixelated; }
   .dex.gold { border: 2px dashed #7a5a1a; }
   .pstats { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 16px; }
   .pstats b { color: var(--gold); font-weight: 700; text-align: right; }
@@ -346,7 +321,7 @@
   @media (max-width: 640px) { #broPanel .broH > span { width: 100%; } }
   .etcrow button { white-space: nowrap; } .etcrow b { color: var(--gold); } .etcrow small { color: var(--muted); font-size: 13px; }
   /* v10.43 메인 화면 도트 UI — 받은 UI 시트 조각(src/assets/ui, tools/atlas/ui_build.py)을 그대로 틀로 쓴다. 시작 화면(#startBox)에만 적용 */
-  #startBox { --uiCard: url('__UICARD__'); --uiCardS: url('__UICARDS__'); --uiCardL: url('__UICARDL__'); --uiBar: url('__UIBAR__'); --uiBarR: url('__UIBARR__'); --uiBarD: url('__UIBARD__');
+  #startBox, #chBox { --uiCard: url('__UICARD__'); --uiCardS: url('__UICARDS__'); --uiCardL: url('__UICARDL__'); --uiBar: url('__UIBAR__'); --uiBarR: url('__UIBARR__'); --uiBarD: url('__UIBARD__');
     --uiBtn: url('__UIBTN__'); --uiBtnR: url('__UIBTNR__'); --uiArL: url('__UIARL__'); --uiArR: url('__UIARR__'); }
   #startBox button { border-radius: 0; }
   #startBox .cards { gap: 10px; }
@@ -383,6 +358,47 @@
   #startBox #diffRow #diffPlus { background-image: var(--uiArR); }
   #startBox #diffRow button:hover { filter: brightness(1.25); } #startBox #diffRow button:disabled { opacity: 0.4; }
 
+  /* v10.72 챌린지 입장 창 — 시작 화면과 같은 뼈색·검붉은 도트 UI (옛 보라 네온·리듬 게임 틀은 톤앤매너에 안 맞아 교체). 조각 = tools/atlas/chui_build.py가 찍은 1배 도트를 ×2 nearest로만 늘린다 */
+  #chBox { --uiWin: url('__CHWIN__'); --uiPnl: url('__CHPNL__'); --uiPnlG: url('__CHPNLG__'); --uiPnlR: url('__CHPNLR__'); --uiGau: url('__CHGAU__'); --uiFill: url('__CHFILL__'); --uiFillG: url('__CHFILLG__'); --uiTex: url('__CHTEX__'); }
+  #chBox .chw { position: relative; isolation: isolate; box-sizing: border-box; width: min(820px, 96vw); margin: 54px auto 8px; padding: 0 22px 2px; text-align: left; color: #f0e4d0; border-style: solid; border-width: 40px; border-image: var(--uiWin) 20 fill / 40px stretch; image-rendering: pixelated; }
+  #chBox .chw::before { content: ''; position: absolute; inset: -22px; z-index: -1; pointer-events: none; background: var(--uiTex) 0 0 / 16px 16px; image-rendering: pixelated; }
+  #chBox .chttl { position: absolute; left: 50%; top: -72px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 400px; height: 60px; border-style: solid; border-width: 0 44px; border-image: var(--uiBarR) 0 72 fill stretch; image-rendering: auto;
+    font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 22px; color: #ffe9b8; text-shadow: 2px 2px 0 #2a0808; }
+  #chBox .chttl .pi { margin-right: 8px; }
+  #chBox .chsub { margin: 0 0 14px; text-align: center; font-size: 13px; color: #c9a27a; line-height: 1.5; }
+  #chBox .pnl { box-sizing: border-box; border-style: solid; border-width: 10px; border-image: var(--uiPnl) 5 fill / 10px stretch; image-rendering: pixelated; }
+  #chBox .pnl.g { border-image-source: var(--uiPnlG); } #chBox .pnl.r { border-image-source: var(--uiPnlR); }
+  #chBox .chbody { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; }
+  #chBox .chrk { flex: 0 0 176px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #chBox .chrk small { font-size: 12px; color: #c9a27a; line-height: 1.4; }
+  #chBox .chrk b { font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 99px; line-height: 1.1; text-shadow: 4px 4px 0 #14080a; }
+  #chBox .chrk em { font-style: normal; font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 16px; color: #f0e4d0; text-shadow: 2px 2px 0 #14080a; margin: 2px 0 4px; }
+  #chBox .chst { flex: 1; min-width: 280px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  #chBox .chrow { display: grid; grid-template-columns: 112px 1fr 136px; align-items: center; gap: 12px; }
+  #chBox .chrow > span { font-size: 14px; color: #d8c0a0; white-space: nowrap; }
+  #chBox .chrow > b { text-align: right; white-space: nowrap; font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 22px; color: #ffe2a0; text-shadow: 2px 2px 0 #1a0a08; }
+  #chBox .chrow > b small { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; font-weight: 400; font-size: 12px; color: #a8947c; text-shadow: none; }
+  #chBox .gau { position: relative; isolation: isolate; height: 20px; }
+  #chBox .gau::before { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 0 12px; border-image: var(--uiGau) 0 6 fill stretch; image-rendering: pixelated; }
+  #chBox .gau i { position: absolute; left: 4px; top: 4px; height: 12px; width: calc((100% - 8px) * var(--p, 0)); background: var(--uiFill) 0 0 / 12px 12px repeat-x; image-rendering: pixelated; }
+  #chBox .gau i.full { background-image: var(--uiFillG); }
+  #chBox .chchips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  #chBox .chchips > div { padding: 2px 2px 4px; text-align: center; font-size: 12px; color: #c9a27a; white-space: nowrap; }
+  #chBox .chchips b { display: block; font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #ffe2a0; text-shadow: 2px 2px 0 #1a0a08; }
+  #chBox .chtr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  #chBox .chtr > div { padding: 2px 4px 4px; font-size: 12px; color: #8f7f70; line-height: 1.5; }
+  #chBox .chtr b { display: block; font-family: 'HSPix', "Noto Sans KR", sans-serif; font-weight: 700; font-size: 14px; color: #b8a890; }
+  #chBox .chtr .ok { color: #d8c090; } #chBox .chtr .ok b { color: #ffe2a0; }
+  #chBox .chft { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  #chBox .chft .who { font-size: 14px; color: #c9a27a; line-height: 1.6; } #chBox .chft .who b { color: #ffe2a0; } #chBox .chft .who small { display: block; font-size: 12px; color: #8f7f70; }
+  #chBox .chft .bt { display: flex; align-items: center; gap: 6px; }
+  #chBox #chX { width: 150px; height: 60px; padding: 6px 0 0; font-size: 16px; letter-spacing: 0; color: #f0e4d0; text-shadow: 1px 1px 0 #140808; background: var(--uiBtn) center / 100% 100% no-repeat; border: 0; box-shadow: none; border-radius: 0; }
+  #chBox #chX:hover { background-image: var(--uiBtnR); }
+  #chBox #chGo { position: relative; isolation: isolate; height: 66px; padding: 0 64px; font-size: 22px; letter-spacing: 0; color: #ffe9b8; text-shadow: 2px 2px 0 #2a0808; background: none; border: 0; box-shadow: none; border-radius: 0; filter: drop-shadow(0 0 10px rgba(255, 120, 60, 0.35)); }
+  #chBox #chGo::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-style: solid; border-width: 0 48px; border-image: var(--uiBarR) 0 72 fill stretch; }
+  #chBox #chGo:hover::before { filter: brightness(1.2); }
+  @media (max-width: 760px) { #chBox .chw { padding: 0 8px 2px; } #chBox .chrk { flex: 1 1 100%; } #chBox .chchips { grid-template-columns: repeat(3, 1fr); } #chBox .chtr { grid-template-columns: 1fr; } #chBox .chrow { grid-template-columns: 1fr auto; row-gap: 4px; } #chBox .chrow .gau { grid-column: 1 / -1; grid-row: 2; } #chBox .chttl { width: 320px; } }
+
   /* v10.50 모바일 전용 빌드 (html.mob · 템플릿 상수 MBL) */
   html.mob, html.mob body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   html.mob canvas { height: 100dvh; }
@@ -410,7 +426,7 @@
   <div id="broPanel" style="display:none"></div>
   <div id="startBar">
     <button id="startBtn">시작하기</button>
-    <div class="row" id="menuRow"><button id="chBtn" class="sm" style="border-color:#8a4aff">∞ 챌린지 모드</button><button id="rushBtn" class="sm" style="border-color:#ff9a3a"><span class="pi pi-sword"></span>보스 러시</button><button id="soulBtn" class="sm"><span class="pi pi-soul"></span>영혼 상점</button><button id="colBtn" class="sm"><span class="pi pi-book"></span>수집</button><button id="etcBtn" class="sm">기타</button></div>
+    <div class="row" id="menuRow"><button id="chBtn" class="sm" style="border-color:#8a4aff"><span class="pi pi-inf"></span>챌린지 모드</button><button id="rushBtn" class="sm" style="border-color:#ff9a3a"><span class="pi pi-sword"></span>보스 러시</button><button id="soulBtn" class="sm"><span class="pi pi-soul"></span>영혼 상점</button><button id="colBtn" class="sm"><span class="pi pi-book"></span>수집</button><button id="etcBtn" class="sm">기타</button></div>
   </div>
 </div>
 
@@ -9498,7 +9514,7 @@ function numSpr(txt, color, icn) {
   NUM_C.set(key, c); return c;
 }
 /* v10.67 UI 도트 아이콘: HTML은 ic(이름), 캔버스는 drawIc(이름, 가운데 x, 가운데 y, 배율) — 이모지는 쓰지 않는다 */
-const PI_N = ["lock", "unlock", "trophy", "syringe", "soul", "coin", "ticket", "stone", "heart", "snow", "fire", "bubble", "gear", "full", "book", "sparkle", "clock", "warn", "ok", "no", "sword", "skull", "chain", "mute", "wind", "crown", "note", "up", "dice", "drop", "sigil"];
+const PI_N = ["lock", "unlock", "trophy", "syringe", "soul", "coin", "ticket", "stone", "heart", "snow", "fire", "bubble", "gear", "full", "book", "sparkle", "clock", "warn", "ok", "no", "sword", "skull", "chain", "mute", "wind", "crown", "note", "up", "dice", "drop", "sigil", "inf"];
 const ic = (n, k) => PI_N.includes(n) ? `<span class="pi pi-${n}${k === 2 ? ' x2' : ''}"></span>` : '';
 function drawIc(n, x, y, k, g) { g = g || ctx; const i = PI_N.indexOf(n); if (i < 0 || !IMG.uiic) return false; const sz = 16 * (k || 1), sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; g.drawImage(IMG.uiic, i * 16, 0, 16, 16, Math.round(x - sz / 2), Math.round(y - sz / 2), sz, sz); g.imageSmoothingEnabled = sm; return true; }
 function floatNum(x, y, txt, color, ic) { if (typeof txt === 'number' && !SAVE.set.nums) return; if (nums.length < 90) nums.push({ x, y, txt, color, ic, life: 0.8 }); }
@@ -14903,7 +14919,7 @@ function chJackpot(x, y, roulette) {   // 잭팟: 화면 안 마물 즉사(강�
   const n = 4 + (rand() < 0.4 ? 1 : 0);
   for (let i = 0; i < n; i++) { const a = i / n * 6.283; chal.loot.push({ k: 'card', x, y, vx: Math.cos(a) * 200, vy: Math.sin(a) * 130, z: 40, vz: 300, v: 1, t: 0, f: 0 }); }
   chCoins(x, y, 24, 3 + Math.floor(gt / 300));
-  banner = { txt: `JACKPOT!!  화면의 마물이 모두 쓰러졌다 — 스킬 카드 ${n}장!`, t: 4, c: '#ffd23a' };
+  banner = { txt: `황금 비  화면의 마물이 모두 쓰러졌다 — 스킬 카드 ${n}장`, t: 4, c: '#ffd23a' };   // v10.72 이름을 '황금 비'로 통일(규칙 16)
   shake = Math.max(shake, 22); darkT = 0; sfx('evolve'); addRing(x, y - 30, 10, 900, 1.0, '255,220,90', 18);
   try { playUpgradeEffect('unique', '황금 비'); } catch (_) {}
 }
@@ -20611,28 +20627,28 @@ function buildCards() {
   $('shardTxt').textContent = `보유 영혼 조각 ${SAVE.shards}`;
   updateDiff(); chMenu(); achSync();
 }
-const CH_GRADES = [['S', 90, '#ffd23a'], ['A', 72, '#ff9a5a'], ['B', 52, '#c080ff'], ['C', 32, '#6ac8ff'], ['D', 1, '#9aa0b0']];
+const CH_GRADES = [['S', 90, '#ffd86a'], ['A', 72, '#ff8a5a'], ['B', 52, '#e8d4b0'], ['C', 32, '#7ab8e0'], ['D', 1, '#8a8078']];   // v10.72 등급 색을 시작 화면 팔레트(금·주홍·뼈색·강철빛)로
 function chRankScore() { const S = SAVE.ch; return Math.min(100, (S.best | 0) / 1800 * 45 + (S.bestCombo | 0) / 1000 * 30 + (S.bestLv | 0) / 50 * 15 + (S.bossBest | 0) / 6 * 10); }
-function openChMenu() {   // v10.32 챌린지 버튼 → 기록 창 → [입장]
+function openChMenu() {   // v10.32 챌린지 버튼 → 기록 창 → [입장] (v10.72 도트 UI로 교체)
   const S = SAVE.ch, sc = chRankScore(), g = S.runs ? CH_GRADES.find(q => sc >= q[1]) || CH_GRADES[4] : null, t = S.best | 0;
-  const bar = (v, max) => Math.round(Math.min(1, v / max) * 100);
-  const row = (n, pct, val, sub) => `<div class="chrow"><span>${n}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${val}${sub ? ` <small>${sub}</small>` : ''}</b></div>`;
-  const lanes = [0, 1, 2, 3].map(i => `<div class="ln" style="left:${i * 25}%"></div>`).join('') + Array.from({ length: 9 }, (_, i) => { const lane = (i * 7 + 3) % 4; return `<div class="nt" style="left:${lane * 25 + 2}%;color:${['#b47aff', '#4fc8ff', '#ffd23a', '#ff5a7a'][lane]};animation-delay:${(i * 0.29).toFixed(2)}s"></div>`; }).join('');
-  const chips = [['FEVER', S.feverTot | 0], ['JACKPOT', S.jackTot | 0], ['금제 계약', S.pactTot | 0], ['주사기', S.syrTot | 0], ['도전 횟수', S.runs | 0]].map(([n, v]) => `<div>${n}<b>${v}</b></div>`).join('');
-  const tr = TREASURES.map(q => `<div class="${SAVE.ch.tr[q.k] ? 'ok' : ''}">${SAVE.ch.tr[q.k] ? ic('ok') : ic('lock')}<b>${q.name}</b><small>${SAVE.ch.tr[q.k] ? q.desc : `${q.need / 60}분 생존하면 획득`}</small></div>`).join('');
-  const nx = g ? (g[0] === 'S' ? '최고 랭크!' : `다음 랭크 ${CH_GRADES[CH_GRADES.indexOf(g) - 1][0]}까지 ${Math.ceil(CH_GRADES[CH_GRADES.indexOf(g) - 1][1] - sc)}점`) : '첫 도전을 기다리는 중';
-  $('chWin').innerHTML = `<div class="chhd">${lanes}<div class="jl"></div><div class="ttl">∞ CHALLENGE<small>끝없는 맵 · 노히트 콤보 피버 · 5분마다 한계 돌파</small></div></div>
-    <div class="chbody"><div class="chrk"><small>RANK</small><b style="color:${g ? g[2] : '#6a5a8a'}">${g ? g[0] : '—'}</b><em>${g ? Math.round(sc) + ' pt' : 'NO DATA'}</em><small style="margin-top:4px;letter-spacing:0">${nx}</small></div>
-    <div class="chst">${row('TIME', bar(t, 1800), `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`, '/ 30:00')}${row('COMBO', bar(S.bestCombo | 0, 1000), S.bestCombo | 0, '/ 1000')}${row('LEVEL', bar(S.bestLv | 0, 50), 'Lv.' + (S.bestLv | 0), '/ 50')}${row('BOSS', bar(S.bossBest | 0, 6), S.bossBest | 0, `한 판 · 누적 ${S.bossTot | 0}`)}</div></div>
+  const pct = (v, max) => Math.round(Math.min(1, v / max) * 100);
+  const row = (icon, n, p, val, sub) => `<div class="chrow"><span>${ic(icon)}${n}</span><div class="gau" style="--p:${p / 100}"><i${p >= 100 ? ' class="full"' : ''}></i></div><b>${val}${sub ? ` <small>${sub}</small>` : ''}</b></div>`;
+  const chips = [['fire', '피버', S.feverTot | 0], ['coin', '황금 비', S.jackTot | 0], ['chain', '금제 계약', S.pactTot | 0], ['syringe', '주사기', S.syrTot | 0], ['skull', '도전 횟수', S.runs | 0]].map(([i, n, v]) => `<div class="pnl"><span>${ic(i)}${n}</span><b>${v}</b></div>`).join('');
+  const tr = TREASURES.map(q => { const has = SAVE.ch.tr[q.k]; return `<div class="pnl${has ? ' g ok' : ''}"><b>${ic(has ? 'ok' : 'lock')}${q.name}</b>${has ? q.desc : `${q.need / 60}분 생존하면 획득`}</div>`; }).join('');
+  const nx = g ? (g[0] === 'S' ? '최고 등급' : `다음 등급 ${CH_GRADES[CH_GRADES.indexOf(g) - 1][0]}까지 ${Math.ceil(CH_GRADES[CH_GRADES.indexOf(g) - 1][1] - sc)}점`) : '첫 도전을 기다린다';
+  $('chWin').innerHTML = `<div class="chttl">${ic('inf', 2)}챌린지</div>
+    <p class="chsub">끝없는 맵 · 노히트 콤보 피버 · 5분마다 한계 돌파</p>
+    <div class="chbody"><div class="chrk pnl r"><small>등급</small><b style="color:${g ? g[2] : '#6a5a58'}">${g ? g[0] : '?'}</b><em>${g ? Math.round(sc) + ' 점' : '기록 없음'}</em><small>${nx}</small></div>
+    <div class="chst">${row('clock', '생존 시간', pct(t, 1800), `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`, '/ 30:00')}${row('sword', '최고 콤보', pct(S.bestCombo | 0, 1000), S.bestCombo | 0, '/ 1000')}${row('up', '최고 레벨', pct(S.bestLv | 0, 50), 'Lv.' + (S.bestLv | 0), '/ 50')}${row('crown', '마왕 처치', pct(S.bossBest | 0, 6), S.bossBest | 0, `한 판 · 누적 ${S.bossTot | 0}`)}</div></div>
     <div class="chchips">${chips}</div><div class="chtr">${tr}</div>
-    <div class="chft"><span class="who">플레이 캐릭터: <b>${CHARS[selChar] ? CHARS[selChar].name : selChar}</b></span><button id="chX" class="sm">닫기 (Esc)</button><button id="chGo">▶ 입장 (Enter)</button></div>`;
+    <div class="chft"><span class="who">플레이 캐릭터 · <b>${CHARS[selChar] ? CHARS[selChar].name : selChar}</b><small>Enter 입장 · Esc 닫기</small></span><div class="bt"><button id="chX">닫기</button><button id="chGo">입장</button></div></div>`;
   $('chX').onclick = () => show('chBox', false); $('chGo').onclick = enterChallenge; show('chBox', true);
 }
 function enterChallenge() { show('chBox', false); amkMode = false; chMode = true; startGame(selChar); }
 function chMenu() {   // v6.20: 시작 화면의 챌린지 버튼 · 룬 · 보물
   if (BRO) { broRender(); return; }
   { const ro = rushReady(); $('rushBtn').innerHTML = ic('sword') + '보스 러시' + (ro ? '' : ' ' + ic('lock')); $('rushBtn').style.opacity = ro ? 1 : 0.6; }
-  const o = chOpen(); $('chBtn').innerHTML = o ? '∞ 챌린지 모드' : '∞ 챌린지 ' + ic('lock'); $('chBtn').style.opacity = o ? 1 : 0.6;
+  const o = chOpen(); $('chBtn').innerHTML = o ? ic('inf') + '챌린지 모드' : ic('inf') + '챌린지 ' + ic('lock'); $('chBtn').style.opacity = o ? 1 : 0.6;
   $('chInfo').innerHTML = rushLine() + (o ? `∞ 챌린지 — 끝없는 맵 · 깬 지옥 ${chClearedSets().length}곳의 마물 · 5분마다 한계 돌파 · 노히트 콤보 피버` + (SAVE.ch.best ? `  ·  최고 ${Math.floor(SAVE.ch.best / 60)}분 ${SAVE.ch.best % 60}초` : '') + (SAVE.ch.bestCombo ? ` · 최고 콤보 ${SAVE.ch.bestCombo}` : '') + `<br>보물: ${treasureLine()}` : '');
 }
 /* v10.27 보스 러시 전용 빌드 — 시작 화면: 캐릭터(전부 열림) + 마왕 큐 + 난이도·맵 기믹·시작 레벨·라운드 사이 증강 */
@@ -21446,6 +21462,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.72', '∞ 챌린지 입장 창을 도트 UI로 교체 — 뼈색 창 틀·칸 틀·막대 게이지·∞ 도트 아이콘, 표기 정리(피버·황금 비·등급)'],
   ['v10.71', '판데모니움이 9지옥으로 — 지하 38~45층에 암전·각성 원숭이·새 타락천사·종말의 쌍두천사 배치, 업적 추가'],
   ['v10.70', '성혈랑 신성한 피의 비 — 기둥 이펙트를 도트(붉은 빛기둥 + 마법진)로 교체'],
   ['v10.69', '챌린지 보상 스킬 카드 선택 창 제목의 남은 이모지 제거'],

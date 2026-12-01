@@ -538,6 +538,23 @@ KRK..KRKRK..KRK.
 ...KKRRRRRRKK...
 .....KKKKKK.....
 ................""",
+'inf': """
+................
+................
+................
+.KKKKKKKKKKKKKK.
+KKYYYYYKKYYYYYKK
+KYGGgGGYYGGgGGYK
+KGGgKgGGGGgKgGGK
+KGGKKKGGGGKKKGGK
+KGGKKKGGGGKKKGGK
+KGGYKYGGGGYKYGGK
+KgGGYGGggGGYGGgK
+KKgggggKKgggggKK
+.KKKKKKKKKKKKKK.
+................
+................
+................""",
 }
 def grid(name):
     rows = [r for r in ICONS[name].strip('\n').split('\n')]

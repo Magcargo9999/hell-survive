@@ -164,6 +164,7 @@ ASSETS = {
     '__UIARR__': 'ui/arr.webp',
     '__UIICON__': 'ui/icons.png',
     '__UIICONC__': 'ui/icons.png',
+    '__CHWIN__': 'ui/chwin.png', '__CHPNL__': 'ui/chpnl.png', '__CHPNLG__': 'ui/chpnlg.png', '__CHPNLR__': 'ui/chpnlr.png', '__CHGAU__': 'ui/chgau.png', '__CHFILL__': 'ui/chfill.png', '__CHFILLG__': 'ui/chfillg.png', '__CHTEX__': 'ui/chtex.png',
     '__TITLE__': 'title/title.webp',
     '__PFX__': 'pfx/pfx.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
