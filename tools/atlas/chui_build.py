@@ -137,6 +137,22 @@ def make_fill(top, a, b, c, bot, gap=H('150b0d')):
     im.putpixel((0, 0), top)
     return im
 
+def make_button(fill, line, lineh, base, shade2):
+    """작은 버튼 16×16 · 모서리 4 (9분할). 위는 밝은 줄, 아래는 어두운 두 줄(눌린 맛)"""
+    n = 16
+    im = new(n, n, fill)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, n - 1, n - 1], outline=K)
+    d.rectangle([1, 1, n - 2, n - 2], outline=line)
+    for i in range(1, n - 1): im.putpixel((i, 1), lineh); im.putpixel((1, i), lineh)
+    for i in range(1, n - 1):
+        im.putpixel((i, n - 2), base); im.putpixel((n - 2, i), base)
+        im.putpixel((i, n - 3), shade2); im.putpixel((n - 3, i), shade2)
+    im.putpixel((1, n - 2), base); im.putpixel((n - 2, 1), base)
+    for (x, y) in ((0, 0), (n - 1, 0), (0, n - 1), (n - 1, n - 1)): im.putpixel((x, y), T)
+    for (x, y) in ((1, 1), (n - 2, 1), (1, n - 2), (n - 2, n - 2)): im.putpixel((x, y), K)
+    return im
+
 def make_tex():
     im = new(8, 8, H('1c1215'))
     for (x, y, c) in ((1, 1, '211619'), (5, 2, '1a1013'), (3, 5, '211619'), (7, 6, '1a1013'), (6, 0, '221719'), (0, 4, '1a1013')):
@@ -165,6 +181,8 @@ def main():
         'chfill': make_fill(H('ff9a7a'), H('d8483a'), H('b0342c'), H('8a2428'), H('5a1620')),
         'chfillg': make_fill(H('fff0a0'), H('f0c050'), H('d89a30'), H('a8701e'), H('6a4414')),
         'chtex': make_tex(),
+        'chbtn': make_button(H('2c1c1e'), H('8a6e52'), H('cdb48a'), H('5a4430'), H('20131a')),
+        'chbtnr': make_button(H('6a2230'), H('c8884a'), H('f0c88a'), H('7a4a28'), H('4a1620')),
     }
     for n, im in files.items(): im.save(os.path.join(OUT, n + '.png'))
     # 미리보기

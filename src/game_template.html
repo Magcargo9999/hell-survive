@@ -321,7 +321,7 @@
   @media (max-width: 640px) { #broPanel .broH > span { width: 100%; } }
   .etcrow button { white-space: nowrap; } .etcrow b { color: var(--gold); } .etcrow small { color: var(--muted); font-size: 13px; }
   /* v10.43 메인 화면 도트 UI — 받은 UI 시트 조각(src/assets/ui, tools/atlas/ui_build.py)을 그대로 틀로 쓴다. 시작 화면(#startBox)에만 적용 */
-  #startBox, #chBox { --uiCard: url('__UICARD__'); --uiCardS: url('__UICARDS__'); --uiCardL: url('__UICARDL__'); --uiBar: url('__UIBAR__'); --uiBarR: url('__UIBARR__'); --uiBarD: url('__UIBARD__');
+  #startBox, #chBox, .dui { --uiCard: url('__UICARD__'); --uiCardS: url('__UICARDS__'); --uiCardL: url('__UICARDL__'); --uiBar: url('__UIBAR__'); --uiBarR: url('__UIBARR__'); --uiBarD: url('__UIBARD__');
     --uiBtn: url('__UIBTN__'); --uiBtnR: url('__UIBTNR__'); --uiArL: url('__UIARL__'); --uiArR: url('__UIARR__'); }
   #startBox button { border-radius: 0; }
   #startBox .cards { gap: 10px; }
@@ -359,7 +359,7 @@
   #startBox #diffRow button:hover { filter: brightness(1.25); } #startBox #diffRow button:disabled { opacity: 0.4; }
 
   /* v10.72 챌린지 입장 창 — 시작 화면과 같은 뼈색·검붉은 도트 UI (옛 보라 네온·리듬 게임 틀은 톤앤매너에 안 맞아 교체). 조각 = tools/atlas/chui_build.py가 찍은 1배 도트를 ×2 nearest로만 늘린다 */
-  #chBox { --uiWin: url('__CHWIN__'); --uiPnl: url('__CHPNL__'); --uiPnlG: url('__CHPNLG__'); --uiPnlR: url('__CHPNLR__'); --uiGau: url('__CHGAU__'); --uiFill: url('__CHFILL__'); --uiFillG: url('__CHFILLG__'); --uiTex: url('__CHTEX__'); }
+  #chBox, .dui { --uiBt: url('__CHBTN__'); --uiBtRd: url('__CHBTNR__'); --uiWin: url('__CHWIN__'); --uiPnl: url('__CHPNL__'); --uiPnlG: url('__CHPNLG__'); --uiPnlR: url('__CHPNLR__'); --uiGau: url('__CHGAU__'); --uiFill: url('__CHFILL__'); --uiFillG: url('__CHFILLG__'); --uiTex: url('__CHTEX__'); }
   #chBox .chw { position: relative; isolation: isolate; box-sizing: border-box; width: min(820px, 96vw); margin: 54px auto 8px; padding: 0 22px 2px; text-align: left; color: #f0e4d0; border-style: solid; border-width: 40px; border-image: var(--uiWin) 20 fill / 40px stretch; image-rendering: pixelated; }
   #chBox .chw::before { content: ''; position: absolute; inset: -22px; z-index: -1; pointer-events: none; background: var(--uiTex) 0 0 / 16px 16px; image-rendering: pixelated; }
   #chBox .chttl { position: absolute; left: 50%; top: -72px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 400px; height: 60px; border-style: solid; border-width: 0 44px; border-image: var(--uiBarR) 0 72 fill stretch; image-rendering: auto;
@@ -399,6 +399,65 @@
   #chBox #chGo:hover::before { filter: brightness(1.2); }
   @media (max-width: 760px) { #chBox .chw { padding: 0 8px 2px; } #chBox .chrk { flex: 1 1 100%; } #chBox .chchips { grid-template-columns: repeat(3, 1fr); } #chBox .chtr { grid-template-columns: 1fr; } #chBox .chrow { grid-template-columns: 1fr auto; row-gap: 4px; } #chBox .chrow .gau { grid-column: 1 / -1; grid-row: 2; } #chBox .chttl { width: 320px; } }
 
+  /* v10.73 나머지 창 전부 도트 UI — 시작 화면·챌린지 창과 같은 뼈색·검붉은 조각. JS가 시작할 때 창마다 .dui를 달고 내용을 .dwin(창 틀)로 감싼다(아이디·이벤트는 그대로) */
+  .dui, #gachaBox.dui { background: linear-gradient(rgba(8, 2, 4, 0.74), rgba(8, 2, 4, 0.74)), var(--uiTex) 0 0 / 16px 16px, #0a0305; padding: 8px; }
+  .dui > .dwin { position: relative; isolation: isolate; box-sizing: border-box; max-width: 98vw; margin: 56px auto 10px; padding: 0 16px 2px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #f0e4d0; text-align: center;
+    border-style: solid; border-width: 40px; border-image: var(--uiWin) 20 fill / 40px stretch; image-rendering: pixelated; }
+  .dui > .dwin::before { content: ''; position: absolute; inset: -22px; z-index: -1; pointer-events: none; background: var(--uiTex) 0 0 / 16px 16px; image-rendering: pixelated; }
+  .dui > .dwin > h2 { position: absolute; left: 50%; top: -72px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 400px; max-width: 92vw; height: 60px; margin: 0; border-style: solid; border-width: 0 44px; border-image: var(--uiBarR) 0 72 fill stretch; image-rendering: auto; white-space: nowrap;
+    font-size: 22px; color: #ffe9b8; text-shadow: 2px 2px 0 #2a0808; letter-spacing: 0; }
+  .dui .pi { vertical-align: -3px; }
+  /* 버튼 */
+  .dui button { border-radius: 0; border: 10px solid transparent; border-image: var(--uiBt) 5 fill / 10px stretch; image-rendering: pixelated; background: none !important; box-shadow: none !important; color: #f0e4d0; padding: 3px 18px; min-height: 40px; font-size: 18px; letter-spacing: 0; transition: none; text-shadow: 1px 1px 0 #14080a; }
+  .dui button.sm { padding: 0 12px; min-height: 36px; font-size: 16px; }
+  .dui button:hover:not(:disabled) { border-image-source: var(--uiBtRd); color: #fff4d0; transform: none; }
+  .dui button:active:not(:disabled) { transform: translateY(2px); }
+  .dui button:disabled { opacity: 0.45; filter: grayscale(0.7); cursor: not-allowed; }
+  .dui button.on, .dui .hubtabs button.on, .dui .dextabs button.on, .dui .gtop .on { border-image-source: var(--uiBtRd); color: #ffe9b8; }
+  .dui #retryBtn, .dui #resumeBtn, .dui #slotSpin, .dui #rouBtn, .dui #gOne, .dui #gTen, .dui #hReroll, .dui .pick { border-image-source: var(--uiBtRd); color: #ffe9b8; }
+  .dui #retryBtn:hover, .dui #resumeBtn:hover, .dui #slotSpin:hover, .dui #rouBtn:hover, .dui #gOne:hover, .dui #gTen:hover, .dui #hReroll:hover:not(:disabled), .dui .pick:hover:not(:disabled) { filter: brightness(1.25); }
+  .dui .pick { padding: 0 8px; min-height: 34px; font-size: 16px; }
+  .dui .ban { border-width: 6px; border-image-slice: 5; border-image-width: 6px; padding: 0 8px; min-height: 0; font-size: 13px; top: -12px; right: -8px; border-image-source: var(--uiBtRd); }
+  .dui .gbtns button { min-width: 200px; }
+  .dui .gbtns button small { color: #ffe2a0; }
+  /* 칸 틀 */
+  .dui .panel { background: none; border: 10px solid transparent; border-image: var(--uiPnl) 5 fill / 10px stretch; image-rendering: pixelated; border-radius: 0; padding: 4px 10px; box-sizing: border-box; }
+  .dui .card { background: none; border: 10px solid transparent; border-image: var(--uiPnl) 5 fill / 10px stretch; image-rendering: pixelated; border-radius: 0; box-shadow: none; padding: 8px 6px; color: #f0e4d0; transition: none; }
+  .dui .card:hover { border-image-source: var(--uiPnlG); transform: none; }
+  .dui .card strong { font-size: 19px; color: #ffe2a0; text-shadow: 1px 1px 0 #14080a; }
+  .dui .card .newb { top: -16px; left: -14px; border-radius: 0; background: #e8b850; color: #2a0808; border: 2px solid #14080a; box-shadow: none; font-size: 14px; padding: 1px 8px; }
+  .dui .card.syn { border-image-source: var(--uiPnlG); box-shadow: none; }
+  .dui .card.finc { border-image-source: var(--uiPnlG); animation: none; }
+  .dui .card.finc strong { color: #cfe8ff; text-shadow: 1px 1px 0 #14080a; }
+  .dui .card.finc::after { display: none; }
+  .dui .card.ultc { border-image-source: var(--uiPnlR); background: none; animation: none; }
+  .dui .card.ultc strong { text-shadow: 1px 1px 0 #14080a; }
+  .dui .card.ultc::before { background: #5c1824; color: #ffe2a0; border: 2px solid #e8b850; border-radius: 0; box-shadow: none; top: -16px; padding: 1px 10px; }
+  .dui .card.ultc::after { display: none; }
+  .dui .card .crole, .dui .card .cweak, .dui .card .cget { border-radius: 0; }
+  .dui .card .tipd { border-radius: 0; background: #14080c; border-color: #8a6e52; box-shadow: none; }
+  .dui .cw { gap: 8px; }
+  /* 게이지 (가챠 천장 · 조각 막대) */
+  .dui .gpity { position: relative; isolation: isolate; height: 20px; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .dui .gpity::before { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 0 12px; border-image: var(--uiGau) 0 6 fill stretch; image-rendering: pixelated; }
+  .dui .gpity i { position: absolute; left: 4px; top: 4px; height: 12px; background: var(--uiFill) 0 0 / 12px 12px repeat-x; image-rendering: pixelated; transition: none; }
+  /* 입력 */
+  .dui select, .dui input[type=text], .dui textarea { font-family: inherit; color: #f0e4d0; background: #1c1215; border: 2px solid #8a6e52; border-radius: 0; outline: none; }
+  .dui select:focus, .dui input[type=text]:focus, .dui textarea:focus { border-color: #e8b850; }
+  .dui input[type=range], .dui input[type=checkbox] { accent-color: #d6262f; }
+  .dui ::-webkit-scrollbar { width: 12px; height: 12px; } .dui ::-webkit-scrollbar-track { background: #1c1215; } .dui ::-webkit-scrollbar-thumb { background: #8a6e52; border: 2px solid #1c1215; } .dui ::-webkit-scrollbar-thumb:hover { background: #cdb48a; }
+  /* 둥근 모서리·네온 번짐 걷어내기 */
+  .dui .dex, .dui .hslot, .dui .hcell, .dui .scard, .dui .scard .sart, .dui .gban, .dui .gcard, .dui .hcore, .dui .hcube, .dui .horb, .dui .achrow, .dui .etcrow, .dui .grade, .dui .gbig, .dui #patchList { border-radius: 0; }
+  .dui .gban { box-shadow: none; border-color: #8a6e52; }
+  .dui .hcore { background: none; border: 10px solid transparent; border-image: var(--uiPnl) 5 fill / 10px stretch; image-rendering: pixelated; }
+  .dui .dex.trophy, .dui .scard.unique, .dui .hslot.epic, .dui .hslot.unique, .dui .hslot.legend { box-shadow: none; }
+  .dui .dexlist { width: min(820px, calc(96vw - 130px)); }
+  .dui .shoplist, .dui .achlist { width: min(760px, calc(96vw - 130px)); }
+  .dui .setg { color: #e8b850; font-family: 'HSPix', "Noto Sans KR", sans-serif; }
+  .dui .shoprow, .dui .achrow, .dui .etcrow { border-bottom: 2px solid #3a2428; }
+  #gRes .gbig, #gRes .gcard { border-radius: 0; }
+  .dui .hfuse, .dui .hinv { border-radius: 0; background: none; border: 10px solid transparent; border-image: var(--uiPnl) 5 fill / 10px stretch; image-rendering: pixelated; box-sizing: border-box; }
+  .dui .hslot, .dui .hcell, .dui .scard { background-color: #1c1215; }
   /* v10.50 모바일 전용 빌드 (html.mob · 템플릿 상수 MBL) */
   html.mob, html.mob body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   html.mob canvas { height: 100dvh; }
@@ -525,7 +584,7 @@
 </div>
 <div id="gRes"></div>
 <div class="overlay" id="heartBox">
-  <h2 style="color:#ff8aa8">마왕 심장</h2>
+  <h2>마왕 심장</h2>
   <div class="hubtabs" data-hub="col" data-cur="heart"></div>
   <div class="gtop"><span id="hShards" style="color:var(--gold);font-weight:bold"></span><button id="hHelpBtn" class="sm help" title="도움말">?</button><button id="hClose" class="sm">닫기</button></div>
   <div class="hslots" id="hSlots"></div><p id="hSum" class="hsum"></p>
@@ -576,6 +635,14 @@
 <script>
 (() => {
 'use strict';
+
+// v10.73 도트 UI: 시작·챌린지 말고 모든 창을 .dwin(창 틀)로 감싼다 — 안쪽 요소의 id·이벤트는 그대로
+document.querySelectorAll('.overlay').forEach(o => {
+  if (o.id === 'startBox' || o.id === 'chBox') return;
+  const w = document.createElement('div'); w.className = 'dwin';
+  while (o.firstChild) w.appendChild(o.firstChild);
+  o.appendChild(w); o.classList.add('dui');
+});
 const FONT = '"Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
 const PFONT = '"HSPix", ' + FONT;   // v10.66 도트 글꼴: 15px 이상 굵은 안내 글씨·배너에만 (작은 글씨는 FONT)
 try { document.fonts && document.fonts.load('bold 16px HSPix'); } catch (_) {}   // v9.41 폰트 한 벌
@@ -21462,6 +21529,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.73', '나머지 창 전부 도트 UI — 레벨업·진화·일시정지·설정·종료·기타·상점·심장·가챠·도감·업적·룰렛·제단에 뼈색 창 틀·제목 판·도트 버튼·칸 틀·게이지 적용'],
   ['v10.72', '∞ 챌린지 입장 창을 도트 UI로 교체 — 뼈색 창 틀·칸 틀·막대 게이지·∞ 도트 아이콘, 표기 정리(피버·황금 비·등급)'],
   ['v10.71', '판데모니움이 9지옥으로 — 지하 38~45층에 암전·각성 원숭이·새 타락천사·종말의 쌍두천사 배치, 업적 추가'],
   ['v10.70', '성혈랑 신성한 피의 비 — 기둥 이펙트를 도트(붉은 빛기둥 + 마법진)로 교체'],
