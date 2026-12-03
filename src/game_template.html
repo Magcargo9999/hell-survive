@@ -692,7 +692,7 @@ const ARCHER_FIN = {
     anim: { idle: { row: 0, n: 7, fps: 8 }, walk: { row: 1, n: 8, fps: 14 }, attack: { row: 2, n: 5, fps: 14 }, charge: { row: 3, n: 2, fps: 7 }, hit: { row: 4, n: 5, fps: 14 }, death: { row: 5, n: 6, fps: 8 } } },
 };
 // v8.16 해골 궁수 최종 진화형 (Lv.20): 시트 한 장(IMG.skelF)을 프레임 사각형 `fr`로 자른다 · 칠흑의 대궁 화살은 IMG.skelFa. 그림이 아직 안 불러와졌으면 옛 형태로 (lazy)
-const SKELF_FR = {"idle":[[0,0,123,118,48,118],[125,0,110,118,48,118],[237,0,99,118,48,118],[338,0,101,117,48,117],[441,0,104,118,48,118],[547,0,111,118,48,118]],"walk":[[660,0,102,100,41,100],[764,0,98,98,41,98],[864,0,94,98,41,98],[0,120,95,98,41,98],[97,120,105,100,41,100],[204,120,85,100,41,100],[291,120,98,92,41,92],[391,120,120,100,41,100]],"attack":[[513,120,104,128,53,128],[619,120,127,128,53,128],[748,120,105,128,53,128],[855,120,113,128,53,128],[0,250,112,128,53,128],[114,250,109,128,53,128]],"hit":[[225,250,173,96,86,96],[400,250,158,93,73,93],[560,250,131,95,65,95],[693,250,210,85,104,85]],"death":[[905,250,97,92,48,92],[0,380,134,83,68,83],[136,380,113,79,56,79],[251,380,165,67,82,67],[418,380,136,93,68,93],[556,380,65,90,32,90]],"skill":[[623,380,117,139,56,139],[742,380,109,135,56,135],[853,380,114,128,56,128],[0,521,114,140,56,140]]};
+const SKELF_FR = {"idle":[[0,0,123,113,48,113],[125,0,110,112,48,112],[237,0,99,112,48,112],[338,0,101,111,48,111],[441,0,104,112,48,112],[547,0,111,113,48,113]],"walk":[[660,0,102,100,41,100],[764,0,98,98,41,98],[864,0,94,98,41,98],[0,120,95,96,41,96],[97,120,105,100,41,100],[204,120,85,100,41,100],[291,120,98,92,41,92],[391,120,120,100,41,100]],"attack":[[513,120,104,123,53,123],[619,120,127,126,53,126],[748,120,105,122,53,122],[855,120,113,125,53,125],[0,250,112,122,53,122],[114,250,109,125,53,125]],"hit":[[225,250,173,96,86,96],[400,250,158,93,73,93],[560,250,131,95,65,95],[693,250,210,85,104,85]],"death":[[905,250,97,87,48,87],[0,380,134,77,68,77],[136,380,113,73,56,73],[251,380,165,62,82,62],[418,380,136,87,68,87],[556,380,65,84,32,84]],"skill":[[623,380,117,137,56,137],[742,380,109,129,56,129],[853,380,114,125,56,125],[0,521,114,134,56,134]]};
 const SKEL_FIN = { src: 'skelF', name: '저주받은 해골 궁수 (최종 진화)', cw: 128, ch: 125, ws: 0.95, flip: 1, hitF: 4, sh: 28, aim: 0.36, ax: 50, pv: [0, 0], rgb: '170,80,255', c1: '#a64bff', c2: '#e6c8ff',
   anim: { idle: { n: 6, fps: 8, fr: SKELF_FR.idle }, walk: { n: 8, fps: 13, fr: SKELF_FR.walk }, attack: { n: 6, fps: 12, fr: SKELF_FR.attack }, hit: { n: 4, fps: 12, fr: SKELF_FR.hit }, death: { n: 6, fps: 8, fr: SKELF_FR.death }, skill: { n: 4, fps: 10, fr: SKELF_FR.skill } } };
 const archerForm = (route, form) => (form >= 2 && route === 'skel' && IMG.skelF && SKEL_FIN) || (form >= 2 && route === 'elf' && P && ARCHER_FIN[P.fin || 'red']) || (form > 0 && ARCHER_ROUTE_FORMS[route]) || ARCHER_FORMS[0];
@@ -3645,7 +3645,7 @@ function shkSpr(row, f, x, y, k, flip, alpha, img, center) {   // center: 그림
   const sk = SHK_SKIP[row]; if (sk && sk.includes(fi)) fi = (fi + 1) % L.length;
   const r = L[fi], cut = img === IMG.shk && SHK_FADE.includes(row) ? shkCut(img, r) : null;   // 몸 동작 줄은 그대로, 빽빽한 이펙트 줄만 가장자리 마스크
   ctx.save(); ctx.imageSmoothingEnabled = false; if (alpha !== undefined) ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1);
+  ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); nnShrink(ctx, k);
   const ox = center ? r[2] / 2 : r[4], oy = center ? r[3] / 2 : r[5];
   if (cut) ctx.drawImage(cut, 0, 0, r[2], r[3], -ox * k, -oy * k, r[2] * k, r[3] * k);
   else ctx.drawImage(img, r[0], r[1], r[2], r[3], -ox * k, -oy * k, r[2] * k, r[3] * k); ctx.restore();
@@ -3885,7 +3885,7 @@ function updateToxFx(dt) {
 function toxSpr(row, f, x, y, k, flip, alpha, img, center) {
   const L = TOXF[row]; if (!L || !img) return; const r = L[((f % L.length) + L.length) % L.length];
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; if (alpha !== undefined) ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-  ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1);
+  ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); nnShrink(ctx, k);
   const ox = center ? r[2] / 2 : r[4], oy = center ? r[3] / 2 : r[5];
   ctx.drawImage(img, r[0], r[1], r[2], r[3], -ox * k, -oy * k, r[2] * k, r[3] * k); ctx.restore();
 }
@@ -4256,7 +4256,7 @@ function drawAdmBody(g, x, y, k, o) {   // o: { face, t, an, anT, swing, anchor(
 function admSpr(g, row, f, x, y, k, flip, alpha, img) {
   const L = ADMF[row]; if (!L || !img) return; const r = L[((f % L.length) + L.length) % L.length];
   g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (alpha !== undefined) g.globalAlpha = Math.max(0, Math.min(1, alpha));
-  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
+  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1); nnShrink(g, k);
   g.drawImage(img, r[0], r[1], r[2], r[3], -r[4] * k, -r[5] * k, r[2] * k, r[3] * k); g.restore();
 }
 const ADM_K = 1.7;   // 시트 몸 크기 배율
@@ -4387,7 +4387,7 @@ const kgFloorD = (x, y, cx, cy) => Math.hypot(x - cx, (y - cy) * 1.5);   // 바�
 function kgSpr(g, key, f, x, y, k, flip, alpha, img) {
   const L = KGF[key]; img = img || IMG.kng; if (!L || !img) return; const r = L[((f % L.length) + L.length) % L.length];
   g.save(); g.imageSmoothingEnabled = false; if (alpha !== undefined) g.globalAlpha = Math.max(0, Math.min(1, alpha));
-  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
+  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1); nnShrink(g, k);
   g.drawImage(img, r[0], r[1], r[2], r[3], -r[4] * k, -r[5] * k, r[2] * k, r[3] * k); g.restore();
 }
 function kgSpot(cx, cy, dMin, dMax, tries) {   // (cx,cy) 둘레 dMin~dMax 바닥 위 무작위 자리 (못 찾으면 null)
@@ -5338,7 +5338,7 @@ function rdSpr(g, key, i, x, y, face, k, alpha, white) {   // 아틀라스 한 �
 function rdFx(key, i, x, y, k, alpha, face, white) {   // v9.21 이펙트 아틀라스 한 칸 (가시·기둥·최종 형태는 아래 가운데 · 구슬·룬은 가운데가 기준)
   const L = RDX[key], f = L && L[i % L.length]; if (!f || !IMG.rudfx) return false;
   ctx.save(); ctx.imageSmoothingEnabled = false; if (alpha !== undefined) ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.translate(Math.round(x), Math.round(y)); if (face < 0) ctx.scale(-1, 1);
+  ctx.translate(Math.round(x), Math.round(y)); if (face < 0) ctx.scale(-1, 1); nnShrink(ctx, k);
   const a = [IMG.rudfx, f[0], f[1], f[2], f[3], -f[4] * k, -f[5] * k, f[2] * k, f[3] * k]; ctx.drawImage(...a);
   if (white) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = clamp(white, 0, 0.6); ctx.drawImage(...a); }
   ctx.restore(); return true;
@@ -7679,7 +7679,7 @@ const vfCount = k => { let n = 0; for (const q of enemies) if (q.kind === k && q
 function vfSpr(g, key, f, x, y, k, flip, alpha, img) {
   const L = VFF[key]; img = img || IMG.vft; if (!L || !img) return; const r = L[((f % L.length) + L.length) % L.length];
   g.save(); g.imageSmoothingEnabled = false; if (alpha !== undefined) g.globalAlpha = Math.max(0, Math.min(1, alpha));
-  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
+  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1); nnShrink(g, k);
   g.drawImage(img, r[0], r[1], r[2], r[3], -r[4] * k, -r[5] * k, r[2] * k, r[3] * k); g.restore();
 }
 function vfBleed() { if (P.inv > 0 || P.shield > 0) return; P.bleedT = VF.bleed; P.bleedDps = VF.bleedDps * (1 + 0.1 * (P.tier || 0)); }
@@ -8017,7 +8017,7 @@ const qnCount = k => { let n = 0; for (const q of enemies) if (q.kind === k && q
 function qnSpr(g, key, f, x, y, k, flip, alpha, img) {
   const L = QNF[key]; img = img || IMG.qn; if (!L || !img) return; const r = L[((f % L.length) + L.length) % L.length];
   g.save(); g.imageSmoothingEnabled = false; if (alpha !== undefined) g.globalAlpha = Math.max(0, Math.min(1, alpha));
-  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
+  g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1); nnShrink(g, k);
   g.drawImage(img, r[0], r[1], r[2], r[3], -r[4] * k, -r[5] * k, r[2] * k, r[3] * k); g.restore();
 }
 /* 독성 포자 (A) — 곧게 날아가는 투사체 */
@@ -15294,7 +15294,7 @@ function drawCutDeath(m, x, y) { const f = Math.min(4, Math.floor(m.t * 5)), fad
  * ============================================================ */
 const HRF = {"rig":{"idle":[[0,0,131,111,65.5,111],[133,0,112,111,56.0,111],[247,0,83,111,41.5,111],[332,36,59,75,29.5,75]],"walk":[[0,119,115,84,57.5,84],[117,114,93,89,46.5,89],[212,114,98,89,49.0,89],[312,113,93,90,46.5,90],[407,113,101,90,50.5,90],[510,114,98,89,49.0,89],[610,114,99,89,49.5,89],[711,113,109,90,54.5,90]],"dash":[[0,206,167,87,83.5,87],[169,210,111,83,55.5,83],[282,208,149,85,74.5,85],[433,205,167,88,83.5,88],[602,205,166,88,83.0,88],[770,206,162,87,81.0,87]],"slash":[[0,295,167,90,83.5,90],[169,295,166,90,83.0,90],[337,296,133,89,66.5,89],[472,296,150,89,75.0,89],[624,295,154,90,77.0,90],[780,295,146,90,73.0,90]],"curse":[[0,390,143,103,71.5,103],[145,405,113,88,56.5,88],[260,388,108,105,54.0,105],[370,387,97,106,48.5,106],[469,387,89,106,44.5,106],[560,387,81,106,40.5,106],[643,387,143,106,71.5,106]],"hit":[[0,498,71,84,35.5,84],[73,496,81,86,40.5,86],[156,496,84,86,42.0,86],[242,495,89,87,44.5,87]],"death":[[0,586,103,88,51.5,88],[105,584,103,90,51.5,90],[210,598,103,76,51.5,76],[315,605,103,69,51.5,69],[420,608,103,66,51.5,66],[525,593,103,81,51.5,81]]},"nerk":{"idle":[[0,676,132,142,66.0,142],[134,676,118,142,59.0,142],[254,682,116,136,58.0,136],[372,680,122,138,61.0,138]],"walk":[[0,834,134,114,67.0,114],[136,822,120,126,60.0,126],[258,820,106,128,53.0,128],[366,820,90,128,45.0,128],[458,824,76,124,38.0,124],[536,820,78,128,39.0,128],[616,820,92,128,46.0,128],[710,824,126,124,63.0,124]],"atk":[[0,954,200,132,100.0,132],[202,950,226,136,113.0,136],[430,952,250,134,125.0,134],[682,950,190,136,95.0,136],[874,956,152,130,76.0,130],[1028,956,214,130,107.0,130]],"dash":[[0,1126,128,126,64.0,126],[130,1118,94,134,47.0,134],[226,1112,134,140,67.0,140],[362,1092,134,160,67.0,160],[498,1088,136,164,68.0,164],[636,1088,134,164,67.0,164]],"summon":[[0,1254,114,158,57.0,158],[116,1282,98,130,49.0,130],[216,1258,116,154,58.0,154],[334,1258,102,154,51.0,154],[438,1254,116,158,58.0,158],[556,1256,106,156,53.0,156],[664,1254,114,158,57.0,158],[780,1254,104,158,52.0,158]],"howl":[[0,1426,124,192,62.0,192],[126,1442,142,176,71.0,176],[270,1414,148,204,74.0,204],[420,1426,214,192,107.0,192],[636,1434,206,184,103.0,184],[844,1420,186,198,93.0,198],[1032,1414,222,204,111.0,204],[1256,1414,216,204,108.0,204]],"hit":[[0,1620,128,124,64.0,124],[130,1628,114,116,57.0,116],[246,1620,94,124,47.0,124],[342,1624,118,120,59.0,120]],"death":[[0,1746,156,124,78.0,124],[158,1754,164,116,82.0,116],[324,1758,150,112,75.0,112],[476,1778,144,92,72.0,92],[622,1762,128,108,64.0,108],[752,1796,180,74,90.0,74]]}};
 const HORSE = { rig: { k: 1.3, sp: 128, hp: 1.1, r: 34, face: { idle: -1, walk: -1, hit: -1, death: -1, curse: -1, dash: 1, slash: 1 }, name: '혈혼마 리고르' },
-  nerk: { k: 0.95, sp: 124, hp: 1.1, r: 32, face: { idle: -1, walk: -1, hit: -1, death: -1, atk: -1, summon: -1, howl: -1, dash: -1 }, name: '네르칸' } };
+  nerk: { k: 1, sp: 124, hp: 1.1, r: 32, face: { idle: -1, walk: -1, hit: -1, death: -1, atk: -1, summon: -1, howl: -1, dash: -1 }, name: '네르칸' } };
 function spawnHorse(kind) {
   P.miniDone = true;
   const H = HORSE[kind], a = rand() * 6.283, d = Math.hypot(W, H_()) / 2 + 90, hp = MINI_HP * (1 + 0.3 * P.tier) * H.hp;
@@ -17163,7 +17163,7 @@ function whSpr(g, key, i, x, y, face, k, alpha, white) {   // 몸 아틀라스 �
 function whfx(g, key, i, x, y, k, alpha, o) {   // 이펙트 한 칸 — 기본: 아래 가운데가 (x,y) · o.mid = 가운데가 (x,y) · o.rot 회전 · o.add 'lighter'
   const L = WHX[key], f = L && L[((i % L.length) + L.length) % L.length]; if (!f || !IMG.whlfx) return false; o = o || {};
   g.save(); g.imageSmoothingEnabled = false; if (alpha !== undefined) g.globalAlpha = clamp(alpha, 0, 1); if (o.add) g.globalCompositeOperation = 'lighter';
-  g.translate(Math.round(x), Math.round(y)); if (o.rot) g.rotate(o.rot); if (o.flip) g.scale(-1, 1);
+  g.translate(Math.round(x), Math.round(y)); if (o.rot) g.rotate(o.rot); if (o.flip) g.scale(-1, 1); nnShrink(g, k);
   g.drawImage(IMG.whlfx, f[0], f[1], f[2], f[3], -f[2] * k / 2, o.mid ? -f[3] * k / 2 : -f[3] * k, f[2] * k, f[3] * k); g.restore(); return true;
 }
 const WH_WCACHE = {};
@@ -19694,10 +19694,11 @@ function twSpr(key, i, x, y, alpha, add) {   // 본체 한 칸 (기준 = 받침�
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = alpha === undefined ? 1 : clamp(alpha, 0, 1); if (add) ctx.globalCompositeOperation = 'lighter';
   ctx.drawImage(IMG.twa, f[0], f[1], f[2], f[3], Math.round(x - f[4] * 2), Math.round(y - f[5] * 2), f[2] * 2, f[3] * 2); ctx.restore(); return true;
 }
+function nnShrink(g, s) { const T = g.getTransform(); if (Math.abs(s) * Math.hypot(T.a, T.b) < 0.999) g.imageSmoothingEnabled = true; }   // v10.75 각지게 1배 미만 축소 = 선 끊김 → 그때만 부드럽게
 function twFx(key, i, x, y, sx, sy, rot, alpha, add) {   // 이펙트 한 칸 (기준 = 칸 가운데)
   const L = TWAX[key], f = L && L[clamp(i | 0, 0, L.length - 1)]; if (!f || !IMG.twafx || alpha <= 0) return;
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = clamp(alpha, 0, 1); if (add) ctx.globalCompositeOperation = 'lighter';
-  ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.drawImage(IMG.twafx, f[0], f[1], f[2], f[3], -f[4] * sx, -f[5] * sy, f[2] * sx, f[3] * sy); ctx.restore();
+  ctx.translate(x, y); if (rot) ctx.rotate(rot); nnShrink(ctx, Math.min(Math.abs(sx), Math.abs(sy))); ctx.drawImage(IMG.twafx, f[0], f[1], f[2], f[3], -f[4] * sx, -f[5] * sy, f[2] * sx, f[3] * sy); ctx.restore();
 }
 function twArmSpr(side, x, y, rot, k, alpha) {   // 곧게 뻗은 가운데 팔 (기준 = 어깨) — 왼팔은 왼쪽(π), 오른팔은 오른쪽(0)을 향한 그림
   const f = TWAF[side < 0 ? 'arm_l' : 'arm_r'][0]; if (!f || !IMG.twa) return;
@@ -19712,7 +19713,7 @@ function twHaloSpr(H, inner, x, y, alpha) {   // 광륜 칼날: 받은 링 그�
     ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1); ctx.imageSmoothingEnabled = false;
     ctx.translate(x + Math.cos(m) * R.off, y + Math.sin(m) * R.off);
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 900, s0 + R.ang, s1 + R.ang); ctx.closePath(); ctx.clip();
-    ctx.rotate(R.ang); ctx.drawImage(IMG.twafx, f[0], f[1], f[2], f[3], -f[4] * R.s, -f[5] * R.s, f[2] * R.s, f[3] * R.s); ctx.restore();
+    ctx.rotate(R.ang); nnShrink(ctx, R.s); ctx.drawImage(IMG.twafx, f[0], f[1], f[2], f[3], -f[4] * R.s, -f[5] * R.s, f[2] * R.s, f[3] * R.s); ctx.restore();
   }
 }
 function drawTwaBoss(e, x, y) {
@@ -21560,6 +21561,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.75', '도트 정리 — 해골 궁수 최종 발밑 바닥선·혈혼마 리고르 칸 위 시트 테두리와 글씨·캐릭터와 미니 보스 칸 가장자리 잘린 부스러기를 지웠다. 네르칸 1배, 작게 줄여 그리는 마왕 이펙트는 선이 끊기지 않게 부드럽게'],
   ['v10.74', '카드 선택 렉 수정 — 진화 갈림길·최종 진화 그림을 선택 창이 떠 있는 동안 미리 만들어, 고르는 순간·진화 연출이 끊기지 않는다'],
   ['v10.73', '나머지 창 전부 도트 UI — 레벨업·진화·일시정지·설정·종료·기타·상점·심장·가챠·도감·업적·룰렛·제단에 뼈색 창 틀·제목 판·도트 버튼·칸 틀·게이지 적용'],
   ['v10.72', '∞ 챌린지 입장 창을 도트 UI로 교체 — 뼈색 창 틀·칸 틀·막대 게이지·∞ 도트 아이콘, 표기 정리(피버·황금 비·등급)'],
