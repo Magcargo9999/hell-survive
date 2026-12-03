@@ -147,10 +147,10 @@
   .gbtns button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
   .gprob { font-size: 13px; color: #b9a0c8; max-width: 760px; }
   .grade { display: inline-block; padding: 2px 10px; border-radius: 10px; font-weight: bold; font-size: 13px; color: #fff; letter-spacing: 0.05em; }
-  .grade.unique { background: linear-gradient(90deg, #d4880a, #ffe066); color: #2a1600; box-shadow: 0 0 12px #ffcf4a; } .grade.epic { background: linear-gradient(90deg, #7b2cff, #e07dff); box-shadow: 0 0 10px #c77dff; } .grade.rare { background: linear-gradient(90deg, #1c6dd0, #4fd0ff); box-shadow: 0 0 8px #4fb3ff; } .grade.frag { background: #5a5262; }
+  .grade.unique { background: linear-gradient(90deg, #d4880a, #ffe066); color: #2a1600; box-shadow: 0 0 12px #ffcf4a; } .grade.epic { background: linear-gradient(90deg, #7b2cff, #e07dff); box-shadow: 0 0 10px #c77dff; } .grade.rare { background: linear-gradient(90deg, #6e6e80, #d8d8e4); color: #16161e; box-shadow: 0 0 8px #b9b9c8; }   /* v10.77 레어 = 심장과 같은 은회색 */ .grade.frag { background: #5a5262; }
   .sgrid { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .scard { width: 210px; padding: 10px; border-radius: 14px; background: rgba(20, 6, 26, 0.9); border: 2px solid #4a3a52; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  .scard.unique { border-color: #ffcf4a; box-shadow: 0 0 14px rgba(255, 207, 74, 0.45); } .scard.epic { border-color: #9a5ad8; } .scard.rare { border-color: #3a8ad8; } .scard.on { box-shadow: 0 0 22px #ffc247; border-color: #ffc247; }
+  .scard.unique { border-color: #ffcf4a; box-shadow: 0 0 14px rgba(255, 207, 74, 0.45); } .scard.epic { border-color: #9a5ad8; } .scard.rare { border-color: #8a8a98; } .scard.on { box-shadow: 0 0 22px #ffc247; border-color: #ffc247; }
   .scard .sart { width: 190px; height: 200px; border-radius: 10px; overflow: hidden; background: #0c0410; display: flex; align-items: center; justify-content: center; }
   .scard .sart img { width: 100%; height: 100%; object-fit: cover; }
   .scard .sil { filter: grayscale(100%) brightness(0.16); }
@@ -161,17 +161,17 @@
   #gRes { position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(4, 0, 8, 0.95); padding: 16px; box-sizing: border-box; overflow-y: auto; }
   #gRes.show { display: flex; }
   .gorb { width: 120px; height: 120px; border-radius: 50%; animation: gOrb 1.1s ease-in forwards; }
-  .gorb.unique { background: radial-gradient(circle, #fff 0%, #ffe066 35%, rgba(212, 136, 10, 0) 70%); } .gorb.epic { background: radial-gradient(circle, #fff 0%, #e07dff 35%, rgba(123, 44, 255, 0) 70%); } .gorb.rare { background: radial-gradient(circle, #fff 0%, #4fd0ff 35%, rgba(28, 109, 208, 0) 70%); } .gorb.frag { background: radial-gradient(circle, #fff 0%, #c8b8d8 35%, rgba(90, 82, 98, 0) 70%); }
+  .gorb.unique { background: radial-gradient(circle, #fff 0%, #ffe066 35%, rgba(212, 136, 10, 0) 70%); } .gorb.epic { background: radial-gradient(circle, #fff 0%, #e07dff 35%, rgba(123, 44, 255, 0) 70%); } .gorb.rare { background: radial-gradient(circle, #fff 0%, #d8d8e4 35%, rgba(150, 150, 170, 0) 70%); } .gorb.frag { background: radial-gradient(circle, #fff 0%, #c8b8d8 35%, rgba(90, 82, 98, 0) 70%); }
   @keyframes gOrb { 0% { transform: scale(0.2); opacity: 0; } 55% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(7); opacity: 0; } }
   .gbig { max-height: 64vh; border-radius: 14px; overflow: hidden; border: 3px solid; animation: gReveal 0.8s both; }
-  .gbig.unique { border-color: #ffe066; box-shadow: 0 0 60px #ffcf4a; } .gbig.epic { border-color: #e07dff; box-shadow: 0 0 50px #c77dff; } .gbig.rare { border-color: #4fd0ff; box-shadow: 0 0 40px #4fb3ff; }
+  .gbig.unique { border-color: #ffe066; box-shadow: 0 0 60px #ffcf4a; } .gbig.epic { border-color: #e07dff; box-shadow: 0 0 50px #c77dff; } .gbig.rare { border-color: #d8d8e4; box-shadow: 0 0 40px #b9b9c8; }
   .gbig img { display: block; max-height: 64vh; max-width: 90vw; }
   @keyframes gReveal { from { transform: scale(1.25); filter: brightness(4) blur(6px); opacity: 0; } to { transform: none; filter: none; opacity: 1; } }
   .gname { display: flex; flex-direction: column; align-items: center; gap: 4px; } .gname b { font-size: 28px; color: #fff3c4; text-shadow: 0 0 14px #ff6ad5; } .gname small { color: #e8d0ff; }
   .ggrid { display: grid; grid-template-columns: repeat(5, 130px); gap: 12px; } @media (max-width: 760px) { .ggrid { grid-template-columns: repeat(3, 110px); } }
   .gcard { position: relative; height: 180px; border-radius: 10px; overflow: hidden; border: 3px solid #5a5262; background: #140812; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; animation: gFlip 0.45s both; }
   .gcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .gcard.frag img { opacity: 0.45; filter: saturate(0.6); } .gcard.unique { border-color: #ffe066; box-shadow: 0 0 24px #ffcf4a; } .gcard.epic { border-color: #e07dff; box-shadow: 0 0 20px #c77dff; } .gcard.rare { border-color: #4fd0ff; box-shadow: 0 0 14px #4fb3ff; }
+  .gcard.frag img { opacity: 0.45; filter: saturate(0.6); } .gcard.unique { border-color: #ffe066; box-shadow: 0 0 24px #ffcf4a; } .gcard.epic { border-color: #e07dff; box-shadow: 0 0 20px #c77dff; } .gcard.rare { border-color: #d8d8e4; box-shadow: 0 0 14px #b9b9c8; }
   .gcard .grade { position: absolute; top: 6px; left: 6px; } .gcard b, .gcard small { position: relative; z-index: 1; width: 100%; background: rgba(0, 0, 0, 0.7); font-size: 13px; padding: 2px 0; color: #fff; } .gcard small { color: var(--gold); }
   @keyframes gFlip { from { transform: rotateY(90deg) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
   button.sm { padding: 7px 16px; font-size: 16px; letter-spacing: 0; box-shadow: 0 3px 0 #7a2a0a; }
@@ -221,7 +221,7 @@
   .card.ultc { width: 220px; border-color: #ffd36a; background: radial-gradient(circle at 50% 0%, #4a1460, #1a0822 75%); animation: ultGlow 1.2s ease-in-out infinite alternate; overflow: visible; }
   .card.ultc strong { color: var(--gold); font-size: 20px; text-shadow: 0 0 10px rgba(255, 120, 220, 0.9); }
   .card.ultc .eff { color: #f6dcff; }
-  .card.ultc::before { content: '★ 특수 스킬'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; background: linear-gradient(90deg, #ff5ad2, #ffd36a); color: #2a0630; font-weight: 900; font-size: 13px; padding: 3px 12px; border-radius: 999px; box-shadow: 0 0 12px rgba(255, 120, 220, 0.9); }
+  .card.ultc::before { content: '★ 스킬'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; background: linear-gradient(90deg, #ff5ad2, #ffd36a); color: #2a0630; font-weight: 900; font-size: 13px; padding: 3px 12px; border-radius: 999px; box-shadow: 0 0 12px rgba(255, 120, 220, 0.9); }
   .card.ultc::after { content: ''; position: absolute; inset: -5px; z-index: -1; border-radius: inherit; pointer-events: none; background: conic-gradient(from var(--ua, 0deg), #ff5ad2, #ffd36a, #a05aff, #ff5ad2); filter: blur(6px); opacity: 0.85; animation: ultSpin 2.4s linear infinite; }
   @property --ua { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
   @keyframes ultSpin { to { --ua: 360deg; } }
@@ -263,7 +263,7 @@
   .card.contract small, .card.contract em { color: #a98ac4; }
   @keyframes ctrPulse { 50% { box-shadow: 0 0 30px #000, 0 0 24px rgba(160, 80, 220, 0.85), inset 0 0 36px #000; } }
   @keyframes ctrSmoke { 50% { transform: translate(7%, -5%) scale(1.1); } }
-  #diffRow { display: none; align-items: center; justify-content: center; gap: 10px; margin-top: -4px; }
+  #diffRow { display: none; }   /* v10.77: display:contents — ◀ ▶가 [시작하기] 양옆에 놓인다 */
   #diffRow button { padding: 4px 14px; font-size: 16px; }
   #diffTxt { color: var(--gold); min-width: 120px; display: inline-block; }
   #hellRow { display: none; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 6px; }   /* v8.61 지옥(5층 묶음) 고르기 */
@@ -357,6 +357,30 @@
   #startBox #diffRow button { width: 50px; height: 40px; padding: 0; font-size: 0; background: var(--uiArL) center / 100% 100% no-repeat; border: 0; box-shadow: none; }
   #startBox #diffRow #diffPlus { background-image: var(--uiArR); }
   #startBox #diffRow button:hover { filter: brightness(1.25); } #startBox #diffRow button:disabled { opacity: 0.4; }
+  /* v10.77 UI 점검 1: 캐릭터 카드는 한 줄(가로로 넘김) · 층 고르기는 [시작하기] 바로 위 — 1280×800·1366×768에서도 스크롤 없이 다 보인다 */
+  #diffRow { display: contents; } #diffTxt { display: none !important; }
+  #goRow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  #goRow #diffMinus { order: 0; } #goRow #startBtn { order: 1; } #goRow #diffPlus { order: 2; }
+  #startBar #hellRow { margin: 0; gap: 4px; }
+  #startBar #diffDesc { max-width: min(900px, 94vw); color: #c9b8a0; line-height: 1.35; font-size: 12px !important; }
+  #startBox #startBar #hellRow button { height: 36px; padding: 0 20px; min-width: 0; font-size: 14px; } #startBox #startBar #hellRow button::before { border-width: 0 26px; }
+  #startBox #startBar #hellRow .hr { flex-wrap: nowrap; gap: 4px; } #startBox #startBar #hellRow .fl button { min-width: 88px; }
+  #startBar #hellSub { margin-top: 0 !important; }
+  #startBox #startBar { gap: 8px; padding-top: 10px; }
+  /* v10.77 UI 점검 19: 잠긴 버튼에 마우스를 올리면 해금 조건 */
+  #startBox #menuRow button[data-tip] { position: relative; }
+  #startBox [data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); z-index: 9; white-space: nowrap; padding: 4px 10px; font: 700 13px "Noto Sans KR", sans-serif; letter-spacing: 0; color: #ffe2a0; background: #120608; border: 2px solid #8a5a30; pointer-events: none; text-shadow: none; }
+  #ccWrap { position: relative; width: 100%; max-width: 100%; }
+  #startBox #charCards { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; scroll-snap-type: x proximity; padding: 4px 36px 8px; scrollbar-width: thin; scrollbar-color: #6a2a1a transparent; }
+  #startBox #charCards .card { flex: none; scroll-snap-align: center; }
+  #ccWrap .ccar { position: absolute; top: 50%; z-index: 3; width: 40px; height: 48px; margin-top: -24px; padding: 0; border: 0; box-shadow: none; background: var(--uiArL) center / 100% 100% no-repeat; image-rendering: pixelated; cursor: pointer; }
+  #ccWrap #ccL { left: 0; } #ccWrap #ccR { right: 0; background-image: var(--uiArR); }
+  #ccWrap .ccar:hover { filter: brightness(1.3); } #ccWrap .ccar[hidden] { display: none; }
+  @media (max-height: 940px) { #startBox h1 img#titleImg { width: min(60vw, 360px); } #startBox h1 { margin: 0; } #startBox #charCards { zoom: 0.76; } #startBox > p { margin: 2px 0; font-size: 13px; }
+    #startBox #startBtn { height: 62px; } #startBox #menuRow button { height: 54px; } #startBox #startBar { gap: 6px; padding-bottom: 6px; } #startBox { gap: 8px; } }
+  @media (max-width: 900px) { #startBox #startBar #hellRow .hr { flex-wrap: wrap; } }
+  @media (max-height: 780px) { #startBox #charCards { zoom: 0.7; } #startBox h1 img#titleImg { width: min(56vw, 320px); } }
+  @media (max-height: 740px) { #startBox #charCards { zoom: 0.62; } #startBox > p:first-of-type { font-size: 12px; } }
 
   /* v10.72 챌린지 입장 창 — 시작 화면과 같은 뼈색·검붉은 도트 UI (옛 보라 네온·리듬 게임 틀은 톤앤매너에 안 맞아 교체). 조각 = tools/atlas/chui_build.py가 찍은 1배 도트를 ×2 nearest로만 늘린다 */
   #chBox, .dui { --uiBt: url('src/assets/ui/chbtn.png?v=65265b92'); --uiBtRd: url('src/assets/ui/chbtnr.png?v=c4ab6ac0'); --uiWin: url('src/assets/ui/chwin.png?v=5c139853'); --uiPnl: url('src/assets/ui/chpnl.png?v=3153ca52'); --uiPnlG: url('src/assets/ui/chpnlg.png?v=ce57d593'); --uiPnlR: url('src/assets/ui/chpnlr.png?v=3f480b4d'); --uiGau: url('src/assets/ui/chgau.png?v=605e8c99'); --uiFill: url('src/assets/ui/chfill.png?v=01fd12ec'); --uiFillG: url('src/assets/ui/chfillg.png?v=7a46bb43'); --uiTex: url('src/assets/ui/chtex.png?v=4cd035e2'); }
@@ -426,6 +450,19 @@
   .dui .card:hover { border-image-source: var(--uiPnlG); transform: none; }
   .dui .card strong { font-size: 19px; color: #ffe2a0; text-shadow: 1px 1px 0 #14080a; }
   .dui .card .newb { top: -16px; left: -14px; border-radius: 0; background: #e8b850; color: #2a0808; border: 2px solid #14080a; box-shadow: none; font-size: 14px; padding: 1px 8px; }
+  /* v10.77 UI 점검 3·12·18 */
+  .card strong .newb, .dui .card strong .newb { position: static; display: inline-block; margin-left: 8px; vertical-align: 3px; font-size: 12px; line-height: 1.3; padding: 0 6px; animation: none; letter-spacing: 0.04em; }
+  .card em:empty { display: none; }
+  /* v10.77 UI 점검 11: 선택 카드는 위에서부터 같은 자리에(그림 칸 높이 고정) · 글은 두 단계(본문 15 · 보조 13) */
+  .dui #cards .card { display: flex; flex-direction: column; justify-content: flex-start; font-size: 15px; line-height: 1.45; }
+  .dui #cards .card .fr > canvas { display: block; width: 130px; height: 105px; margin: 0 auto 4px; flex: none; }
+  .dui #cards .card .eff { font-size: 15px; } .dui #cards .card small, .dui #cards .card .cond, .dui #cards .card em { font-size: 13px; }
+  .dui #quitBtn.arm { border-image-source: var(--uiBtRd); color: #ffd0b0; animation: qarm 0.5s steps(2) infinite; } @keyframes qarm { 50% { filter: brightness(1.35); } }
+  #levelBox.dui, #pauseBox.dui { background: rgba(8, 2, 4, 0.42); }   /* 고르는 동안 주변 마물·체력이 보이게 — 창 틀은 그대로 불투명 */
+  #pickFx.dui { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: none; padding: 0; }
+  #pickFx .card.pfx { animation: pickfx 0.16s ease-out forwards; border-image-source: var(--uiPnlG); }
+  #pickFx .card.pfx .tipd { display: none; }
+  @keyframes pickfx { 0% { transform: scale(1); filter: brightness(1); opacity: 1; } 70% { transform: scale(1.08); filter: brightness(1.7) drop-shadow(0 0 14px #ffd27a); opacity: 1; } 100% { transform: scale(1.12); filter: brightness(2); opacity: 0; } }
   .dui .card.syn { border-image-source: var(--uiPnlG); box-shadow: none; }
   .dui .card.finc { border-image-source: var(--uiPnlG); animation: none; }
   .dui .card.finc strong { color: #cfe8ff; text-shadow: 1px 1px 0 #14080a; }
@@ -453,6 +490,17 @@
   .dui .dex.trophy, .dui .scard.unique, .dui .hslot.epic, .dui .hslot.unique, .dui .hslot.legend { box-shadow: none; }
   .dui .dexlist { width: min(820px, calc(96vw - 130px)); }
   .dui .shoplist, .dui .achlist { width: min(760px, calc(96vw - 130px)); }
+  /* v10.77 UI 점검 4: 수집·업적 창은 화면 높이에 맞추고 안쪽 목록만 스크롤 — [닫기]가 늘 보인다 */
+  #dexBox.dui > .dwin, #achBox.dui > .dwin, #pauseBox.dui > .dwin { max-height: calc(100vh - 84px); margin-bottom: 0; }
+  #pauseBox.dui > .dwin > * { flex-shrink: 0; } #pauseBox.dui #pauseStats { flex: 1 1 auto; flex-shrink: 1; min-height: 120px; overflow-y: auto; }
+  #dexBox.dui .dexlist, #achBox.dui .achlist { flex: 1 1 auto; min-height: 140px; max-height: none; overflow-y: auto; }
+  #dexBox.dui .dwin > *, #achBox.dui .dwin > * { flex-shrink: 0; } #dexBox.dui .dwin > .dexlist, #achBox.dui .dwin > .achlist { flex-shrink: 1; }
+  #dexBox.dui .dwin > h2, #achBox.dui .dwin > h2 { flex-shrink: 0; }
+  /* v10.77 UI 점검 9: 아래 탭(캐릭터·몬스터·심장 도감)은 위 탭(마왕 심장·도감·스킨 가챠)보다 한 단계 낮은 밑줄 탭 */
+  .dui .dextabs { gap: 2px; margin: -4px 0 0; border-bottom: 2px solid #3a1a14; }
+  .dui .dextabs button, .dui .dextabs button:hover:not(:disabled), .dui .dextabs button.on { border: 0; border-image: none !important; border-bottom: 3px solid transparent; min-height: 30px; padding: 0 14px 2px; margin-bottom: -2px; font-size: 15px; color: #a89880; }
+  .dui .dextabs button:hover:not(:disabled) { color: #f0e4d0; }
+  .dui .dextabs button.on { border-bottom-color: #e8b850; color: #ffe2a0; }
   .dui .setg { color: #e8b850; font-family: 'HSPix', "Noto Sans KR", sans-serif; }
   .dui .shoprow, .dui .achrow, .dui .etcrow { border-bottom: 2px solid #3a2428; }
   #gRes .gbig, #gRes .gcard { border-radius: 0; }
@@ -476,15 +524,14 @@
   <div id="topBtns"><button id="fsBtn"><span class="pi pi-full"></span>전체화면</button><button id="achBtn" title="업적"><span class="pi pi-trophy"></span>업적<i></i></button><button id="setBtn"><span class="pi pi-gear"></span>설정</button></div>
   <h1><img id="titleImg" alt="먹이에서 마왕까지"></h1>
   <p>무너져 겹친 아홉 개의 지옥. 먹이로 떨어진 작은 마물이 마왕을 잡아먹으며 마왕이 되어 간다.<br>캐릭터를 골라라. <span id="shardTxt" style="color:var(--gold)"></span></p>
-  <div class="cards" id="charCards"></div>
+  <div id="ccWrap"><button id="ccL" class="ccar" aria-label="이전 캐릭터"></button><div class="cards" id="charCards"></div><button id="ccR" class="ccar" aria-label="다음 캐릭터"></button></div>
   <div id="hint"></div>
-  <div id="diffRow"><button id="diffMinus" class="sm">◀</button><b id="diffTxt"></b><button id="diffPlus" class="sm">▶</button></div>
-  <div id="hellRow"><div class="hr" id="hellTabs"></div><div class="hr fl" id="hellFloors"></div><div id="hellSub" style="width:100%;text-align:center;font-size:12px;color:#c9a27a;margin-top:2px"></div></div>
-  <p id="diffDesc" style="font-size:13px;margin-top:-8px"></p>
   <p id="chInfo" style="font-size:13px;margin-top:-6px;color:#c9a0ff;line-height:1.5"></p>
   <div id="broPanel" style="display:none"></div>
   <div id="startBar">
-    <button id="startBtn">시작하기</button>
+    <div id="hellRow"><div class="hr" id="hellTabs"></div><div class="hr fl" id="hellFloors"></div><div id="hellSub" style="width:100%;text-align:center;font-size:12px;color:#c9a27a;margin-top:2px"></div></div>
+    <p id="diffDesc" style="font-size:13px;margin:0"></p>
+    <div id="goRow"><div id="diffRow"><button id="diffMinus" class="sm" aria-label="이전 층">◀</button><b id="diffTxt"></b><button id="diffPlus" class="sm" aria-label="다음 층">▶</button></div><button id="startBtn">시작하기</button></div>
     <div class="row" id="menuRow"><button id="chBtn" class="sm" style="border-color:#8a4aff"><span class="pi pi-inf"></span>챌린지 모드</button><button id="rushBtn" class="sm" style="border-color:#ff9a3a"><span class="pi pi-sword"></span>보스 러시</button><button id="soulBtn" class="sm"><span class="pi pi-soul"></span>영혼 상점</button><button id="colBtn" class="sm"><span class="pi pi-book"></span>수집</button><button id="etcBtn" class="sm">기타</button></div>
   </div>
 </div>
@@ -699,7 +746,7 @@ const archerForm = (route, form) => (form >= 2 && route === 'skel' && IMG.skelF 
 // 궁수 진화 루트 (최종 진화는 아직 없음)
 const ARCHER_ROUTES = {
   elf:  { name: '지옥엘프', title: '성장한 지옥엘프', desc: '화살 2발 동시 발사 · 공격력 +48% · 공속 +25% · 이속 +12% · 회피 20% · 체력 +22', later: 'Lv.20 : 최종 진화 2갈래 (진화한 지옥엘프 · 폭발 화살 / 성화된 지옥엘프 · 신성화살)' },
-  skel: { name: '해골 궁수', title: '저주받은 해골 궁수', desc: '받는 피해 -25% · 공속 -33% · 화살 피해 ×2.8 · 관통 +3 · 아주 강한 넉백 (한 방이 묵직한 저격형)', later: 'Lv.20 : 최종 진화 (저주받은 해골 궁수) + 특수 스킬 (칠흑의 대궁 · 거대한 검은 화살 4발로 몹을 밀어냄)' },
+  skel: { name: '해골 궁수', title: '저주받은 해골 궁수', desc: '받는 피해 -25% · 공속 -33% · 화살 피해 ×2.8 · 관통 +3 · 아주 강한 넉백 (한 방이 묵직한 저격형)', later: 'Lv.20 : 최종 진화 (저주받은 해골 궁수) + 스킬 (칠흑의 대궁 · 거대한 검은 화살 4발로 몹을 밀어냄)' },
 };
 // 루트 전용 형태: 혈랑(1단계) / 쌍두(1단계) -> 삼두(최종). flip: 원본이 바라보는 방향(-1 = 왼쪽), hits: 공격 한 번에 타격이 들어가는 프레임, hm: 타격당 피해 배율
 const ROUTE_FORMS = {
@@ -1274,7 +1321,7 @@ const PERKS = [
   { id: 'dmg',    name: '날 선 의지',     desc: '공격력 +4%',               max: 10, cost: l => 60 + 40 * l },
   { id: 'exp',    name: '영혼 공명',      desc: '경험치 획득 +8%',          max: 10, cost: l => 50 + 35 * l },
   { id: 'magnet', name: '끌어당기는 힘',  desc: '구슬 흡수 범위 +25% · 끌어당기는 속도 +25%', max: 10, cost: l => 30 + 25 * l },
-  { id: 'banish', name: '선택지 삭제권',  desc: '판마다 레벨업 카드 N장 삭제 (단계마다 +1장)', max: 5, cost: l => 120 + 100 * l },
+  { id: 'banish', name: '카드 삭제권',  desc: '판마다 레벨업 카드 N장 삭제 (단계마다 +1장)', max: 5, cost: l => 120 + 100 * l },
   { id: 'regen',  name: '재생의 숨결',    desc: '체력 재생 초당 +0.1',       max: 3, cost: l => 150 + 120 * l },
   { id: 'shard',  name: '조각 수집가',    desc: '영혼 조각 획득 +5%',        max: 5, cost: l => 100 + 80 * l },
   { id: 'critd',  name: '날카로운 급소',  desc: '치명타 피해 +10%p',         max: 5, cost: l => 80 + 60 * l },
@@ -2057,6 +2104,15 @@ let eleQ = null, tentQ = null, octoFx = [];   // 문어 마법사: 코끼리 돌
 let slots = [], slotPlan = [], slotUI = null, uniqCd = 0, lasers = [], udeath = [], eyeF = null, tpBtn = { x: 0, y: 0, w: 0, h: 0 };   // 잭팟 머신 · 유니크 마물 · 성유물
 let rush = null, rushMode = false, rushBoot = false;
 const brR1 = () => !!(rush && rush.i === 0);   // v10.28 QA: 보스 러시 1라운드엔 마왕 고유 맵 기믹(호랑이 불의 십자가 · 어인왕 산소존)을 끈다   // v10.16 rushBoot = 보스 러시 시작 중(newPlayer에는 심장을 제외하고 마석만 적용)
+let bossInfo = '';   // v10.77 마왕전 전체 안내(일시정지 화면)
+function bossBrief(tx) {   // 첫 줄(입장 안내) + 마왕 안내의 앞부분 한 토막 + 'P 키' 안내
+  const L = tx.split('\n'), rest = L.slice(1).filter(s => !/^맵 아래쪽 출구/.test(s)).join(' · ');
+  if (!rest) return L[0];
+  let s = rest, k = -1;
+  for (const sep of [' · ', ' — ', ' (']) { const j = rest.indexOf(sep, 18); if (j > 0 && (k < 0 || j < k)) k = j; }
+  if (k > 0) s = rest.slice(0, k); if (s.length > 64) s = s.slice(0, 62) + '…';
+  return L[0] + '\n' + s + '  ·  전체 패턴은 P 키';
+}
 let castle = null, arena = null, trans = null, banner = null, boss = null, winT = 0, darkT = 0, smokes = [];
 /* ---------- 마왕성 (Lv.25에 솟아오름) / 성 내부 맵 ---------- */
 const CAS = { s: 0.62, gx: 0.472, gate: 24 };   // 크기 배율, 성문 위치(그림 너비 비율), 성문 통로 반폭
@@ -2184,7 +2240,7 @@ function enterArena() {
     if (boss && boss.bk === 'angel' && boss.v2) tx += '\n타락천사: 체력 60%에 흑화(멀리서 창 비·원진·구체) · 25%에 절망(고리 세 겹) · 방패를 들면 등 뒤에서 공격 · 붉은 함정은 엇박';
     else if (boss && boss.bk === 'angel') tx += '\n타락천사: 붉은 함정은 박자를 어기고 늦게 터진다 · 방패를 들면 등 뒤에서 공격 · 체력 70%에 흑화(원거리)';
     if (heatArena()) tx += '\n마왕의 방에도 열기가 오른다 — 광장 네 곳의 휴식존()에서 식힐 수 있다 · 움직이면 더 빨리 오른다 (가득 차면 체력이 타들어 간다)';
-    banner = { txt: tx, t: 9, c: sealed ? '#ff8a7a' : '#ffe28a' };
+    bossInfo = tx; banner = { txt: bossBrief(tx), t: 9, c: sealed ? '#ff8a7a' : '#ffe28a' };   // v10.77 UI 점검 6: 화면엔 두 줄만, 전체 안내는 일시정지(P)
   });
 }
 function exitArena() {
@@ -3667,7 +3723,7 @@ function drawShkBoss(e, x, y) {
   const o = SHK_FACE[row] || 0, flip = o !== 0 && e.face !== o;
   shkSpr(row, f, x, y, K, flip, 1, IMG.shk);
   if (e.flash > 0 && IMG.shkW) shkSpr(row, f, x, y, K, flip, Math.min(0.3, e.flash * 3), IMG.shkW);
-  if (e.guard) { ctx.save(); ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.fillStyle = '#ff9ac0'; ctx.fillText(`포자 갑옷 (남은 버섯 ${e.wave.filter(q => q.hp > 0).length})`, x, y - 250); ctx.restore(); }
+  if (e.guard) { ctx.save(); ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.fillStyle = '#ff9ac0'; ctx.fillText(`포자 갑옷 (남은 버섯 ${e.wave.filter(q => q.hp > 0).length})`, x, y - 250); ctx.restore(); }
 }
 function drawShkFloor(wx, wy) {   // 떨어지는 포자의 그림자 (캐릭터 아래)
   for (const s of shkSp) {
@@ -5273,7 +5329,7 @@ function drawBearScreen(wx, wy) {   // 화면 마지막 층(비네트 뒤): 냉�
       ctx.restore(); ctx.save(); ctx.font = 'bold 14px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#04101e'; ctx.fillStyle = '#e6f8ff'; ctx.globalAlpha = a;
       ctx.strokeText('눈보라 — 바람 방향', ax, ay + 48); ctx.fillText('눈보라 — 바람 방향', ax, ay + 48); ctx.restore();
     }
-    if (B.shade) { ctx.fillStyle = 'rgba(200,240,255,0.9)'; ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.strokeStyle = '#04101e'; ctx.lineWidth = 3; ctx.strokeText('바람 그늘', wx(P.x), wy(P.y) - 130); ctx.fillText('바람 그늘', wx(P.x), wy(P.y) - 130); }
+    if (B.shade) { ctx.fillStyle = 'rgba(200,240,255,0.9)'; ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.strokeStyle = '#04101e'; ctx.lineWidth = 3; ctx.strokeText('바람 그늘', wx(P.x), wy(P.y) - 130); ctx.fillText('바람 그늘', wx(P.x), wy(P.y) - 130); }
   }
   if (P.frzT > 0) {   // 얼음에 갇힌 나: 발밑 얼음 결정 + 머리 위 동상 아이콘
     const x = wx(P.x), y = wy(P.y); bearSp('spike', 2, x, y + 6, 1.1, 0.75); bearSp('frost', 2, x, y - 88, 1.2, 1);
@@ -5743,7 +5799,7 @@ function drawRudScreen(wx, wy) {   // 침묵 표시
   if (!(P.silT > 0)) return;
   const x = wx(P.x), y = wy(P.y), pu = 0.5 + 0.5 * Math.sin(wallT * 10);
   ctx.save(); ctx.strokeStyle = `rgba(120,200,255,${0.6 + 0.4 * pu})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y - 4, 40, 14, 0, 0, 6.283); ctx.stroke();
-  ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#04101e'; const tx = `침묵 ${P.silT.toFixed(1)}s — 기본 공격 봉인 · 스킬은 반사`;
+  ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#04101e'; const tx = `침묵 ${P.silT.toFixed(1)}s — 기본 공격 봉인 · 스킬은 반사`;
   ctx.strokeText(tx, x, y - 132); ctx.fillStyle = '#bfe6ff'; ctx.fillText(tx, x, y - 132); ctx.restore();
 }
 function rudDexArt(g, w, h, l) {   // 도감 그림
@@ -6079,7 +6135,7 @@ function drawCvBoss(e, x, y) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, y - 110, 30, x, y - 110, 210); g.addColorStop(0, `rgba(255,40,30,${(0.12 + 0.12 * pu) * q})`); g.addColorStop(0.8, `rgba(255,30,20,${0.22 * q})`); g.addColorStop(1, 'rgba(255,20,10,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y - 110, 200, 220, 0, 0, 6.283); ctx.fill(); ctx.restore();
     if (e.st === 'atone') { ctx.save(); ctx.strokeStyle = `rgba(255,90,70,${0.6 + 0.4 * pu})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(x, y - 110, 175, 200, 0, 0, 6.283); ctx.stroke();
-      ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1a0402'; const tx = `속죄의 고통 ${Math.max(0, e.stT).toFixed(1)}s — 때리면 반사`; ctx.strokeText(tx, x, y - 340); ctx.fillStyle = '#ffb0a0'; ctx.fillText(tx, x, y - 340); ctx.restore(); }
+      ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1a0402'; const tx = `속죄의 고통 ${Math.max(0, e.stT).toFixed(1)}s — 때리면 반사`; ctx.strokeText(tx, x, y - 340); ctx.fillStyle = '#ffb0a0'; ctx.fillText(tx, x, y - 340); ctx.restore(); }
   }
   if (CVW.reflFx > 0) {   // 반사: 마왕에서 나에게 붉은 고통의 줄
     ctx.save(); ctx.strokeStyle = `rgba(255,70,50,${CVW.reflFx * 3})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y - 140); ctx.lineTo(x + (P.x - e.x), y + (P.y - 40 - e.y)); ctx.stroke(); ctx.restore();
@@ -6154,7 +6210,7 @@ function drawCvScreen(wx, wy) {   // 화상 중첩 · 쇠사슬 구속 표시
   const L = []; if (P.cvBurn > 0) L.push(`화상 ${P.cvBurn}중첩`); if (CVW.tether) L.push(`구속 ${Math.max(0, CVW.tether.t).toFixed(1)}s`);
   if (!L.length) return;
   const x = wx(P.x), y = wy(P.y);
-  ctx.save(); ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#1a0402'; const tx = L.join('  ·  ');
+  ctx.save(); ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#1a0402'; const tx = L.join('  ·  ');
   ctx.strokeText(tx, x, y - 134); ctx.fillStyle = '#ffc8a0'; ctx.fillText(tx, x, y - 134); ctx.restore();
 }
 function cvDexArt(g, w, h, l) {   // 도감 그림
@@ -6655,7 +6711,7 @@ function drawSnBoss(e, x, y) {
   if (e.st === 'enHead' && SNW.hd) {   // 약점 표시
     const H = SNW.hd, pu = 0.5 + 0.5 * Math.sin(wallT * 12);
     ctx.save(); ctx.strokeStyle = `rgba(255,230,140,${0.6 + 0.4 * pu})`; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.lineDashOffset = -wallT * 40; ctx.beginPath(); ctx.ellipse(x, y - 100, 95, 120, 0, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1a0402'; const tx = `약점! ${H.hits + H.n} / ${SN.enHits}  (${Math.max(0, SN.hdUp - H.t).toFixed(1)}s)`;
+    ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = '#1a0402'; const tx = `약점! ${H.hits + H.n} / ${SN.enHits}  (${Math.max(0, SN.hdUp - H.t).toFixed(1)}s)`;
     ctx.strokeText(tx, x, y - 250); ctx.fillStyle = '#ffe28a'; ctx.fillText(tx, x, y - 250); ctx.restore();
   }
 }
@@ -7099,7 +7155,7 @@ function drawTgFloor(wx, wy) {
     const pu = 0.5 + 0.5 * Math.sin(wallT * 10), f = TGX.safe[0], R = S.r + PR();
     tfx('safe', 0, wx(S.x), wy(S.y) + R * TG.sxRy * 0.85, (R * 2.1) / f[2], 0.85 + 0.15 * pu);
     tfx('sxwarn', 0, wx(e.x), wy(e.y) + 40, 2.4, 0.8 + 0.2 * pu);
-    const inS = tgInSafe(P.x, P.y, S); ctx.save(); ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.strokeStyle = '#1a0402'; ctx.lineWidth = 3; const tx = inS ? '안전!' : '안전지대'; ctx.strokeText(tx, wx(S.x), wy(S.y) - 70); ctx.fillStyle = inS ? '#bfffb0' : '#ffe08a'; ctx.fillText(tx, wx(S.x), wy(S.y) - 70); ctx.restore();
+    const inS = tgInSafe(P.x, P.y, S); ctx.save(); ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.strokeStyle = '#1a0402'; ctx.lineWidth = 3; const tx = inS ? '안전!' : '안전지대'; ctx.strokeText(tx, wx(S.x), wy(S.y) - 70); ctx.fillStyle = inS ? '#bfffb0' : '#ffe08a'; ctx.fillText(tx, wx(S.x), wy(S.y) - 70); ctx.restore();
   }
   if (e.st === 'guard') {   // 가드 중: 반격 폭발이 닿을 원이 맞을수록 커진다
     const R = tgCxR(), pu = 0.5 + 0.5 * Math.sin(wallT * 12); ctx.save(); ctx.strokeStyle = `rgba(${TG_RGB},${0.45 + 0.3 * pu})`; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.ellipse(wx(e.x), wy(e.y), R, R * 0.62, 0, 0, 6.283); ctx.stroke(); ctx.restore();
@@ -7141,7 +7197,7 @@ function drawTgScreen() {   // 2페이즈 전환 컷인 (페이즈 전환 이펙
   if (TGW.cut > 0) { const al = Math.min(1, TGW.cut / 0.4), f = TGX.phase[0], k = Math.min(W * 0.5 / f[2], H * 0.45 / f[3]); ctx.save(); ctx.fillStyle = `rgba(40,4,0,${0.35 * al})`; ctx.fillRect(0, 0, W, H); ctx.restore(); tfx('phase', 0, W / 2, H / 2, k, al, { mid: true }); }
 }
 function drawTgHud(bw) {   // 완벽 회피 표시 (보스 체력바 아래)
-  if (!tgOn()) return; const y = 76; let tx = '돌진 회피 '; for (let i = 0; i < TG.stN; i++) tx += i < TGW.streak ? '●' : '○'; tx += '  (돌진 5번을 다 피하면 기절 → 가드)';
+  if (!tgOn()) return; const y = 110; /* v10.77: 출구 안내 상자(70~94)와 겹치지 않게 */ let tx = '돌진 회피 '; for (let i = 0; i < TG.stN; i++) tx += i < TGW.streak ? '●' : '○'; tx += '  (돌진 5번을 다 피하면 기절 → 가드)';
   ctx.save(); ctx.font = 'bold 13px ' + FONT; ctx.textAlign = 'center'; ctx.strokeStyle = '#1a0402'; ctx.lineWidth = 3; ctx.strokeText(tx, W / 2, y); ctx.fillStyle = TGW.streak ? '#ffe08a' : '#e0c0b0'; ctx.fillText(tx, W / 2, y); ctx.restore();
 }
 function tgDexArt(g, w, h, l) {
@@ -9469,7 +9525,7 @@ function updateCastle(dt, ox, oy) {
 function drawArenaExit(wx, wy) {   // 출구(1회) 또는 봉인 표시
   const EX = arenaExit(); if (!EX) return;
   const cx0 = EX.x, pu = 0.5 + 0.5 * Math.sin(wallT * 5), x0 = wx(cx0 - EX.dw), x1 = wx(cx0 + EX.dw);
-  ctx.save(); ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406';
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + FONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406';
   if (arena.sealed) {
     const y = wy(EX.y);
     ctx.fillStyle = `rgba(255,40,30,${0.22 + 0.1 * pu})`; ctx.fillRect(x0, y - 70, x1 - x0, 100);
@@ -10263,7 +10319,7 @@ function upMaster(u) {   // 카드 레벨이 딱 MAXLV가 되는 순간 한 번
 }   // v4.13 대폭 상향 (반경 70→117 · 피해 ×2 이상)                                                 // 불길 오라
 // txt(n): n레벨이 되었을 때의 효과 한 줄 / alt: 캐릭터별 [이름, 효과]
 const UPGRADES = [
-  { id: 'brCool', name: '시간 왜곡', rushOnly: true, max: 3, txt: n => `[보스 러시 전용] 특수 스킬 쿨타임 -10% (합계 -${10 * n}%)`, apply: () => {} },   // v10.10 보스 러시 전용 증강
+  { id: 'brCool', name: '시간 왜곡', rushOnly: true, max: 3, txt: n => `[보스 러시 전용] 스킬 쿨타임 -10% (합계 -${10 * n}%)`, apply: () => {} },   // v10.10 보스 러시 전용 증강
   { id: 'claw',   name: '날카로운 발톱', txt: () => '공격력 +14%',      apply: p => { p.dmg *= 1.14; },
     alt: { fish: ['물의 힘', '물오라 · 물방울 · 파도 피해 +14%'], gun: ['강화 화약', '탄환 피해 +14%'], octo: ['마력 증폭', '마력탄 · 구체 피해 +14%'], lava: ['용암 강화', '공격력 +14% (용암탄 · 흔적 모두)'], snail: ['맹독 강화', '공격력 +14% (독 침 · 독 자국 모두)'], archer: ['화살 강화', '화살 피해 +14%'], lizard: ['대검 단련', '공격력 +14%'], twins: ['악마의 분노', '공격력 +14%'], ghost: ['진한 저승 기운', '구슬 피해 +14%'], knight: ['유령의 칼날', '사브르 피해 +14%'] } },
   { id: 'speed',  name: '날렵한 발톱',   txt: () => '공속 +12%',        apply: p => { p.aspd += 0.12; },
@@ -10432,23 +10488,22 @@ let choices = [], choiceCb = null;
 function openChoice(title, items, cb, cls) {
   choices = items; choiceCb = cb; state = 'levelup';
   document.getElementById('levelTitle').textContent = title;
-  document.getElementById('levelHint').textContent = '카드를 누르면 스킬 조합 · 선택 버튼 또는 1 2 3 키로 선택';
+  document.getElementById('levelHint').textContent = items.some(u => u.syn) ? '카드를 누르면 ★스킬 조합을 본다' : title.includes('갈림길') && items.some(u => u.sub) ? '카드를 누르면 최종 진화 형태를 본다' : '';   // v10.77 UI 점검 10: 단축키는 버튼에만, 안내는 맨 아래 한 줄
   const box = document.getElementById('cards'); box.innerHTML = '';
   items.forEach((u, i) => {
     const w = document.createElement('div'); w.className = 'cw';
     const b = document.createElement('button');
     b.className = 'card ' + (cls || '') + (u.locked ? ' locked' : '') + (u.cls ? ' ' + u.cls : '');
     let html = '<div class="fr">' + (u.preview ? '<canvas width="130" height="105"></canvas>' : '');
-    if (u.isNew) html += '<span class="newb">NEW</span>';
     let tip = '';   // v10.68 '¦' 뒤 = 상세(마우스를 올리면 뜸 · 뒷면에도 있음)
     if (u.eff && typeof u.desc === 'string' && u.desc.includes('¦')) { const k = u.desc.split('¦'); u.desc = k[0]; tip = k.slice(1).join('<br>'); }
-    html += `<strong>${u.name}</strong>` + (u.eff ? `<span class="eff">${u.desc}${tip ? '<i class="more"> …</i>' : ''}</span>` : u.desc);
+    html += `<strong>${u.name}${u.isNew ? '<span class="newb">NEW</span>' : ''}</strong>` + (u.eff ? `<span class="eff">${u.desc}${tip ? '<i class="more"> …</i>' : ''}</span>` : u.desc);
     if (tip) html += `<span class="tipd">${tip}</span>`;
     if (u.cond) html += `<span class="cond ${u.cond.ok ? 'ok' : 'no'}">${u.cond.ok ? ic('ok') + '조건 달성' : ic('lock') + '조건 미달성'}<br>${u.cond.txt}</span>`;
     if (u.note) html += `<span class="cond ok">${u.note}</span>`;
     if (u.sub) html += `<small>${u.sub}</small>`;
     const evoPick = title.includes('갈림길') && u.sub;   // v5.19: 진화 갈림길 카드 뒷면 = 이후 최종 진화
-    html += (u.flip ? `<span class="flh">${u.flip}</span>` : u.syn ? `<span class="flh">누르면 스킬 조합 보기 ★</span>` : evoPick ? `<span class="flh">누르면 최종 진화 형태 보기 ▶</span>` : '') + `<em>[${i + 1}]${u.tag || ''}</em></div>`;
+    html += (u.flip ? `<span class="flh">${u.flip}</span>` : '') + `<em>${(u.tag || '').replace(/^\s*·\s*/, '')}</em></div>`;
     html += `<div class="bk"><strong>${u.name}</strong>` + (tip ? `<span class="eff" style="display:block;margin:4px 0 6px;font-size:13px;line-height:1.5;color:#c9b8a0">${tip}</span>` : '') + (u.back ? `<span class="eff" style="display:block;margin-top:6px;font-size:13px;line-height:1.5">${u.back}</span>` : u.syn ? `<span class="synl">${u.syn}</span>` : evoPick ? `<span class="synl">▶ 이후 최종 진화<br>${u.sub.replace(/^Lv\.20 ?: ?/, 'Lv.20 · ').replace(/ \/ /g, '<br>또는 ').replace(/ · Lv\.25 ?: ?/, '<br>Lv.25 · ')}</span>` : `<span class="flh">이 카드로 만드는 조합이 없다</span>`) + `<span class="flh">다시 누르면 앞면</span></div>`;   // v5.14: 앞면 = 효과 · 뒷면 = 조합
     b.innerHTML = html;
     if (u.preview) u.preview(b.querySelector('canvas'));
@@ -10489,10 +10544,21 @@ function pickChoice(i) {
   const u = choices[i]; if (!u || u.locked) return;
   if (practice) practice.picked = true;
   const cb = choiceCb; choiceCb = null;
+  pickFx(i);
   show('levelBox', false);
   lastAct = { what: (document.getElementById('levelTitle').textContent || '').trim() + ' → ' + u.name, at: performance.now() };
   if (preTint) preTintDone(u.key);
   cb(u);
+}
+/* v10.77 UI 점검 18: 고른 카드가 0.15초 빛나며 커진다 — 게임 흐름은 그대로(동기), 보이는 것만 복제 카드로 */
+function pickFx(i) {
+  try {
+    const w = $('cards').children[i], c = w && w.querySelector('.card'); if (!c || SAVE.set.calm) return;
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    let L = $('pickFx'); if (!L) { L = document.createElement('div'); L.id = 'pickFx'; L.className = 'dui'; document.body.appendChild(L); }
+    const k = c.cloneNode(true); k.classList.add('pfx'); k.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0`;
+    L.appendChild(k); setTimeout(() => k.remove(), 260);
+  } catch (e) {}
 }
 /* v10.74 렉 기록(개발용, 출시 빌드 제외): 120ms 넘게 끊긴 프레임을 직전 선택과 함께 남긴다 — 콘솔(F12)에서 __G.lagLog */
 let lastAct = null; const lagLog = [];
@@ -10568,7 +10634,7 @@ function openUpgrade() {
       state = 'play';
       if (P.exp >= P.need) levelUp();   // 경험치가 남아 있으면 연속 레벨업
     });
-    if (P.banish > 0) document.getElementById('levelHint').textContent = `카드를 클릭하거나 1 2 3 키  ·  싫은 카드는 [삭제] 또는 Shift+숫자 (남은 ${P.banish}장 · 이번 판에서 다시 안 나옴)`;
+    if (P.banish > 0) document.getElementById('levelHint').textContent += `${document.getElementById('levelHint').textContent ? '  ·  ' : ''}싫은 카드는 [삭제] 또는 Shift+숫자 (삭제권 ${P.banish}장 · 이번 판에서 다시 안 나옴)`;
     if (augOwned() >= AUG_CAP) document.getElementById('levelHint').textContent += `  ·  스킬 카드 ${AUG_CAP}종 완성 — 이제 가진 스킬 카드만 나온다`;
   };
   const banCard = i => {
@@ -10663,7 +10729,7 @@ const ROUTE_COND = {
   archer:  { skel:    { txt: '저주받은 독약을 마신다 (Lv.5~8 사이 맵에 떨어짐 · 판마다 없을 수도 있음 · 마시면 체력 25% 감소)', ok: () => !!P.poisoned, prog: () => P.poisoned ? '마셨다' : P.poisonSpawned ? '지금 맵 어딘가에 떨어져 있다!' : '아직 나타나지 않음' } },
 };
 const condFor = (g, k) => ROUTE_COND[g] && ROUTE_COND[g][k];
-const routeHint = txt => rush ? '보스 러시 — 진화 조건 없이 모든 루트를 자유롭게 선택할 수 있다' : txt;   // v10.15
+const routeHint = txt => (rush ? '보스 러시 — 진화 조건 없이 모든 루트를 자유롭게 선택할 수 있다' : txt) + '  ·  카드를 누르면 최종 진화 형태를 본다';   // v10.15 · v10.77 카드마다 있던 안내를 맨 아래 한 줄로
 function condItem(g, k) {
   const c = condFor(g, k); if (!c) return { tag: ' · 기본 진화' };
   if (rush) return { tag: ' · 보스 러시 자유 진화' };   // v10.15: 해금 조건은 일반 모드에서만 검사
@@ -10683,7 +10749,7 @@ function pendingConds() {   // 아직 정해지지 않은 진화의 조건 목�
 function milestone() {   // 진화·스킬·마왕전을 미리 알려 준다
   if (rush) return;   // v10.15: 러시 시작 레벨업에서 일반 모드의 진화 해금 안내를 띄우지 않음
   const L = P.lvl, cs = pendingConds();
-  if (P.char === 'octo' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 진화!  특수 스킬 [코끼리 돌진]을 쓸 수 있게 된다', t: 6 }; return; }
+  if (P.char === 'octo' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 진화!  스킬 [코끼리 돌진]을 쓸 수 있게 된다', t: 6 }; return; }
   if (P.char === 'octo' && L === 19) { banner = { txt: '다음 레벨(Lv.20)에 최종 진화!  스킬이 [문어의 심연]으로 바뀐다', t: 6 }; return; }
   if (P.char === 'octo' && L === 15) return;
   if (P.char === 'octo' && L === 2) { banner = { txt: '문어 마법사는 스킬 카드를 고를 때마다 몸 주위를 도는 마력 구체가 하나씩 늘어난다', t: 7 }; return; }
@@ -10691,14 +10757,14 @@ function milestone() {   // 진화·스킬·마왕전을 미리 알려 준다
   if (P.char === 'fish' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 [마계 미꾸라지]로 진화!  오라 확장 · 물방울 평타', t: 6 }; return; }   // v9.49
   if (P.char === 'fish' && L === 19) { banner = { txt: '다음 레벨(Lv.20)에 최종 진화 [공허의 마해룡]!  절대 수압(본체에 가까울수록 점점 강함) · 스킬 [포식자의 파도]', t: 6 }; return; }
   if (P.char === 'gun' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 [지옥의 무법자]로 진화!  체력·공격력·이속 상승', t: 6 }; return; }
-  if (P.char === 'gun' && L === 19) { banner = { txt: '다음 레벨(Lv.20)에 최종 진화 [악마처형자]!  특수 스킬 [구르기]', t: 6 }; return; }
+  if (P.char === 'gun' && L === 19) { banner = { txt: '다음 레벨(Lv.20)에 최종 진화 [악마처형자]!  스킬 [구르기]', t: 6 }; return; }
   if (P.char === 'gun' && L === 2) { banner = { txt: '악마 총잡이는 6발을 쏘면 재장전한다 — 머리 위 탄창 색: 주황 일반탄 · 파랑 도탄 · 빨강 불씨탄 · 보라 공포탄', t: 6 }; return; }
   if (P.char === 'ghost' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 진화의 갈림길!  [연보라 총령] 큰 구슬 · 차지 샷  /  [유령 기사] 근접 사브르 · 회피', t: 6 }; return; }
-  if (P.char === 'ghost' && L === 19) { banner = { txt: P.route === 'knight' ? '다음 레벨(Lv.20)에 최종 진화 [듀라한]!  특수 스킬 [잃어버린 머리 소환]' : '다음 레벨(Lv.20)에 최종 진화 [수호령의 총령]!  수호령이 대신 맞아 주고 터진다', t: 6 }; return; }
+  if (P.char === 'ghost' && L === 19) { banner = { txt: P.route === 'knight' ? '다음 레벨(Lv.20)에 최종 진화 [듀라한]!  스킬 [잃어버린 머리 소환]' : '다음 레벨(Lv.20)에 최종 진화 [수호령의 총령]!  수호령이 대신 맞아 주고 터진다', t: 6 }; return; }
   if (P.char === 'ghost' && L === 15) return;
   if (P.char === 'ghost' && L === 2) { banner = { txt: '구슬 유령은 약한 구슬을 부채꼴로 여러 개 뿌린다 — 적에게 가까이 붙을수록 많이 맞는다', t: 7 }; return; }
   if (P.char === 'twins' && L === 2) { banner = { txt: '사슬 악마는 직접 공격하지 않는다 — 움직이고 방향을 틀수록 사슬 끝 창날이 크게 휘둘리며 적을 친다', t: 7 }; return; }
-  if (P.char === 'twins' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 진화 + 특수 스킬 [사슬 휘두르기]!  사슬이 두 가닥이 된다', t: 6 }; return; }
+  if (P.char === 'twins' && L === 9) { banner = { txt: '다음 레벨(Lv.10)에 진화 + 스킬 [사슬 휘두르기]!  사슬이 두 가닥이 된다', t: 6 }; return; }
   if (P.char === 'twins' && L === 19) { banner = { txt: '다음 레벨(Lv.20)에 최종 진화 [사슬의 폭군]!  사슬 휘두르기가 강해진다', t: 6 }; return; }
   if (P.char === 'lizard' && L === 9) { banner = { txt: `다음 레벨(Lv.10)에 진화!  대검의 길(리자드 검사) · 수호의 길(가시로 되갚는 방어형: 누적 피해 ${LIZ_GUARD_DMG} 필요 ${P.taken10 >= LIZ_GUARD_DMG ? '○ 해금' : '× ' + Math.floor(P.taken10) + '/' + LIZ_GUARD_DMG}) 중 선택`, t: 6 }; return; }
   if (P.char === 'lizard' && P.route === 'guard' && (L === 15 || L === 19)) { if (L === 19) banner = { txt: '다음 레벨(Lv.20)에 최종 진화 [수호의 리자드]!  스킬 반격의 갑주', t: 6 }; return; }
@@ -10709,9 +10775,9 @@ function milestone() {   // 진화·스킬·마왕전을 미리 알려 준다
   if (L === 5 && cs.length && (P.char === 'chimera' || P.char === 'wolf' || P.char === 'snail' || P.char === 'archer')) {   // v6.45: 리자드 등 다른 캐릭터에 해골 궁수 조건(마지막 else)이 뜨던 것 수정
     const t = P.char === 'chimera' ? 'Lv.10 진화:  바람 · 화염 = 조건 없음  /  몽환 = 지금(0단계) 이공벌레를 처치하면 해금  (붉게 깜빡이면 곧 폭발! 멀리서 때려서 잡기)' : P.char === 'wolf' ? 'Lv.10 진화 조건:  혈랑 = 피의 갈증 카드 · 쌍두 = 날렵한 발톱 Lv.2  (기본 진화는 조건 없음)' : P.char === 'snail' ? 'Lv.10 진화 조건:  용암 = 용암 지대에서 4초 버티기  (기본 진화: 맹독)' : 'Lv.10 진화 조건:  해골 궁수 = Lv.5~8에 맵에 나타나는 저주받은 독약을 마시기 (체력 25% 감소 · 판마다 없을 수도 있음)  (기본: 지옥엘프)' + (P.char === 'archer' ? `\nLv.20 성화된 지옥엘프 = 체력 포션 ${POTION_N}개 마시기 (지금부터가 아니라 게임 내내 누적 · 지금 ${P.potions}개)` : '');
     banner = { txt: t, t: 6 };
-  } else if (L === 9 && cs.length) banner = { txt: '다음 레벨 진화!  ' + cs.map(x => `${x.name.split(' ')[0]} ${x.c.ok() ? '○ ' : '× '}`).join('  ·  ') + '   (P 키: 조건 확인)', t: 6 };
+  } else if (L === 9 && cs.length) banner = { txt: '다음 레벨 진화!  ' + cs.map(x => `${x.name.split(' ')[0]} ${x.c.ok() ? '{ok}' : '{no}'}`).join('  ·  ') + '   (P 키: 조건 확인)', t: 6 };
   else if (L === 15 && P.char === 'archer' && P.route === 'elf') banner = { txt: `Lv.20 최종 진화:  진화한 지옥엘프 = 조건 없음 (폭발 화살)  /  성화된 지옥엘프 = 체력 포션 ${POTION_N}개 마시기 (신성화살) · 지금 ${Math.min(P.potions, POTION_N)}개`, t: 7 };
-  else if (L === 19) banner = { txt: P.char === 'archer' && P.route === 'elf' ? `다음 레벨(Lv.20)에 최종 진화 + 특수 스킬!  성화된 지옥엘프 ${condFor('archerFin', 'holy').ok() ? '○ 해금' : '× 조건 미달'}  (P 키: 조건 확인)` : P.char === 'archer' ? '다음 레벨(Lv.20)에 최종 진화 + 특수 스킬 획득!  (획득 후 SPACE 키로 발동)' : '다음 레벨(Lv.20)에 최종 진화 + 특수 스킬 획득!  (획득 후 SPACE 키로 발동)', t: 6 };
+  else if (L === 19) banner = { txt: P.char === 'archer' && P.route === 'elf' ? `다음 레벨(Lv.20)에 최종 진화 + 스킬!  성화된 지옥엘프 ${condFor('archerFin', 'holy').ok() ? '{ok}해금' : '{no}조건 미달'}  (P 키: 조건 확인)` : P.char === 'archer' ? '다음 레벨(Lv.20)에 최종 진화 + 스킬 획득!  (획득 후 SPACE 키로 발동)' : '다음 레벨(Lv.20)에 최종 진화 + 스킬 획득!  (획득 후 SPACE 키로 발동)', t: 6 };
   else if (L === 24) banner = { txt: '다음 레벨에 마왕성이 솟아오른다!\n강제로 입장하며, 입장 후 성 밖으로 나갈 기회는 딱 1번', t: 6 };
 }
 function drawTwinPrev(c, form) {   // 캐릭터 카드: 대기 첫 프레임
@@ -10941,13 +11007,13 @@ function updateEvolve(dt) {
 function openSkill() {
   const uqs = uniqueSkills();
   const items = uqs.map(k => ({ key: k, name: skillName(k), desc: SKILL_BRIEF[k] || SKILLS[k].name, sub: `쿨타임 ${cdTxt(k)}`, flip: '누르면 자세히 보기 ▶', back: `${SKILLS[k].desc}<br><br><b>${SKILLS[k].sub}</b><br>쿨타임 ${cdTxt(k)} · SPACE (또는 Q)`, cls: 'ultc' }));
-  openChoice(uqs.length > 1 ? '★ 특수 스킬을 골라라 ★' : '★ 특수 스킬 해금! ★', items, u => {
+  openChoice(uqs.length > 1 ? '★ 스킬을 골라라 ★' : '★ 스킬 해금! ★', items, u => {
     P.skill = u.key; P.skT = 0; P.inv = 1; P.skillTipT = 16;
-    banner = { txt: `특수 스킬 [${skillName(u.key)}] 획득!  ${MBL ? '오른쪽 아래 버튼' : 'SPACE'} 로 발동 · 쓰고 나면 ${Math.round(skillCd())}초 뒤 다시 쓸 수 있다`, t: 7 };
+    banner = { txt: `스킬 [${skillName(u.key)}] 획득!  ${MBL ? '오른쪽 아래 버튼' : 'SPACE'} 로 발동 · 쓰고 나면 ${Math.round(skillCd())}초 뒤 다시 쓸 수 있다`, t: 7 };
     state = 'play';
     if (P.exp >= P.need) levelUp();
   }, 'skill');
-  document.getElementById('levelHint').textContent = (MBL ? '특수 스킬은 쿨타임제다 — 오른쪽 아래 동그란 버튼의 링이 다 차면 눌러서 다시 쓸 수 있다' : '특수 스킬은 쿨타임제다 — 화면 아래 바가 꽉 차면 SPACE 키(모바일은 아래 버튼)로 다시 쓸 수 있다');
+  document.getElementById('levelHint').textContent = (MBL ? '스킬은 쿨타임제다 — 오른쪽 아래 동그란 버튼의 링이 다 차면 눌러서 다시 쓸 수 있다' : '스킬은 쿨타임제다 — 화면 아래 바가 꽉 차면 SPACE 키로 다시 쓸 수 있다');
 }
 
 /* ---------- 특수 스킬 ---------- */
@@ -11095,7 +11161,7 @@ function castSkill() {
 function openGhostRoute() {   // Lv.10 갈림길: 연보라 총령(기본) / 유령 기사
   const prev = (c, D, r) => { const g = c.getContext('2d'), img = IMG[D.src]; if (!img) return; const f = Math.min(126 / r[2], 100 / r[3]); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (D.flip < 0) { g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(img, r[0], r[1], r[2], r[3], (c.width - r[2] * f) / 2, c.height - 2 - r[3] * f, r[2] * f, r[3] * f); };
   const items = [
-    { key: 'orb', name: '연보라 총령', desc: '구슬이 커지는 원거리 사격 · 특수 스킬 [차지 샷]', sub: 'Lv.20 : 수호령의 총령 (수호령 소환)', tag: ' · 기본 진화', preview: c => prev(c, GHOST_FORMS[1], GHOST_FORMS[1].pv) },
+    { key: 'orb', name: '연보라 총령', desc: '구슬이 커지는 원거리 사격 · 스킬 [차지 샷]', sub: 'Lv.20 : 수호령의 총령 (수호령 소환)', tag: ' · 기본 진화', preview: c => prev(c, GHOST_FORMS[1], GHOST_FORMS[1].pv) },
     { key: 'knight', name: '유령 기사', desc: '구슬 대신 사브르로 앞쪽 반원을 빠르게 두 번 벤다 · 이속 +5% · 회피 8%', sub: 'Lv.20 : 듀라한 (잃어버린 머리 소환) — 근접이라 몹에 둘러싸이면 위험', preview: c => prev(c, KNIGHT_FORMS[1], KNIGHT_FORMS[1].pv) },
   ];
   openChoice(`진화의 갈림길  Lv.${P.lvl}`, items, u => { P.route = u.key; startEvolve(1); }, 'route');
@@ -11707,7 +11773,7 @@ function drawCastleHud() {   // 마왕성 강제 입장 카운트 / 마왕전 �
       const sx = (P.x - cam.x) / HZ + W / 2, sy = (P.y - cam.y) / HZ + H / 2, q = clamp(arena.hold / EXIT_HOLD, 0, 1);
       ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(sx, sy - 24, 40, 0, 6.283); ctx.stroke();
       ctx.strokeStyle = '#ffe28a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(sx, sy - 24, 40, -1.5708, -1.5708 + 6.283 * q); ctx.stroke();
-      ctx.font = 'bold 16px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; ctx.fillStyle = '#ffe28a'; ctx.strokeText('성 밖으로 나가는 중...', sx, sy - 76); ctx.fillText('성 밖으로 나가는 중...', sx, sy - 76);
+      ctx.font = 'bold 16px ' + FONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; ctx.fillStyle = '#ffe28a'; ctx.strokeText('성 밖으로 나가는 중...', sx, sy - 76); ctx.fillText('성 밖으로 나가는 중...', sx, sy - 76);
     }
   }
   ctx.restore();
@@ -12328,7 +12394,7 @@ function updateStatus(dt) {   // 기절 · 화상 · 둔화 · 저주 타이머
 /* ---------- 저주받은 성유물: 유니크 마물·미니 보스(·이공벌레 낮은 확률)가 떨어뜨리는, 신기한 능력 하나 ---------- */
 const RELICS = {
   eye:     { name: '지옥의 눈동자',     desc: '작은 눈알 괴물이 따라다니며 1.5초마다 가까운 적에게 관통 레이저를 쏜다', sub: '레이저 피해 = 공격력 ×1.4 · 사거리 520' },
-  key:     { name: '방랑자의 열쇠 부적', desc: '순간이동 2회 — 주변에 마물이 가장 적은 안전한 곳으로 즉시 이동 (기절도 풀림)', sub: '한 판에 2번', note: 'E 키 (모바일은 오른쪽 아래 버튼)' },
+  key:     { name: '방랑자의 열쇠 부적', desc: '순간이동 2회 — 주변에 마물이 가장 적은 안전한 곳으로 즉시 이동 (기절도 풀림)', sub: '한 판에 2번', note: MBL ? '오른쪽 아래 버튼' : 'E 키' },
   phoenix: { name: '피닉스의 심장',     desc: '죽는 순간 딱 한 번 체력 30%로 부활하고, 주변 적을 불태워 날려버린다', sub: '불사조의 깃털과 별개로 한 번 더 부활' },
   fang:    { name: '포식자의 송곳니',   desc: '정예 · 이공벌레 · 유니크 · 미니 보스를 쓰러뜨릴 때마다 공격력 +2% (최대 10번, 약 +22%)', sub: '강한 적을 사냥할수록 성장' },
   pouch:   { name: '탐욕의 주머니',   desc: '경험치 +35% · 판이 끝날 때 받는 영혼 조각 +50% · 대가로 받는 피해 +15%', sub: '많이 얻는 만큼 더 아프다' },
@@ -12543,7 +12609,7 @@ function drawUniqHud() {   // 유니크 체력바 · 화면 밖 방향 표시
 }
 function drawRelicHud() {
   const keys2 = Object.keys(RELICS).filter(k => P.rel[k]); if (!keys2.length) return;
-  ctx.save(); let x = 12; const y = 74;
+  ctx.save(); let x = 12; const y = 80;   // v10.77 체력바가 커져 74 → 80
   for (const k of keys2) {
     ctx.fillStyle = 'rgba(14,4,22,0.78)'; ctx.fillRect(x - 2, y - 2, 34, 34); ctx.strokeStyle = '#8a4fd6'; ctx.lineWidth = 2; ctx.strokeRect(x - 2, y - 2, 34, 34);
     relicIcon(ctx, k, x, y, 30);
@@ -14153,7 +14219,7 @@ function render() {
   }
   ctx.globalAlpha = 1;
   // 데미지 숫자
-  ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#1a0508';
+  ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#1a0508';
   for (const n of nums) {   // v6.45: 글자 테두리(strokeText)는 비싸서 한 번만 그려 둔 그림을 재사용한다
     ctx.globalAlpha = clamp(n.life * 2, 0, 1);
     const c = numSpr(n.txt, n.color, n.ic), ns = MBL ? Math.min(2, Math.pow(ZM, 0.75)) : 1; ctx.drawImage(c, Math.round(wx(n.x) - c.width * ns / 2), Math.round(wy(n.y) - c.height * 0.72 * ns), c.width * ns, c.height * ns);   // v10.50 모바일은 숫자도 키움
@@ -14198,6 +14264,7 @@ function render() {
       ctx.strokeText(label, W / 2, H * 0.28); ctx.fillStyle = R.c2; ctx.fillText(label, W / 2, H * 0.28); ctx.globalAlpha = 1;
     }
   }
+  if (state === 'menu') return;   // v10.77 UI 점검 2: 시작 화면 뒤로 HUD가 비치지 않게
   if (ZM === 1) drawHud();
   else {   // v10.50 모바일 시야: 세계는 넓게(W·H = 화면 × ZM) 그리고, 글자·버튼(HUD)은 실제 화면 크기로 또렷하게
     const w0 = W, h0 = H; W = SCW; H = SCH; HZ = ZM; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -14220,8 +14287,28 @@ function dmeterBox(M, title, y0, maxN) {   // v5.11: 딜 미터기 (설정에서
     ctx.textAlign = 'right'; ctx.fillText(`${v >= 10000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)}  ${Math.round(r * 100)}%`, x + w - 4, y + 13); y += 22; }
   ctx.restore();
 }
+/* v10.77 UI 점검 16: 체력 30% 아래 — 화면 가장자리가 붉게 뛰고 심장 소리 (낮을수록 빠르게) */
+let lowBeat = 0;
+function lowHpFx(hr) {
+  if (hr >= 0.3 || P.hp <= 0 || (state !== 'play' && state !== 'pause')) { lowBeat = 0; return; }
+  const k = 1 - hr / 0.3, per = 1.05 - 0.45 * k;
+  if (state === 'play' && wallT - lowBeat > per) { lowBeat = wallT; sfx('thump'); }
+  const pulse = Math.max(0, 1 - (wallT - lowBeat) / per * 2.4), a = (0.34 + 0.36 * k) * (0.6 + 0.4 * pulse) * (SAVE.set.calm ? 0.5 : 1);
+  const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.66);
+  g.addColorStop(0, 'rgba(190,0,12,0)'); g.addColorStop(1, `rgba(190,0,12,${a.toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function fillIcTxt(t, x, y, fs, stroke) {   // v10.77 UI 점검 15: 글 안의 {ok} {no} = 도트 아이콘 (지금 textAlign 그대로)
+  const S = t.split(/\{(ok|no)\}/); if (S.length === 1) { if (stroke) ctx.strokeText(t, x, y); ctx.fillText(t, x, y); return; }
+  const isz = Math.max(16, Math.round(fs / 16) * 16), al = ctx.textAlign; let tw = 0;
+  S.forEach((p, i) => { tw += i % 2 ? isz + 4 : ctx.measureText(p).width; });
+  let cx = al === 'center' ? x - tw / 2 : al === 'right' ? x - tw : x; ctx.textAlign = 'left';
+  S.forEach((p, i) => { if (i % 2) { drawIc(p, cx + 2 + isz / 2, y - fs * 0.34, isz / 16); cx += isz + 4; } else { if (stroke) ctx.strokeText(p, cx, y); ctx.fillText(p, cx, y); cx += ctx.measureText(p).width; } });
+  ctx.textAlign = al;
+}
+const evoNear = () => { const L = P.lvl; return (L >= 7 && L < 10) || (L >= 17 && L < 20) || (P.char === 'snail' && L >= 22 && L < 25); };   // v10.77 진화 3레벨 전부터 HUD에 조건 줄
 function drawHud() {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  lowHpFx(clamp(P.hp / P.max, 0, 1));
   // 경험치 막대 (맨 위): 굵고 밝게, 수치 표시, 거의 차면 반짝
   { const fr = clamp(P.exp / P.need, 0, 1), bh = 16, full = fr > 0.85;
     ctx.fillStyle = '#0a1418'; ctx.fillRect(0, 0, W, bh);
@@ -14235,44 +14322,45 @@ function drawHud() {
     const et = `EXP ${Math.floor(P.exp)} / ${Math.floor(P.need)}  (${Math.floor(fr * 100)}%)`;
     ctx.strokeText(et, W / 2, bh / 2 + 1); ctx.fillStyle = '#fff'; ctx.fillText(et, W / 2, bh / 2 + 1);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
-  ctx.font = 'bold 16px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406';
+  ctx.font = 'bold 18px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406';
   const lvTxt = `Lv.${P.lvl}  ${FD().name}${P.route && P.char !== 'ghost' ? ' · ' + (P.char === 'snail' ? SNAIL_ROUTES : P.char === 'archer' ? ARCHER_ROUTES : P.char === 'chimera' ? CHIM_ROUTES : P.char === 'lizard' ? LIZ_ROUTES : ROUTES)[P.route].name : ''}`;
   ctx.strokeText(lvTxt, 12, 35); ctx.fillStyle = (P.route || P.char !== 'wolf') ? theme().c2 : '#ffc247'; ctx.fillText(lvTxt, 12, 35);
   // 체력
-  const bw = 290, hr = clamp(P.hp / P.max, 0, 1);   // 체력바: 초록 · 크게 (v4.13)
-  ctx.fillStyle = '#06120a'; ctx.fillRect(10, 40, bw + 4, 28);
-  ctx.fillStyle = '#123a1c'; ctx.fillRect(12, 42, bw, 24);
-  ctx.fillStyle = hr < 0.3 ? '#e8c23a' : '#3ccf5a'; ctx.fillRect(12, 42, bw * hr, 24);
-  ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(12, 42, bw * hr, 7);
-  ctx.font = 'bold 16px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#06120a';
-  ctx.strokeText(`${Math.ceil(P.hp)} / ${P.max}`, 18, 60); ctx.fillStyle = '#fff'; ctx.fillText(`${Math.ceil(P.hp)} / ${P.max}`, 18, 60);
+  const bw = 340, hr = clamp(P.hp / P.max, 0, 1);   // 체력바: 초록 · 크게 (v4.13 · v10.77 UI 점검 13: 더 크게 290×24 → 340×30)
+  ctx.fillStyle = '#06120a'; ctx.fillRect(10, 40, bw + 4, 34);
+  ctx.fillStyle = '#123a1c'; ctx.fillRect(12, 42, bw, 30);
+  ctx.fillStyle = hr < 0.3 ? '#ff4a3a' : '#3ccf5a'; ctx.fillRect(12, 42, bw * hr, 30);
+  ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(12, 42, bw * hr, 8);
+  ctx.font = 'bold 18px ' + PFONT; ctx.lineWidth = 3; ctx.strokeStyle = '#06120a';
+  ctx.strokeText(`${Math.ceil(P.hp)} / ${P.max}`, 18, 64); ctx.fillStyle = '#fff'; ctx.fillText(`${Math.ceil(P.hp)} / ${P.max}`, 18, 64);
   // 시간 · 처치
-  ctx.textAlign = 'right'; ctx.font = 'bold 16px ' + PFONT;
+  ctx.textAlign = 'right'; ctx.font = 'bold 18px ' + PFONT;
   const m = Math.floor(gt / 60), s = Math.floor(gt % 60);
   const t1 = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` + (chal ? '  ·  ∞ 챌린지' : rush && rush.trial ? '  ·  마왕전 체험' : rush ? `  ·  보스 러시 라운드 ${rush.round}/${BR_N} · 스킬 카드 ${rush.totalCardsPicked}` : '  ·  ' + floorName(P.tier));
-  ctx.strokeText(t1, W - 12, 32); ctx.fillStyle = '#f3d9c6'; ctx.fillText(t1, W - 12, 32);
+  ctx.strokeText(t1, W - 12, 32); ctx.fillStyle = '#f3d9c6'; ctx.fillText(t1, W - 12, 32); ctx.textAlign = 'left';
   {
-    let sy2 = 76 + (Object.keys(P.rel).length ? 38 : 0); ctx.textAlign = 'left';
-    { // v9.43 진화 조건 (체력바 바로 아래 · 카드 칩은 그 아래로)
-      const pc = pendingConds().filter(x => x.c);
-      if (pc.length) { ctx.font = 'bold 13px ' + FONT; const rows = pc.map(x => { const ok = x.c.ok(); return { ok, t: `${ok ? '○ ' : '× '} ${x.name.replace(/ \(.*\)/, '')} : ${x.c.prog()}` }; });
+    let sy2 = 82 + (Object.keys(P.rel).length ? 38 : 0); ctx.textAlign = 'left';
+    { // v9.43 진화 조건 (체력바 바로 아래 · 카드 칩은 그 아래로) — v10.77: 진화 3레벨 전부터만
+      const pc = evoNear() ? pendingConds().filter(x => x.c) : [];
+      if (pc.length) { ctx.font = 'bold 13px ' + FONT; const rows = pc.map(x => { const ok = x.c.ok(); return { ok, t: `${ok ? '{ok}' : '{no}'} ${x.name.replace(/ \(.*\)/, '')} : ${x.c.prog()}` }; });
         const pw = Math.min(330, Math.max(...rows.map(r => ctx.measureText(r.t).width)) + 16), ph = 10 + rows.length * 18;
         ctx.fillStyle = 'rgba(10,18,24,0.78)'; ctx.fillRect(10, sy2 - 4, pw, ph); ctx.strokeStyle = 'rgba(160,220,255,0.55)'; ctx.lineWidth = 1; ctx.strokeRect(10.5, sy2 - 3.5, pw - 1, ph - 1);
         ctx.lineWidth = 3; ctx.strokeStyle = '#06120a'; let ty = sy2 + 11;
         for (const r of rows) { const t = r.t, mw = pw - 12; let tt = t; while (ctx.measureText(tt).width > mw && tt.length > 4) tt = tt.slice(0, -1); if (tt !== t) tt += '…';
-          ctx.strokeText(tt, 16, ty); ctx.fillStyle = r.ok ? '#9bffc0' : '#ffb0a0'; ctx.fillText(tt, 16, ty); ty += 18; }
+          ctx.fillStyle = r.ok ? '#9bffc0' : '#ffb0a0'; fillIcTxt(tt, 16, ty, 13, true); ty += 18; }
         sy2 += ph + 4; ctx.strokeStyle = '#120406'; } }
     { // 획득한 스킬 카드 (체력바 아래 칩)
       if (!hudCards.t || wallT - hudCards.t > 0.5 || hudCards.c !== P) { hudCards.c = P; hudCards.t = wallT; hudCards.L = [];
         for (const u of UPGRADES.concat(...Object.values(UNIQUE))) if ((P.up[u.id] || 0) > 0 && !hudCards.L.some(x => x.id === u.id)) hudCards.L.push({ id: u.id, t: upName(u.id) + ' ' + P.up[u.id], syn: false });
-        for (const sy of SYNERGIES) if (P.syn[sy.id]) { const a = altOf(sy); hudCards.L.push({ id: sy.id, t: '★' + (a ? a[0] : sy.name), syn: true }); } }
-      ctx.font = 'bold 13px ' + FONT; let cx2 = 10, rows = hudCards.L.length ? 1 : 0;
-      for (const c of hudCards.L) { const w2 = ctx.measureText(c.t).width + 14;
-        if (cx2 + w2 > Math.max(220, Math.min(330, W / 2 - 250))) { cx2 = 10; sy2 += 23; rows++; }
-        ctx.fillStyle = c.syn ? 'rgba(110,70,0,0.95)' : 'rgba(58,16,18,0.95)'; ctx.fillRect(cx2, sy2, w2, 20);
-        ctx.strokeStyle = c.syn ? '#ffd36a' : '#f0a060'; ctx.lineWidth = 1.5; ctx.strokeRect(cx2 + 0.5, sy2 + 0.5, w2 - 1, 19);
-        ctx.fillStyle = c.syn ? '#fff0b0' : '#ffffff'; ctx.fillText(c.t, cx2 + 7, sy2 + 15); cx2 += w2 + 4; }
-      if (rows) sy2 += 25; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; }
+        for (const sy of SYNERGIES) if (P.syn[sy.id]) { const a = altOf(sy); hudCards.L.unshift({ id: sy.id, t: '★' + (a ? a[0] : sy.name), syn: true }); } }
+      // v10.77 UI 점검 13: 칩은 작게(12px · 높이 17) · ★조합이 앞 · 두 줄까지만, 나머지는 '+N' (전체는 P 키)
+      ctx.font = 'bold 12px ' + FONT; let cx2 = 10, rows = hudCards.L.length ? 1 : 0; const cw = Math.max(240, Math.min(344, W / 2 - 250));
+      for (let i = 0; i < hudCards.L.length; i++) { const c = hudCards.L[i], w2 = ctx.measureText(c.t).width + 10;
+        if (cx2 + w2 > cw) { if (rows >= 2) { const mt = `+${hudCards.L.length - i}`, mw = ctx.measureText(mt).width + 10; ctx.fillStyle = 'rgba(30,10,12,0.9)'; ctx.fillRect(cx2, sy2, mw, 17); ctx.fillStyle = '#c9b8a0'; ctx.fillText(mt, cx2 + 5, sy2 + 13); break; } cx2 = 10; sy2 += 20; rows++; }
+        ctx.fillStyle = c.syn ? 'rgba(110,70,0,0.92)' : 'rgba(40,12,14,0.86)'; ctx.fillRect(cx2, sy2, w2, 17);
+        if (c.syn) { ctx.strokeStyle = '#ffd36a'; ctx.lineWidth = 1; ctx.strokeRect(cx2 + 0.5, sy2 + 0.5, w2 - 1, 16); }
+        ctx.fillStyle = c.syn ? '#fff0b0' : '#e8d8c8'; ctx.fillText(c.t, cx2 + 5, sy2 + 13); cx2 += w2 + 3; }
+      if (rows) sy2 += 22; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; }
     ctx.font = 'bold 13px ' + FONT;
     const L = [];
     if (P.shield > 0) L.push([`무적 ${P.shield.toFixed(1)}s`, '#ffe28a']);
@@ -14306,7 +14394,7 @@ function drawHud() {
   if (boss && boss.hp > 0 && (arena || chal)) {   // 보스 체력바
     const bw = Math.min(560, W - 80), bx = W / 2 - bw / 2, by = 44;
     ctx.fillStyle = 'rgba(10,4,16,0.75)'; ctx.fillRect(bx - 4, by - 22, bw + 8, 40);
-    ctx.fillStyle = '#ffc247'; ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.fillText((boss.bk === 'tri' ? '무한의 삼위일체  ·  ∞ 순환 ' + (boss.loop | 0) + '/' + TRI.loopMax + (boss.ph2 ? '  ·  무한 루프' : '') + (boss.st === 'stag' ? '  ·  순환 붕괴! (피해 +30%)' : '') : boss.bk === 'amk' ? '각성한 원숭이 마왕' + (boss.ph === 2 ? '  ·  폭주 강림' : '') : boss.bk === 'twa' ? '종말의 쌍두천사' + (TWW.chant ? '  ·  종말의 찬가' : boss.ph === 2 ? '  ·  종말의 개안' : '') + (TWW.fallT > 0 ? '  ·  무방비 (받는 피해 ×1.5)' : '') : boss.bk === 'slm' ? '분열체 슬라임 왕' + (SLW.gather ? '  ·  합체 신호' : '') : boss.bk === 'hnt' ? '암전의 사냥꾼' + (boss.ph === 2 ? '  ·  깊은 암전' : '') : boss.bk === 'ttn' ? '타르타로스의 티탄' + (boss.ph === 2 ? '  ·  타르타로스의 대차륜' : '') : boss.bk === 'stl' ? '철식 강철이' + (boss.ph === 3 ? '  ·  불완전한 흑철룡' : boss.ph === 2 ? '  ·  탐욕의 포식자' : '') : boss.bk === 'byu' ? '업경의 심판수 반업수' + (boss.ph2 ? '  ·  깨진 업경' : '') : boss.bk === 'dok' ? '검 도깨비 마왕' + (boss.ph2 ? '  ·  무형검' : '') + (boss.st === 'guard' ? '  ·  귀신의 흘리기 (원 밖으로!)' : '') : boss.bk === 'whl' ? '심해의 시체고래' + (boss.ph2 ? '  ·  원혼 폭주' : '') : boss.bk === 'tig' ? '지옥의 화염 호랑이' + (boss.ph2 ? '  ·  포식자의 추적' : '') : boss.bk === 'snk' ? '불구렁이' + (boss.ph2 ? '  ·  종말의 똬리' : '') : boss.bk === 'cvt' ? '영벌의 화염죄수' + (boss.ph2 ? '  ·  족쇄 해방' : '') : boss.bk === 'lil' ? '팔한지옥의 대공작 릴세르카' + (boss.ph2 ? '  ·  백한의 무도회' : '') : boss.bk === 'rud' ? '마하칼 루드라' + (boss.ph2 ? '  ·  육신 해탈' : '') : boss.bk === 'bear' ? '팔한지옥의 백곰 마왕' + (boss.ph2 ? '  ·  폭주하는 빙산' : '') : boss.bk === 'grn' ? '영원의 온실주' + (boss.rage ? '  ·  만개' : '') : boss.bk === 'ab' ? '심연의 촉수마왕' : boss.bk === 'eye' ? '심연의 마안군주' : boss.bk === 'fw' ? '타락한 혈랑왕' + (boss.giant ? '  ·  거대화' : '') : boss.bk === 'skel' ? '스켈레톤 마왕' + (boss.shield ? `  ·  결계 (첨탑 ${boss.tow} / 3)` : '') : boss.bk === 'angel' ? '타락천사' + (boss.ph === 2 ? '  ·  흑화' : '') + (boss.shT > 0 ? '  ·  성스러운 방패 (등 뒤에서 공격!)' : '') : boss.bk === 'shk' ? '거대 버섯마귀' + (boss.guard ? '  ·  포자 갑옷 (받는 피해 -50%)' : '') : boss.bk === 'adm' ? '썩어버린 해군 제독' + (boss.fz ? '  ·  발악 (총공세)' : '') : boss.bk === 'qn' ? '타락한 원예의 여왕' + (boss.ph2 ? '  ·  매혹의 꽃가루' : '') : boss.bk === 'kng' ? '타락한 어인왕' + (boss.ph2 ? '  ·  해일 서핑 (미끄러운 바닥)' : '') : boss.bk === 'vft' ? '파리지옥 마왕' + (boss.ph2 ? '  ·  끝없는 갈증 (공격·이동 ×1.5)' : '') : boss.bk === 'tox' ? '이독버섯 마왕' + (boss.ph2 ? '  ·  핵심 포자' : '') + (toxFog ? '  ·  맹독성 가스' : '') : '원숭이 마왕') + (boss.rage ? '  ·  분노' : ''), W / 2, by - 6);
+    ctx.fillStyle = '#ffc247'; ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.fillText((boss.bk === 'tri' ? '무한의 삼위일체  ·  ∞ 순환 ' + (boss.loop | 0) + '/' + TRI.loopMax + (boss.ph2 ? '  ·  무한 루프' : '') + (boss.st === 'stag' ? '  ·  순환 붕괴! (피해 +30%)' : '') : boss.bk === 'amk' ? '각성한 원숭이 마왕' + (boss.ph === 2 ? '  ·  폭주 강림' : '') : boss.bk === 'twa' ? '종말의 쌍두천사' + (TWW.chant ? '  ·  종말의 찬가' : boss.ph === 2 ? '  ·  종말의 개안' : '') + (TWW.fallT > 0 ? '  ·  무방비 (받는 피해 ×1.5)' : '') : boss.bk === 'slm' ? '분열체 슬라임 왕' + (SLW.gather ? '  ·  합체 신호' : '') : boss.bk === 'hnt' ? '암전의 사냥꾼' + (boss.ph === 2 ? '  ·  깊은 암전' : '') : boss.bk === 'ttn' ? '타르타로스의 티탄' + (boss.ph === 2 ? '  ·  타르타로스의 대차륜' : '') : boss.bk === 'stl' ? '철식 강철이' + (boss.ph === 3 ? '  ·  불완전한 흑철룡' : boss.ph === 2 ? '  ·  탐욕의 포식자' : '') : boss.bk === 'byu' ? '업경의 심판수 반업수' + (boss.ph2 ? '  ·  깨진 업경' : '') : boss.bk === 'dok' ? '검 도깨비 마왕' + (boss.ph2 ? '  ·  무형검' : '') + (boss.st === 'guard' ? '  ·  귀신의 흘리기 (원 밖으로!)' : '') : boss.bk === 'whl' ? '심해의 시체고래' + (boss.ph2 ? '  ·  원혼 폭주' : '') : boss.bk === 'tig' ? '지옥의 화염 호랑이' + (boss.ph2 ? '  ·  포식자의 추적' : '') : boss.bk === 'snk' ? '불구렁이' + (boss.ph2 ? '  ·  종말의 똬리' : '') : boss.bk === 'cvt' ? '영벌의 화염죄수' + (boss.ph2 ? '  ·  족쇄 해방' : '') : boss.bk === 'lil' ? '팔한지옥의 대공작 릴세르카' + (boss.ph2 ? '  ·  백한의 무도회' : '') : boss.bk === 'rud' ? '마하칼 루드라' + (boss.ph2 ? '  ·  육신 해탈' : '') : boss.bk === 'bear' ? '팔한지옥의 백곰 마왕' + (boss.ph2 ? '  ·  폭주하는 빙산' : '') : boss.bk === 'grn' ? '영원의 온실주' + (boss.rage ? '  ·  만개' : '') : boss.bk === 'ab' ? '심연의 촉수마왕' : boss.bk === 'eye' ? '심연의 마안군주' : boss.bk === 'fw' ? '타락한 혈랑왕' + (boss.giant ? '  ·  거대화' : '') : boss.bk === 'skel' ? '스켈레톤 마왕' + (boss.shield ? `  ·  결계 (첨탑 ${boss.tow} / 3)` : '') : boss.bk === 'angel' ? '타락천사' + (boss.ph === 2 ? '  ·  흑화' : '') + (boss.shT > 0 ? '  ·  성스러운 방패 (등 뒤에서 공격!)' : '') : boss.bk === 'shk' ? '거대 버섯마귀' + (boss.guard ? '  ·  포자 갑옷 (받는 피해 -50%)' : '') : boss.bk === 'adm' ? '썩어버린 해군 제독' + (boss.fz ? '  ·  발악 (총공세)' : '') : boss.bk === 'qn' ? '타락한 원예의 여왕' + (boss.ph2 ? '  ·  매혹의 꽃가루' : '') : boss.bk === 'kng' ? '타락한 어인왕' + (boss.ph2 ? '  ·  해일 서핑 (미끄러운 바닥)' : '') : boss.bk === 'vft' ? '파리지옥 마왕' + (boss.ph2 ? '  ·  끝없는 갈증 (공격·이동 ×1.5)' : '') : boss.bk === 'tox' ? '이독버섯 마왕' + (boss.ph2 ? '  ·  핵심 포자' : '') + (toxFog ? '  ·  맹독성 가스' : '') : '원숭이 마왕') + (boss.rage ? '  ·  분노' : ''), W / 2, by - 6);
     ctx.fillStyle = '#2a0a0e'; ctx.fillRect(bx, by, bw, 12);
     ctx.fillStyle = boss.shield ? '#8a6a9a' : boss.rage ? '#ff3a2a' : '#c8283a'; ctx.fillRect(bx, by, bw * Math.max(0, boss.hp / boss.max), 12);
     if (boss.bk === 'twa' && boss.ph !== 2) { ctx.fillStyle = 'rgba(255,120,90,0.85)'; ctx.fillRect(bx + bw * TWA.ph2 - 1, by - 2, 2, 16); }   // v10.61 종말의 개안 지점
@@ -14348,20 +14436,27 @@ function drawHud() {
   if (banner && state !== 'levelup' && state !== 'slot' && !((boss || arena) && bnHide)) {   // v10.12 H키로 보스전 안내 글씨 끄기
     ctx.save(); ctx.globalAlpha = Math.min(1, banner.t); ctx.textAlign = 'center';
     const by0 = arena ? 126 : 86; let bs = 1, ls;   // v10.12: 글씨 크기는 원래대로(v10.05의 2배 → 1배), 표시 시간 2배는 유지
-    for (;;) { ctx.font = 'bold ' + (16 * bs) + 'px ' + PFONT; ls = wrapTxt(banner.txt, W - 70); if (bs <= 1 || ls.length * 24 * bs + 10 < H - by0 - 20) break; bs = Math.max(1, bs - 0.125); }
-    const tw = Math.max(...ls.map(l => ctx.measureText(l).width)) + 36, lh = 24 * bs;
+    for (;;) { ctx.font = 'bold ' + (18 * bs) + 'px ' + PFONT; ls = wrapTxt(banner.txt, W - 70); if (bs <= 1 || ls.length * 26 * bs + 10 < H - by0 - 20) break; bs = Math.max(1, bs - 0.125); }
+    const tw = Math.max(...ls.map(l => ctx.measureText(l).width)) + 36, lh = 26 * bs;
     ctx.fillStyle = 'rgba(10,4,16,0.74)'; ctx.fillRect(W / 2 - tw / 2, by0, tw, ls.length * lh + 10);
-    ctx.fillStyle = banner.c || '#ffd36a'; ls.forEach((l, i) => ctx.fillText(l, W / 2, by0 + 23 * bs + i * lh)); ctx.restore();
+    ctx.fillStyle = banner.c || '#ffd36a'; ls.forEach((l, i) => fillIcTxt(l, W / 2, by0 + 24 * bs + i * lh, 18 * bs)); ctx.restore();
   }
   drawControlsTip(); drawPracticeHud(); drawHeatHud(); drawPanHud(); drawPoisonArrow(); drawCastleHud(); drawSlotArrows(); drawRelicHud(); drawUniqHud(); { const im = impOf(); if (im && !arena) edgeArrow(im, '255,210,60', '$', '#ffe28a'); } chHud();
   if (darkT > 0) { const k = Math.min(1, darkT / 1.6), a = Math.pow(k, 1.4) * 0.92, dg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.08, W / 2, H / 2, Math.max(W, H) * 0.65); dg.addColorStop(0, `rgba(0,0,0,${a * 0.55})`); dg.addColorStop(1, `rgba(0,0,0,${a})`); ctx.fillStyle = dg; ctx.fillRect(0, 0, W, H); }
   if (trans) { const k = trans.t / trans.dur; ctx.fillStyle = `rgba(0,0,0,${clamp(1 - Math.abs(k * 2 - 1), 0, 1)})`; ctx.fillRect(0, 0, W, H); }
+  // v10.77 UI 점검 14: 오른쪽 위는 뼈색(글) · 금색(진행) 두 가지 — 목표는 작은 막대
+  ctx.textAlign = 'right'; ctx.font = 'bold 13px ' + FONT; ctx.lineWidth = 3; ctx.strokeStyle = '#120406';
   const t2 = `처치 ${P.kills}` + (allies.length ? `  ·  동료 ${allies.length}/${MAX_ALLY}` : '');
-  ctx.strokeText(t2, W - 12, 54); ctx.fillStyle = '#ffb030'; ctx.fillText(t2, W - 12, 54);
+  ctx.strokeText(t2, W - 12, 52); ctx.fillStyle = '#f3d9c6'; ctx.fillText(t2, W - 12, 52);
   if (P.goal && !arena && state !== 'menu') {   // 런 목표
-    const g = P.goal, nn = Math.min(g.target, Math.floor(g.n)), tt = `목표: ${g.label}  ${nn}/${g.target}  (+${g.reward})`;
-    ctx.font = 'bold 13px ' + FONT; ctx.strokeText(tt, W - 12, 74); ctx.fillStyle = '#9be7ff'; ctx.fillText(tt, W - 12, 74);
+    const g = P.goal, nn = Math.min(g.target, Math.floor(g.n)), tt = `목표 · ${g.label}  ${nn}/${g.target}`, rw = `+${g.reward}`;
+    ctx.font = 'bold 13px ' + FONT; const rwW = ctx.measureText(rw).width;
+    ctx.strokeText(rw, W - 12, 72); ctx.fillStyle = '#ffc247'; ctx.fillText(rw, W - 12, 72);
+    ctx.strokeText(tt, W - 18 - rwW, 72); ctx.fillStyle = '#f3d9c6'; ctx.fillText(tt, W - 18 - rwW, 72);
+    const gw = 190, gx = W - 12 - gw, gy = 78, q = clamp(nn / Math.max(1, g.target), 0, 1);
+    ctx.fillStyle = 'rgba(10,4,6,0.85)'; ctx.fillRect(gx - 1, gy - 1, gw + 2, 7); ctx.fillStyle = '#ffc247'; ctx.fillRect(gx, gy, gw * q, 5);
   }
+  ctx.textAlign = 'left';
   if (joy.on) {   // 가상 조이스틱
     ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(joy.ox, joy.oy, JR, 0, 6.283); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.stroke();
@@ -14381,9 +14476,9 @@ function drawHud() {
     ctx.save(); ctx.fillStyle = 'rgba(14,4,8,0.72)'; ctx.beginPath(); ctx.arc(cx, cy, D / 2, 0, 6.283); ctx.fill();
     ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.beginPath(); ctx.arc(cx, cy, D / 2 - 5, 0, 6.283); ctx.stroke();
     ctx.strokeStyle = ready ? `rgba(255,255,255,${0.6 + 0.4 * pulse})` : R.c1; ctx.beginPath(); ctx.arc(cx, cy, D / 2 - 5, -1.5708, -1.5708 + 6.283 * cdk); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; ctx.font = 'bold 15px ' + PFONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = '#120406'; ctx.font = 'bold 15px ' + FONT;
     const nm = skillName(P.skill); ctx.strokeText(nm, cx, cy - 10); ctx.fillStyle = ready ? '#ffffff' : '#f3d9c6'; ctx.fillText(nm, cx, cy - 10);
-    const t4 = ready ? '발동!' : skLive() ? '지속' : P.skT.toFixed(1) + '초'; ctx.font = 'bold 17px ' + PFONT; ctx.strokeText(t4, cx, cy + 13); ctx.fillStyle = ready ? R.c2 : '#ffd9a0'; ctx.fillText(t4, cx, cy + 13);
+    const t4 = ready ? '발동!' : skLive() ? '지속' : P.skT.toFixed(1) + '초'; ctx.font = 'bold 18px ' + PFONT; ctx.strokeText(t4, cx, cy + 13); ctx.fillStyle = ready ? R.c2 : '#ffd9a0'; ctx.fillText(t4, cx, cy + 13);
     ctx.restore(); ctx.textBaseline = 'alphabetic';
     if (rollQ && P.skill === 'roll') {   // 구르기 남은 횟수 점 + 남은 시간
       const n = ROLL.n, gap = 18, tot = n * gap, x0 = cx - tot / 2 + 7, yy = b.y - 12;
@@ -14394,7 +14489,7 @@ function drawHud() {
     if (P.skillTipT > 0 && state === 'play' && !rollQ) {   // 새 스킬 안내 (위쪽 가운데)
       const pu = 0.5 + 0.5 * Math.sin(wallT * 6), tw2 = Math.min(W - 24, 460), tx = W / 2 - tw2 / 2, ty = 96;
       ctx.save(); ctx.globalAlpha = Math.min(1, P.skillTipT); ctx.fillStyle = 'rgba(10,4,16,0.88)'; ctx.fillRect(tx, ty, tw2, 52); ctx.strokeStyle = R.c2; ctx.lineWidth = 2 + 2 * pu; ctx.strokeRect(tx, ty, tw2, 52);
-      ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + PFONT; ctx.fillStyle = R.c2; ctx.fillText(`★ 새 특수 스킬 : ${skillName(P.skill)} ★`, W / 2, ty + 22);
+      ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + FONT; ctx.fillStyle = R.c2; ctx.fillText(`★ 새 스킬 : ${skillName(P.skill)} ★`, W / 2, ty + 22);
       ctx.font = 'bold 13px ' + FONT; ctx.fillStyle = '#ffffff'; ctx.fillText('오른쪽 아래 동그란 버튼을 눌러 발동!', W / 2, ty + 42); ctx.restore();
     }
   } else if (P.skill) {   // 특수 스킬 쿨타임 / 버튼
@@ -14406,8 +14501,8 @@ function drawHud() {
     ctx.fillStyle = R.c1; ctx.fillRect(b.x + 4, b.y + 30, (b.w - 8) * cdk, 14);
     ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(b.x + 4, b.y + 30, (b.w - 8) * cdk, 4);
     ctx.strokeStyle = ready ? `rgba(255,255,255,${0.5 + 0.5 * pulse})` : R.c1; ctx.lineWidth = ready ? 3 : 2; ctx.strokeRect(b.x, b.y, b.w, b.h);
-    ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + PFONT;
-    const t3 = ready ? `${skillName(P.skill)}  발동!  [SPACE / Q]` : skLive() ? `${skillName(P.skill)}  지속 중` : `${skillName(P.skill)}  ${P.skT.toFixed(1)}초`;
+    ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + FONT;
+    const t3 = ready ? `${skillName(P.skill)}  발동!  SPACE · Q` : skLive() ? `${skillName(P.skill)}  지속 중` : `${skillName(P.skill)}  ${P.skT.toFixed(1)}초`;
     ctx.strokeText(t3, W / 2, b.y + 22); ctx.fillStyle = ready ? '#ffffff' : '#f3d9c6'; ctx.fillText(t3, W / 2, b.y + 22);
     if (rollQ && P.skill === 'roll') {   // v10.28 QA: 구르기 남은 횟수(빨간 점 3개) + 남은 시간 얇은 게이지 — 스킬 쿨 바로 위
       const n = ROLL.n, gap = 18, gw = 84, tot = n * gap + 10 + gw, x0 = W / 2 - tot / 2, yy = b.y - 13, k = clamp(rollQ.t / ROLL.win, 0, 1);
@@ -14420,8 +14515,8 @@ function drawHud() {
       const pu = 0.5 + 0.5 * Math.sin(wallT * 6), tw2 = Math.min(W - 24, 540), tx = W / 2 - tw2 / 2, ty = b.y - 74;
       ctx.save(); ctx.globalAlpha = Math.min(1, P.skillTipT);
       ctx.fillStyle = 'rgba(10,4,16,0.88)'; ctx.fillRect(tx, ty, tw2, 56); ctx.strokeStyle = R.c2; ctx.lineWidth = 2 + 2 * pu; ctx.strokeRect(tx, ty, tw2, 56);
-      ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + PFONT; ctx.fillStyle = R.c2; ctx.fillText(`★ 새 특수 스킬 : ${skillName(P.skill)} ★`, W / 2, ty + 23);
-      ctx.font = 'bold 13px ' + FONT; ctx.fillStyle = '#ffffff'; ctx.fillText(ready ? '지금 SPACE / Q 키 (모바일은 아래 바 터치) 로 발동!' : '아래 바가 꽉 차면 (쿨타임이 끝나면) SPACE / Q 키 (모바일은 바 터치) 로 발동', W / 2, ty + 44);
+      ctx.textAlign = 'center'; ctx.font = 'bold 16px ' + FONT; ctx.fillStyle = R.c2; ctx.fillText(`★ 새 스킬 : ${skillName(P.skill)} ★`, W / 2, ty + 23);
+      ctx.font = 'bold 13px ' + FONT; ctx.fillStyle = '#ffffff'; ctx.fillText(ready ? '지금 SPACE 또는 Q 키로 발동한다' : '아래 바가 꽉 차면(쿨타임이 끝나면) SPACE 또는 Q 키로 발동한다', W / 2, ty + 44);   // v10.77 UI 점검 17: PC에선 모바일 문구 없음 · 대괄호 빼기
       ctx.fillStyle = R.c2; ctx.beginPath(); ctx.moveTo(W / 2 - 11, ty + 58); ctx.lineTo(W / 2 + 11, ty + 58); ctx.lineTo(W / 2, ty + 70 + pu * 4); ctx.closePath(); ctx.fill(); ctx.restore();
     }
   }
@@ -16846,7 +16941,7 @@ function drawChAltar(wx, wy) {   // 금제의 제단
     const g = ctx.createRadialGradient(px, py - 40, 2, px, py - 40, 22); g.addColorStop(0, `rgba(${col},${0.8 * (0.6 + 0.4 * pu)})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py - 40, 22, 0, 6.283); ctx.fill();
     ctx.fillStyle = '#ffb0a0'; ctx.beginPath(); ctx.arc(px, py - 40, 4, 0, 6.283); ctx.fill();
   }
-  ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#10060a'; ctx.fillStyle = '#ffb0a0';
+  ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#10060a'; ctx.fillStyle = '#ffb0a0';
   const tx = `금제의 제단  (남은 ${Math.ceil(A.life)}초)`; const ty0 = IMG.chdot ? 104 : 62; ctx.strokeText(tx, x, y - R * Y - ty0); ctx.fillText(tx, x, y - R * Y - ty0);
   ctx.font = '13px ' + FONT; const t2 = chAltarOk() ? '위에 1.2초 서면 금제 2개 중 하나 고르기' : '지금은 고를 수 없다'; ctx.strokeText(t2, x, y - R * Y - ty0 + 16); ctx.fillText(t2, x, y - R * Y - ty0 + 16);
   ctx.restore();
@@ -16955,7 +17050,7 @@ function chMobPost(e, x, y, s, top) {
     const Q = CH_SQ[e.csk], fuse = e.csk === 'bomb' && e.sk && e.sk.st === 'fuse';
     ctx.strokeStyle = `rgba(${Q.c},${0.6 + 0.3 * Math.sin(wallT * 8)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y - 1, 8 * s, 2.8 * s, 0, 0, 6.283); ctx.stroke();
     if (fuse && Math.floor(wallT * 12) % 2) { ctx.fillStyle = 'rgba(255,80,40,0.45)'; ctx.beginPath(); ctx.ellipse(x, y, 95, 95 / 1.2, 0, 0, 6.283); ctx.fill(); }
-    ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#08040a'; ctx.fillStyle = `rgb(${Q.c})`;
+    ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = '#08040a'; ctx.fillStyle = `rgb(${Q.c})`;
     drawIc(Q.ic, x, y - top - (e.pfx ? 26 : 10) - 6, 2);
   }
 }
@@ -19786,7 +19881,7 @@ function drawTwaFloor(wx, wy) {
       ctx.beginPath(); ctx.moveTo(bx, by); ctx.arc(bx, by, TWA.scR0, -0.05, Math.PI + 0.05); ctx.closePath(); ctx.fill(); ctx.stroke();   // 가슴 앞 안전 부채꼴
       ctx.strokeStyle = 'rgba(150,220,255,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, by, TWA.scR1, 0.25, Math.PI - 0.25); ctx.stroke();   // 맨 바깥 끝
       ctx.restore();
-      if (B.t < B.W) { ctx.save(); ctx.fillStyle = '#ffe9b0'; ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.globalAlpha = 0.9; ctx.fillText('안전', bx, by + TWA.scR0 * 0.6); ctx.restore(); }
+      if (B.t < B.W) { ctx.save(); ctx.fillStyle = '#ffe9b0'; ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.globalAlpha = 0.9; ctx.fillText('안전', bx, by + TWA.scR0 * 0.6); ctx.restore(); }
     }
     const show = B.t < B.W + B.del + B.Sw + B.rest;
     for (let i = 0; i < 4 && show; i++) {   // 날: 어깨에서 바깥 끝까지 뻗은 돌팔 + 바닥을 훑는 손 (위험한 칼날 = 안쪽 260 ~ 바깥 끝)
@@ -20237,7 +20332,7 @@ function drawSlmBody(b, x, y) {
   if (b.gT > 0 && (key === 'idle' || key === 'walk')) { key = 'giant'; f = Math.floor(t * 8); }
   const al = b.gT > 0 && b.gT < 1.5 && key === 'giant' ? 0.75 + 0.25 * Math.sin(t * 20) : 1;
   if (!slmSpr(key, f, x, y - up, k, flip, al, b.flash > 0 ? b.flash * 3 : 0)) { ctx.fillStyle = '#4a7a20'; ctx.beginPath(); ctx.ellipse(x, y - up - 60 * es, 90 * es, 60 * es, 0, 0, 6.283); ctx.fill(); }
-  if (b.st === 'stun') { ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.fillText('★ 경직', x, y - up - 250 * k - 4); }
+  if (b.st === 'stun') { ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('★ 경직', x, y - up - 250 * k - 4); }
   if (SLW.bodies.length > 1) {   // 몸마다 질량 막대 (보스 체력바는 합)
     const w = Math.round(36 + 56 * Math.min(1, es)), ty = Math.round(y - up - 240 * k - 2), q = boss ? clamp(b.mass / (boss.max * b.sz), 0, 1) : 0;   // 크기 sz 몸의 '가득' = 최대 체력 × sz
     ctx.fillStyle = 'rgba(10,20,4,0.8)'; ctx.fillRect(x - w / 2 - 1, ty - 1, w + 2, 7); ctx.fillStyle = b.pair ? '#ffd75a' : '#9dff4a'; ctx.fillRect(x - w / 2, ty, w * q, 5);
@@ -20253,13 +20348,13 @@ function drawSlmFloor(wx, wy) {   // 장판 · 집결점 · 합체 링
   const G = SLW.gather; if (!G || !slmOn()) return;
   const gx = wx(G.x), gy = wy(G.y), pu = 0.5 + 0.5 * Math.sin(wallT * 8);
   ctx.save(); ctx.strokeStyle = `rgba(255,215,90,${0.55 + 0.4 * pu})`; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.arc(gx, gy, 46, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = '#ffd75a'; ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.fillText('집결점', gx, gy - 54); ctx.restore();
+  ctx.fillStyle = '#ffd75a'; ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('집결점', gx, gy - 54); ctx.restore();
   for (const q of G.pairs) {   // 합체 링: 금색 테두리가 2.5초에 걸쳐 찬다 + 받은 소용돌이 고리 도트
     const p = clamp(q.t / SLM.cRing, 0, 1), x = wx((q.a.x + q.b.x) / 2), y = wy((q.a.y + q.b.y) / 2), R = (q.a.r + q.b.r) * 0.95;
     slmFxSpr('swirl', Math.min(5, Math.floor(p * 6)), x, y - 10, R * 2, 0.62, 0.85);
     ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(40,30,0,0.6)'; ctx.beginPath(); ctx.ellipse(x, y, R, R * 0.62, 0, 0, 6.283); ctx.stroke();
     ctx.strokeStyle = `rgba(255,215,90,${0.8 + 0.2 * pu})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y, R, R * 0.62, 0, -Math.PI / 2, -Math.PI / 2 + p * 6.283); ctx.stroke();
-    ctx.fillStyle = '#ffd75a'; ctx.font = 'bold 15px ' + PFONT; ctx.textAlign = 'center'; ctx.fillText(`합체 ${(SLM.cRing - q.t).toFixed(1)}초`, x, y + R * 0.62 + 20); ctx.restore();
+    ctx.fillStyle = '#ffd75a'; ctx.font = 'bold 15px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(`합체 ${(SLM.cRing - q.t).toFixed(1)}초`, x, y + R * 0.62 + 20); ctx.restore();
   }
 }
 function drawSlmTop(wx, wy) {   // 점액 덩어리 · 튀김 · 충격 고리 · 쓰러진 몸
@@ -20639,8 +20734,8 @@ function drawPracticeHud() {
   ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const h = 52 + n * lh + (q.done ? 0 : 26) + 34;
   ctx.fillStyle = 'rgba(10,4,16,0.78)'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#ffc247'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
-  ctx.font = 'bold 16px ' + PFONT; ctx.fillStyle = '#ffc247'; ctx.fillText('연습장', x + 12, y + 26);
-  PRAC.forEach((p, i) => { const done = i < q.step, cur = i === q.step; ctx.font = 'bold 16px ' + PFONT; ctx.fillStyle = done ? '#b8aaa2' : cur ? '#ffc247' : '#f6efe8'; ctx.fillText((done ? '☑ ' : '☐ ') + p.t, x + 12, y + 52 + i * lh); });
+  ctx.font = 'bold 16px ' + FONT; ctx.fillStyle = '#ffc247'; ctx.fillText('연습장', x + 12, y + 26);
+  PRAC.forEach((p, i) => { const done = i < q.step, cur = i === q.step; ctx.font = 'bold 16px ' + FONT; ctx.fillStyle = done ? '#b8aaa2' : cur ? '#ffc247' : '#f6efe8'; ctx.fillText((done ? '☑ ' : '☐ ') + p.t, x + 12, y + 52 + i * lh); });
   let yy = y + 52 + n * lh;
   if (!q.done) { ctx.font = 'bold 13px ' + FONT; ctx.fillStyle = '#f6efe8'; ctx.fillText(PRAC[q.step].d, x + 12, yy + 12); yy += 26; }
   ctx.font = '13px ' + FONT; ctx.fillStyle = '#b8aaa2'; ctx.fillText('Lv.10 진화 · Lv.20 최종 진화 · SPACE 스킬 · E 성유물', x + 12, yy + 14);
@@ -20650,7 +20745,7 @@ function drawControlsTip() {   // 지하 1~3층 일반 판 첫 5초
   if (state !== 'play' || chal || rush || practice || (P.tier | 0) > 2 || gt >= 5) return;
   const T = (joy.on || MBL) ? [['t', '왼쪽 화면을 누르고 끌어서 이동']] : [['k', 'W'], ['k', 'A'], ['k', 'S'], ['k', 'D'], ['t', '방향키 이동']];
   if (MBL) T.push(['t', '·  공격은 자동  ·  오른쪽 아래 버튼 = 스킬  ·  가운데 오른쪽 = 일시정지']); else T.push(['t', '·  공격은 자동  ·'], ['k', 'SPACE'], ['t', '스킬'], ['k', 'E'], ['t', '성유물'], ['k', 'P'], ['t', '일시정지']);
-  ctx.save(); ctx.font = 'bold 16px ' + PFONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = 'bold 16px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const wd = T.map(([k, t]) => ctx.measureText(t).width + (k === 'k' ? 18 : 0)), gap = 8, tot = wd.reduce((a, b) => a + b + gap, -gap) + 36, y = H - 118, x0 = W / 2 - tot / 2;
   ctx.globalAlpha = Math.min(1, 5 - gt) * 0.95; ctx.fillStyle = 'rgba(10,4,16,0.8)'; ctx.fillRect(x0, y - 22, tot, 44);
   let x = x0 + 18;
@@ -20717,13 +20812,14 @@ function buildCards() {
   Object.keys(CHARS).filter(id => !CHARS[id].hidden || SAVE.chars[id]).forEach((id, i) => {
     const C = CHARS[id], owned = SAVE.chars[id], b = document.createElement('button');
     b.className = 'card' + (owned ? '' : ' locked') + (owned && routesAllSeen(id) ? ' mast' : ''); b.dataset.c = id;   // v10.44 모든 진화 루트를 본 캐릭터는 금테
-    const get = owned ? '보유 중' : C.cond ? `${ic('lock')}${C.cond}${id !== 'twins' ? '' : ` (벨리아 ${(SAVE.dex.kills['uq:belia'] || 0) > 0 ? '○ ' : '× '} · 셀리아 ${(SAVE.dex.kills['uq:celia'] || 0) > 0 ? '○ ' : '× '})`}` : C.price ? `${ic('lock')}영혼 상점 ${C.price} 영혼 조각` : '기본 제공';
+    const get = owned ? '보유 중' : C.cond ? `${ic('lock')}${C.cond}${id !== 'twins' ? '' : ` (벨리아 ${(SAVE.dex.kills['uq:belia'] || 0) > 0 ? ic('ok') : ic('no')} · 셀리아 ${(SAVE.dex.kills['uq:celia'] || 0) > 0 ? '○ ' : '× '})`}` : C.price ? `${ic('lock')}영혼 상점 ${C.price} 영혼 조각` : '기본 제공';
     b.innerHTML = `<div class="fr"><canvas width="130" height="104"></canvas><b>${i + 1}. ${C.name}${owned ? '' : ' ' + ic('lock')}</b>`
       + `<span class="crole">역할 · ${C.role}</span><span class="cweak">약점 · ${C.weak}</span><span class="cget">${get}</span><span class="flh">한 번 더 누르면 진화 루트</span></div>`;   // v9.41: 한 번 더 누르면 진화 루트 그림 (해본 형태는 도트 · 안 해본 형태는 실루엣)
     PV[id] = b.querySelector('canvas');
     b.addEventListener('click', () => { const again = selChar === id || !SAVE.chars[id]; selectChar(id); if (again) openRoutePic(id); });
     box.appendChild(b);
   });
+  requestAnimationFrame(ccArrows);   // v10.77
   if (IMG.elf0) drawPreviews();
   selectChar(SAVE.chars[selChar] ? selChar : 'wolf');
   $('shardTxt').textContent = `보유 영혼 조각 ${SAVE.shards}`;
@@ -20750,8 +20846,8 @@ function enterChallenge() { show('chBox', false); amkMode = false; chMode = true
 function chMenu() {   // v6.20: 시작 화면의 챌린지 버튼 · 룬 · 보물
   if (DOTC) { dotRender(); return; }
   if (BRO) { broRender(); return; }
-  { const ro = rushReady(); $('rushBtn').innerHTML = ic('sword') + '보스 러시' + (ro ? '' : ' ' + ic('lock')); $('rushBtn').style.opacity = ro ? 1 : 0.6; }
-  const o = chOpen(); $('chBtn').innerHTML = o ? ic('inf') + '챌린지 모드' : ic('inf') + '챌린지 ' + ic('lock'); $('chBtn').style.opacity = o ? 1 : 0.6;
+  { const ro = rushReady(); $('rushBtn').innerHTML = ic('sword') + '보스 러시' + (ro ? '' : ' ' + ic('lock')); $('rushBtn').style.opacity = ro ? 1 : 0.6; if (ro) delete $('rushBtn').dataset.tip; else $('rushBtn').dataset.tip = '지하 25층 마왕(릴세르카)을 쓰러뜨리면 열린다'; }
+  const o = chOpen(); $('chBtn').innerHTML = o ? ic('inf') + '챌린지 모드' : ic('inf') + '챌린지 ' + ic('lock'); $('chBtn').style.opacity = o ? 1 : 0.6; if (o) delete $('chBtn').dataset.tip; else $('chBtn').dataset.tip = '지하 6층 마왕을 쓰러뜨리면 열린다';   // v10.77 UI 점검 19
   $('chInfo').innerHTML = rushLine() + (o ? `∞ 챌린지 — 끝없는 맵 · 깬 지옥 ${chClearedSets().length}곳의 마물 · 5분마다 한계 돌파 · 노히트 콤보 피버` + (SAVE.ch.best ? `  ·  최고 ${Math.floor(SAVE.ch.best / 60)}분 ${SAVE.ch.best % 60}초` : '') + (SAVE.ch.bestCombo ? ` · 최고 콤보 ${SAVE.ch.bestCombo}` : '') + `<br>보물: ${treasureLine()}` : '');
 }
 /* v10.76 도트 확인용 빌드 (--dotcheck): 시작 화면 = 마왕 목록. 누르면 곧바로 그 마왕이 처음 나오는 층의 보스방으로 들어간다.
@@ -20801,7 +20897,7 @@ function broRender() {
   $('startBtn').textContent = broQ.length ? `보스 러시 시작 (${broQ.length}라운드)` : '보스 러시 시작 (무작위 4라운드)';
   const h1 = document.querySelector('#startBox h1'); if (h1) h1.textContent = '보스 러시';
   const pr = document.querySelector('#startBox > p'); if (pr && !pr.dataset.bro) { pr.dataset.bro = 1; pr.innerHTML = '모든 캐릭터 · 모든 마왕 — 캐릭터를 고르고, 싸울 마왕을 순서대로 큐에 넣어라. 보상은 없고 기록(마왕마다 걸린 시간)만 남는다.<span id="shardTxt" style="display:none"></span>'; }
-  const pn = $('broPanel'); pn.style.display = 'block'; if (pn.nextElementSibling !== $('charCards')) $('charCards').before(pn);   // 마왕 고르기를 캐릭터 카드 위로
+  const pn = $('broPanel'); pn.style.display = 'block'; if (pn.nextElementSibling !== $('ccWrap')) $('ccWrap').before(pn);   // 마왕 고르기를 캐릭터 카드 위로
   const hells = {}; for (const k of BR_ORDER) { const h = hellOf(BOSS_FLOOR[k]); (hells[h] = hells[h] || []).push(k); }
   const HN = ['1지옥 마왕성', '2지옥 버섯 동굴', '3지옥 악마 식물원', '4지옥 어인섬', '5지옥 팔한지옥', '6지옥 팔열지옥', '7지옥 업경의 심판정', '8지옥 타르타로스'];
   let h = '<div class="broT">마왕 고르기 <small>누르면 큐 맨 뒤에 들어간다 · 같은 마왕을 여러 번 넣어도 된다</small></div><div class="broG">';
@@ -20841,14 +20937,15 @@ function renderHells() {
   tabs.innerHTML = ''; fl.innerHTML = '';
   for (let h = 0; h < H; h++) {
     const b = document.createElement('button'), a = h * HELL_N, z = Math.min(TOP_TIER, a + HELL_N - 1);
-    b.innerHTML = `${h + 1}지옥<small>${a > m ? ic('lock') : ''}${HELL_SET[floorSet(a)] || ''} · ${a + 1}~${z + 1}층</small>`; b.disabled = a > m; b.classList.toggle('on', h === cur);
+    b.innerHTML = `${a > m ? ic('lock') : ''}${h + 1}지옥`; b.disabled = a > m; b.classList.toggle('on', h === cur);   // v10.77 한 줄 탭 — 이름·층은 마우스를 올리면
+    b.dataset.tip = `${HELL_SET[floorSet(a)] || ''} · 지하 ${a + 1}~${z + 1}층` + (a > m ? ` · ${floorName(a - 1)} 마왕을 쓰러뜨리면 열린다` : '');
     b.onclick = () => { for (let n = Math.min(m, z); n >= a; n--) if (n === 0 || SAVE.shards >= n * 25) { pickFloor(n); return; } pickFloor(a); };
     tabs.appendChild(b);
   }
   { const sb = $('hellSub'); if (sb) sb.textContent = cur < 0 ? '' : (HELL_SUB[floorSet(cur * HELL_N)] || ''); }   // v10.66 지옥 부제
   if (cur < 0) return;
   for (let n = cur * HELL_N; n <= Math.min(TOP_TIER, cur * HELL_N + HELL_N - 1); n++) {
-    const b = document.createElement('button'); b.innerHTML = `${n > m ? ic('lock') : ''}${floorName(n)}${n > OPEN_TIER ? '<small>준비 중</small>' : ''}`; b.disabled = n > m; b.classList.toggle('on', n === SAVE.diff.sel);
+    const b = document.createElement('button'); b.innerHTML = `${n > m ? ic('lock') : ''}${floorName(n)}${n > OPEN_TIER ? '<small>준비 중</small>' : ''}`; b.disabled = n > m; b.classList.toggle('on', n === SAVE.diff.sel); if (n > m) b.dataset.tip = n > OPEN_TIER ? '아직 준비 중인 층' : `${floorName(n - 1)} 마왕을 쓰러뜨리면 열린다`;
     b.onclick = () => pickFloor(n); fl.appendChild(b);
   }
 }
@@ -20856,7 +20953,7 @@ function updateDiff() {
   const m = SAVE.diff.max | 0; SAVE.diff.sel = Math.min(SAVE.diff.sel | 0, m); const t = SAVE.diff.sel, fwo = !!(SAVE.fw.open && SAVE.fw.snap);
   if (!fwo) SAVE.diff.fw = false;
   renderHells();
-  $('diffRow').style.display = m > 0 || fwo ? 'flex' : 'none';
+  $('diffRow').style.display = m > 0 || fwo ? '' : 'none';   // v10.77 diffRow = display:contents (◀ 시작하기 ▶)
   if (SAVE.diff.fw) {
     const S = SAVE.fw.snap, C = CHARS[S.char];
     $('diffTxt').textContent = '타락한 혈랑';
@@ -20864,12 +20961,27 @@ function updateDiff() {
     return;
   }
   $('diffTxt').textContent = `${hellOf(t) + 1}지옥 · ${floorName(t)}`;
-  $('diffDesc').textContent = m <= 0 ? '' : t ? `몹 체력 +${15 * t}% · 몹 공격 +${10 * t}% · 마왕 체력 +${30 * t}% · 마왕 패턴 강화 · 영혼 조각 ×${(1 + 0.3 * t).toFixed(1)} · 참가비 ${25 * t} (클리어하면 반환)` : '마왕을 쓰러뜨리면 다음 층이 열린다 (지금 열린 곳: 지하 22층까지)';
+  $('diffDesc').textContent = m <= 0 ? '' : t ? `몹 체력 +${15 * t}% · 몹 공격 +${10 * t}% · 마왕 체력 +${30 * t}% · 마왕 패턴 강화 · 영혼 조각 ×${(1 + 0.3 * t).toFixed(1)} · 참가비 ${25 * t} (클리어하면 반환)` : `마왕을 쓰러뜨리면 다음 층이 열린다 (지금 열린 곳: ${floorName(OPEN_TIER)}까지)`;
 }
 function selectChar(c) {
   if (!SAVE.chars[c]) { $('hint').textContent = CHARS[c].cond ? `${CHARS[c].name}: ${CHARS[c].cond}${c === 'ghost' ? '' : ' (유니크 마물은 한 판에 한 번씩 등장)'}` : `${CHARS[c].name}: 영혼 상점에서 영혼 조각 ${CHARS[c].price}개로 구매할 수 있다.`; return; }
   $('hint').textContent = ''; selChar = c;
   document.querySelectorAll('#charCards .card').forEach(b => b.classList.toggle('sel', b.dataset.c === c));
+  const sc = document.querySelector('#charCards .card.sel'); if (sc && isOpen('startBox')) sc.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  ccArrows();
+}
+/* v10.77 UI 점검 1: 캐릭터 카드 한 줄 — 넘치면 양옆 화살표 · 마우스 휠로 가로 이동 */
+function ccArrows() {
+  const cc = $('charCards'), l = $('ccL'), r = $('ccR'); if (!cc || !l) return;
+  const over = cc.scrollWidth > cc.clientWidth + 4;
+  l.hidden = !over || cc.scrollLeft < 4; r.hidden = !over || cc.scrollLeft + cc.clientWidth > cc.scrollWidth - 4;
+}
+{
+  const cc = $('charCards'), step = () => Math.max(200, cc.clientWidth * 0.6);
+  $('ccL').addEventListener('click', () => { cc.scrollBy({ left: -step() }); });
+  $('ccR').addEventListener('click', () => { cc.scrollBy({ left: step() }); });
+  cc.addEventListener('scroll', ccArrows, { passive: true }); addEventListener('resize', ccArrows);
+  cc.addEventListener('wheel', e => { if (cc.scrollWidth <= cc.clientWidth + 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); cc.scrollBy({ left: e.deltaY, behavior: 'auto' }); }, { passive: false });
 }
 /* 몬스터 도감 */
 function dexSprite(g, w, h, img, sx, sy, sw, sh, flip, lock, smooth) {
@@ -20981,8 +21093,8 @@ let routeOwn = false;
 const dexSkName = (fk, k) => (k === 'blast' && fk === 'snail:V2') ? '맹독 대폭파' : (k === 'darkarrow' || k === 'bigarrow') && fk === 'archer:2:skel' ? SKILLS[k].name : SKILLS[k].name;
 function routeSkillShow(o, ks, fk) {   // 형태를 누르면 아래 칸에 스킬 설명
   const box = $('routeSkill'), nm = o && o.on ? o.name : '아직 보지 못한 형태';
-  box.innerHTML = ks && ks.length ? `<b>${nm}</b> — 얻는 특수 스킬 (SPACE)<br>` + ks.map(k => `<br><b>★ ${dexSkName(fk, k)}</b> · ${ic('clock')}쿨타임 ${cdTxt(k)}<br>${SKILLS[k].desc}<br><span style="color:#c9a98a">${SKILLS[k].sub || ''}</span>`).join('<br>')
-    : `<b>${nm}</b><br>이 형태는 특수 스킬이 없다 (스킬은 최종 진화에서 얻는다).`;
+  box.innerHTML = ks && ks.length ? `<b>${nm}</b> — 얻는 스킬 (SPACE)<br>` + ks.map(k => `<br><b>★ ${dexSkName(fk, k)}</b> · ${ic('clock')}쿨타임 ${cdTxt(k)}<br>${SKILLS[k].desc}<br><span style="color:#c9a98a">${SKILLS[k].sub || ''}</span>`).join('<br>')
+    : `<b>${nm}</b><br>이 형태는 스킬이 없다 (스킬은 최종 진화에서 얻는다).`;
 }
 function routeNode(n, byKey) {
   const arr = typeof n === 'string' ? [n] : n, k = arr[0], o = byKey[k], el = document.createElement('div'); el.className = 'rn';
@@ -20998,7 +21110,7 @@ function openRoutePic(id) {
   const T = ROUTE_TREE[id], C = CHARS[id]; if (!T || !C) return;
   const sec = charDexData().find(q => q.id === id), byKey = {}; if (sec) for (const o of sec.items) byKey[o.key] = o;
   $('routeTitle').textContent = `${C.name} 진화 루트`; routeOwn = !!SAVE.chars[id];
-  $('routeSkill').style.display = routeOwn ? '' : 'none'; $('routeSkill').innerHTML = '형태를 누르면 그 형태에서 얻는 특수 스킬을 볼 수 있다 (◆ 표시 = 스킬이 있는 형태)';
+  $('routeSkill').style.display = routeOwn ? '' : 'none'; $('routeSkill').innerHTML = '형태를 누르면 그 형태에서 얻는 스킬을 볼 수 있다 (◆ 표시 = 스킬이 있는 형태)';
   const box = $('routeTree'); box.innerHTML = ''; box.appendChild(routeNode(T, byKey));
   show('routeBox', true);
 }
@@ -21604,6 +21716,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.77', 'UI 점검 19가지 — 시작 화면 한 화면에(캐릭터 카드 한 줄 · 층 고르기는 [시작하기] 위) · 시작 화면 뒤 HUD 숨김 · NEW 표식은 이름 옆 · 수집·업적·일시정지 창 높이를 화면에 맞춤 · [그만두기]는 한 번 더 눌러야 · 마왕전 안내는 두 줄(전체는 일시정지) · 이름 통일(카드 삭제권·★조합·스킬) · 레어 색 은회색 통일 · 도감 아래 탭은 밑줄 탭 · 단축키는 버튼에만 · 갈림길 카드 정렬 · 레벨업·일시정지 창 뒤 게임이 비침 · 체력바 크게·카드 칩 작게·진화 조건은 진화 3레벨 전부터 · 오른쪽 위 두 가지 색 + 목표 막대 · 진화 조건 도트 아이콘 · 체력 30% 아래 붉은 가장자리와 심장 소리 · 작은 안내는 일반 글꼴 · 고른 카드가 빛나며 커짐 · 잠긴 버튼에 해금 조건'],
   ['v10.76', '철식 강철이 이족 형태를 3배에서 2배로 줄여 흑철룡과 도트 굵기를 맞췄다(맞는 범위도 같이) · 도트 확인용 빌드 추가'],
   ['v10.75', '도트 정리 — 해골 궁수 최종 발밑 바닥선·혈혼마 리고르 칸 위 시트 테두리와 글씨·캐릭터와 미니 보스 칸 가장자리 잘린 부스러기를 지웠다. 네르칸 1배, 작게 줄여 그리는 마왕 이펙트는 선이 끊기지 않게 부드럽게'],
   ['v10.74', '카드 선택 렉 수정 — 진화 갈림길·최종 진화 그림을 선택 창이 떠 있는 동안 미리 만들어, 고르는 순간·진화 연출이 끊기지 않는다'],
@@ -21845,8 +21958,8 @@ function fmt(v, d = 0) { return Number(v).toFixed(d); }
 function pauseStats() {
   const sk = P.skill ? skillName(P.skill) : '없음', syn = SYNERGIES.filter(x => P.syn[x.id]).map(x => { const a = altOf(x); return a ? a[0] : x.name; }).join(', ') || '없음';
   const rows = [['공격력', fmt(P.dmg)], ['공속', `초당 ${fmt(1 / atkCdBase(), 2)}회`], ['이동 속도', fmt(P.spd)], ['최대 체력', `${Math.ceil(P.hp)} / ${P.max}`],
-    ['공격 범위', fmt(P.rng)], ['넉백', Math.round(P.knock * 100) + '%'], ['흡수 범위', fmt(P.pickup)], ['특수 스킬', sk], ['동료', (allies.length ? allies.map(a => (a.kind === 'bug' ? '이공벌레' : '마물') + ' Lv' + a.lv) : []).concat(P.pet ? ['원숭이 전사'] : []).join(', ') || '없음'],
-    ['시너지', syn], ['카드 삭제권', P.banish + '장'], ['이번 판 영혼 조각', '+' + shardTotal()]];
+    ['공격 범위', fmt(P.rng)], ['넉백', Math.round(P.knock * 100) + '%'], ['흡수 범위', fmt(P.pickup)], ['스킬', sk], ['동료', (allies.length ? allies.map(a => (a.kind === 'bug' ? '이공벌레' : '마물') + ' Lv' + a.lv) : []).concat(P.pet ? ['원숭이 전사'] : []).join(', ') || '없음'],
+    ['★조합', syn], ['카드 삭제권', P.banish + '장'], ['이번 판 영혼 조각', '+' + shardTotal()]];
   let h = rows.map(r => `<div class="setrow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
   const cards = Object.keys(P.up).filter(id => P.up[id] > 0 && !SYNERGIES.some(x => x.id === id)).map(id => `${upName(id)} Lv.${P.up[id]}`).join(' · ');
   h += `<div class="pnote"><b>보유 카드</b><br>${cards || '아직 없음'}</div>`;
@@ -21856,13 +21969,14 @@ function pauseStats() {
     if (rl.length) h += `<div class="pnote"><b>저주받은 성유물</b><br>` + rl.map(k => `<b>${RELICS[k].name}</b> : ${RELICS[k].desc}` + (k === 'key' ? ` (남은 ${P.teleN}회 · E 키)` : k === 'phoenix' && P.phxUsed ? ' (사용함)' : k === 'fang' ? ` (${P.fangN}/10)` : '')).join('<br>') + '</div>';
     const st = []; if (P.slowT > 0) st.push(`둔화 ${Math.ceil(P.slowT)}초`); if (P.silT > 0) st.push(`침묵 ${Math.ceil(P.silT)}초`); if (P.chillT > 0) st.push(`동결 감속 ${Math.ceil(P.chillT)}초`); if (P.curseCard > 0) st.push('다음 레벨업 카드 선택 불가'); if (P.dotT > 0) st.push('화상'); if (P.slotN) st.push(`탐욕의 제단 ${P.slotN}회 사용`);
     if (st.length) h += `<div class="pnote"><b>상태</b> : ${st.join(' · ')}</div>`; }
-  if (P.skill) h += `<div class="pnote"><b>특수 스킬 · ${sk}</b> (SPACE / Q · 쿨타임 ${Math.round(skillCd())}초)<br>${SKILLS[P.skill].desc}</div>`;
+  if (P.skill) h += `<div class="pnote"><b>스킬 · ${sk}</b> (SPACE / Q · 쿨타임 ${Math.round(skillCd())}초)<br>${SKILLS[P.skill].desc}</div>`;
+  if (bossInfo && arena && boss && boss.hp > 0) h = `<div class="pnote"><b>마왕 안내</b><br>${bossInfo.split('\n').join('<br>')}</div>` + h;   // v10.77 UI 점검 6
   const cs = pendingConds();
-  if (cs.length) h += `<div class="pnote"><b>진화 조건</b><br>` + cs.map(x => `${x.c.ok() ? '○ ' : '× '} <b>${x.name}</b> : ${x.c.txt} <span style="opacity:.8">(${x.c.prog()})</span>`).join('<br>') + `<br><span style="opacity:.75">조건을 못 채워도 [기본 진화]는 언제든 고를 수 있다</span></div>`;
+  if (cs.length) h += `<div class="pnote"><b>진화 조건</b><br>` + cs.map(x => `${x.c.ok() ? ic('ok') : ic('no')} <b>${x.name}</b> : ${x.c.txt} <span style="opacity:.8">(${x.c.prog()})</span>`).join('<br>') + `<br><span style="opacity:.75">조건을 못 채워도 [기본 진화]는 언제든 고를 수 있다</span></div>`;
   $('pauseStats').innerHTML = h;
 }
 function setPause(on) {
-  if (on) { state = 'pause'; if (practice) practice.paused = true; pauseStats(); show('pauseBox', true); }
+  if (on) { state = 'pause'; if (practice) practice.paused = true; pauseStats(); quitReset(); show('pauseBox', true); }
   else { state = 'play'; show('pauseBox', false); show('setBox', false); }
 }
 $('diffMinus').addEventListener('click', () => { if (SAVE.diff.fw) SAVE.diff.fw = false; else SAVE.diff.sel = Math.max(0, SAVE.diff.sel - 1); saveSave(); $('hint').textContent = ''; updateDiff(); });
@@ -21908,7 +22022,16 @@ $('resumeBtn').addEventListener('click', () => setPause(false));
 $('slotSpin').addEventListener('click', slotSpin);
 $('rouBtn').addEventListener('click', () => roulKey('Enter'));
 $('slotLeave').addEventListener('click', () => { if (!slotUI) return; if (slotUI.ph === 'done') closeSlot(true); else if (slotUI.ph === 'ask') closeSlot(false); });
-$('quitBtn').addEventListener('click', () => { if (practice) { endPractice(); return; } show('pauseBox', false); P.revived = true; state = 'play'; die(); });
+let quitArm = 0;   // v10.77 UI 점검 5: [그만두기]는 한 번 더 눌러야 실행 (3초 안)
+function quitReset() { quitArm = 0; const b = $('quitBtn'); b.textContent = '그만두기'; b.classList.remove('arm'); }
+$('quitBtn').addEventListener('click', () => {
+  if (practice) { endPractice(); return; }
+  if (!quitArm || performance.now() - quitArm > 3000) {
+    quitArm = performance.now(); const b = $('quitBtn'); b.textContent = '정말 그만둔다 — 한 번 더 눌러라'; b.classList.add('arm');
+    setTimeout(() => { if (quitArm && performance.now() - quitArm >= 2990) quitReset(); }, 3000); return;
+  }
+  quitReset(); show('pauseBox', false); P.revived = true; state = 'play'; die();
+});
 
 window.addEventListener('keydown', e => {
   keys.add(e.code);
@@ -22084,7 +22207,7 @@ Promise.all(LD_KEYS.map(k => loadImg(SRC[k]).then(i => { IMG[k] = i; ldN++; cons
   reset();
   requestAnimationFrame(t => { last = t; loop(t); });
   setTimeout(() => { try { hq(IMG.boss, 2); const wc = mkCanvas(2, 2).getContext('2d'); for (const k of ['arena', 'castle', 'boss', 'mini']) if (IMG[k]) wc.drawImage(IMG[k], 0, 0, 2, 2);
-    const tw = mkCanvas(900, 40).getContext('2d'); for (const f of ['bold 13px', 'bold 16px', 'bold 20px']) { tw.font = f + ' ' + FONT; tw.fillText('마왕성 강제 입장 후 성 밖으로 나갈 기회는 딱 한 번 출구 봉인됨 이동 속도 부족 기술 정상 원숭이 마왕 분노 ▼▲ ○ 특수 스킬 획득 게이지 발동 진화 조건 달성 독약', 0, 20); }
+    const tw = mkCanvas(900, 40).getContext('2d'); for (const f of ['bold 13px', 'bold 16px', 'bold 20px']) { tw.font = f + ' ' + FONT; tw.fillText('마왕성 강제 입장 후 성 밖으로 나갈 기회는 딱 한 번 출구 봉인됨 이동 속도 부족 기술 정상 원숭이 마왕 분노 ▼▲ ○ 스킬 획득 게이지 발동 진화 조건 달성 독약', 0, 20); }
   } catch (_) {} }, 900);   // 마왕전 진입 시 끊김 방지: 큰 그림을 미리 해독·확대해 둔다
 }).catch(e => { const x = document.getElementById('ldTxt'); if (x) { x.style.color = '#ff8a8a'; x.textContent = '그림을 불러오지 못했다. 인터넷 연결을 확인하고 새로고침(F5) 해라.'; } });
 })();
