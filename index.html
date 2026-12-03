@@ -1205,7 +1205,8 @@ function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = 
  * ============================================================ */
 const REL = false;   // v10.66 출시 빌드 — `python3 src/build.py --release`가 true로 바꾼다: 패치노트·쿠폰·마왕전 체험 버튼(개발 흔적)을 숨긴다
 const BRO = false;   // v10.27 ⚔ 보스 러시 전용 빌드 — `python3 src/build.py --bossrush`가 true로 바꾼다 (모든 캐릭터 · 보스 골라 큐 · 보상 없음 · 세이브는 따로)
-const SAVE_KEY = BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
+const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
+const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
 const GAME_VER = 'v10.66';
 const SAVE_DEF = () => ({
@@ -9983,6 +9984,7 @@ function goalComplete() {
 }
 function die() {
   if (state === 'dead') return;
+  if (DOTC) { P.hp = P.max; P.stunT = 0; P.bindT = 0; return; }   // v10.76 도트 확인용: 안 죽는다
   if (practice) { P.hp = P.max; P.inv = 1.5; P.stunT = 0; P.bindT = 0; floatNum(P.x, P.y - 90, '연습장: 안 죽는다', '#9bffc0'); return; }   // v9.41 연습장
   P.low10 = true; P.minHp = 0;   // v10.49 죽음 = 체력 10 이하 (부활해도 버서커 진화 조건 인정)
   if (P.rel.phoenix && !P.phxUsed) { phoenixRevive(); return; }   // 피닉스의 심장
@@ -12967,7 +12969,7 @@ function update(dt) {
     if (deadT > 1.7 && !overShown) showOver();
     return;
   }
-  gt += dt; if (rush) rushTick(dt); if (practice) practiceTick();
+  gt += dt; if (rush) rushTick(dt); if (practice) practiceTick(); if (DOTC && P) { P.hp = P.max; P.need = 1e12; }   // v10.76 도트 확인용: 체력 무한 · 레벨업 창 안 뜸
   if (P.lvl >= 15 && !P.miniDone && !arena && !trans && !chal && !practice) spawnMiniPick();   // v7.13: 미니 보스 선택   // Lv.15: 미니 보스 등장 (한 판에 한 번)
 
   // --- 이동 (WASD / 방향키, 8방향) ---
@@ -18181,7 +18183,8 @@ function byuDexArt(g, w, h, l) {   // 도감 그림
      F breath : 흑철 브레스 — 2초 다단 히트, 사거리 640→340으로 줄고 부채꼴 반각 0.32→1.1로 넓어진다
      G spine  : 철 가시 분출 (추가) — 몸 마디 셋 + 내 자리 둘에 철 가시
    규칙 9: tierEx는 chase가 아닐 때 · 철·기둥이 있을 때 · 2페이즈부터 멈춤(stlExPause) · 큰 범위는 예고가 크기만큼 길어 필요한 이속이 늘지 않는다 */
-const STL = { hp: 2.0, dm: 1.0, KB: 3, DL: 340, r: 92, spK: 0.6, spMax: 190, bump: 16,
+const STL = { hp: 2.0, dm: 1.0, KB: 2, DL: 340, r: 64,   // v10.76 이족 3배 → 2배(흑철룡과 도트 굵기 맞춤) · 맞는 범위도 2/3
+  spK: 0.6, spMax: 190, bump: 16,
   stMax: 8, stT: 18, stDm: 0.07, stSz: 0.07, eatK: 0.06, eatMax: 4,
   clR: 240, clHalf: 0.95, clWarn: 0.6, clDm: 24, clCd: 2.2,
   slCd: 10, slWarn: 1.5, slR: 280, slFront: 130, slDm: 34, plK: 0.55, plT: 5, plDot: 0.012,
@@ -18567,11 +18570,11 @@ function drawStlBoss(e, x, y) {
   if (STLW.pillar && STLW.pillar.hp > 0) drawStlPillar(STLW.pillar, x + (STLW.pillar.x - e.x), y + (STLW.pillar.y - e.y), e, true);
   stlSpr(ctx, key, f, x, y, e.face, k, al, wh);
   if (e.ph >= 2 || e.st === 'furnace') {   // 배의 용광로 (그림 위에 빛으로만)
-    const pu = 0.6 + 0.4 * Math.sin(t * 6), g = ctx.createRadialGradient(x, y - 95, 6, x, y - 95, 90);
+    const q3 = STL.KB / 3, pu = 0.6 + 0.4 * Math.sin(t * 6), g = ctx.createRadialGradient(x, y - 95 * q3, 6, x, y - 95 * q3, 90 * q3);
     g.addColorStop(0, `rgba(255,200,90,${0.55 * pu})`); g.addColorStop(0.5, `rgba(255,90,20,${0.25 * pu})`); g.addColorStop(1, 'rgba(255,40,0,0)');
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - 95, 90, 0, 6.283); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - 95 * q3, 90 * q3, 0, 6.283); ctx.fill(); ctx.restore();
   }
-  if (e.expT > 0) { ctx.save(); ctx.strokeStyle = `rgba(255,230,140,${0.5 + 0.4 * Math.sin(t * 14)})`; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.ellipse(x, y - 110, 120, 140, 0, 0, 6.283); ctx.stroke(); ctx.restore(); }
+  if (e.expT > 0) { ctx.save(); ctx.strokeStyle = `rgba(255,230,140,${0.5 + 0.4 * Math.sin(t * 14)})`; ctx.lineWidth = 3; ctx.setLineDash([10, 8]); const q3 = STL.KB / 3; ctx.beginPath(); ctx.ellipse(x, y - 110 * q3, 120 * q3, 140 * q3, 0, 0, 6.283); ctx.stroke(); ctx.restore(); }
 }
 function drawStlPillar(p, x, y, e, held) {   // 폐철골 기둥 (받은 그림이 없어 코드로 그린 녹슨 철골)
   const ang = (e.st === 'sweep' ? -0.6 + Math.min(1, e.anT / Math.max(0.3, STL.swpWarn * stlSz())) * 1.6 : -0.35) * (e.face || 1), Lh = 250, Wd = 34;
@@ -20745,11 +20748,51 @@ function openChMenu() {   // v10.32 챌린지 버튼 → 기록 창 → [입장]
 }
 function enterChallenge() { show('chBox', false); amkMode = false; chMode = true; startGame(selChar); }
 function chMenu() {   // v6.20: 시작 화면의 챌린지 버튼 · 룬 · 보물
+  if (DOTC) { dotRender(); return; }
   if (BRO) { broRender(); return; }
   { const ro = rushReady(); $('rushBtn').innerHTML = ic('sword') + '보스 러시' + (ro ? '' : ' ' + ic('lock')); $('rushBtn').style.opacity = ro ? 1 : 0.6; }
   const o = chOpen(); $('chBtn').innerHTML = o ? ic('inf') + '챌린지 모드' : ic('inf') + '챌린지 ' + ic('lock'); $('chBtn').style.opacity = o ? 1 : 0.6;
   $('chInfo').innerHTML = rushLine() + (o ? `∞ 챌린지 — 끝없는 맵 · 깬 지옥 ${chClearedSets().length}곳의 마물 · 5분마다 한계 돌파 · 노히트 콤보 피버` + (SAVE.ch.best ? `  ·  최고 ${Math.floor(SAVE.ch.best / 60)}분 ${SAVE.ch.best % 60}초` : '') + (SAVE.ch.bestCombo ? ` · 최고 콤보 ${SAVE.ch.bestCombo}` : '') + `<br>보물: ${treasureLine()}` : '');
 }
+/* v10.76 도트 확인용 빌드 (--dotcheck): 시작 화면 = 마왕 목록. 누르면 곧바로 그 마왕이 처음 나오는 층의 보스방으로 들어간다.
+   캐릭터는 기본 캐릭터(늑대 Lv.1) · 체력 무한(die 무시 + 매 프레임 가득) · 레벨업 창 안 뜸 · Esc = 목록으로 · K = 마왕 체력 −20%(페이즈·사망 모션 보기)
+   그림·배율·보스방 맵은 본 게임과 같은 코드 그대로 쓴다. 세이브는 따로(hellSurvivorDotCheck1). */
+const DOT_LIST = () => BR_ORDER.map(k => [k, BR_NAME[k], BOSS_FLOOR[k]]).concat([['an3', '타락천사 (새 도트 · 9지옥)', 40], ['fw', '타락한 혈랑왕 (숨은 마왕)', 9]]);
+function dotRender() {
+  for (const id of ['diffRow', 'hellRow', 'diffDesc', 'menuRow', 'achBtn', 'chInfo', 'charCards', 'startBtn', 'hint', 'shardTxt']) { const el = $(id); if (el) el.style.display = 'none'; }
+  const h1 = document.querySelector('#startBox h1'); if (h1) h1.textContent = '도트 확인 — 마왕전';
+  const pr = document.querySelector('#startBox > p'); if (pr) pr.style.display = 'none';
+  const pn = $('broPanel'); pn.style.display = 'block';
+  const hells = {}; for (const q of DOT_LIST()) { const h = hellOf(q[2]); (hells[h] = hells[h] || []).push(q); }
+  const HN = ['1지옥 마왕성', '2지옥 버섯 동굴', '3지옥 악마 식물원', '4지옥 어인섬', '5지옥 팔한지옥', '6지옥 팔열지옥', '7지옥 업경의 심판정', '8지옥 타르타로스', '9지옥 판데모니움'];
+  let h = '<div class="broT">마왕을 누르면 바로 보스방으로 들어간다 <small>기본 캐릭터(늑대 Lv.1) · 체력 무한 · Esc 목록으로 · K 마왕 체력 −20%</small></div><div class="broG">';
+  for (const k of Object.keys(hells).sort((a, b) => a - b)) h += `<div class="broH"><span>${HN[k] || (+k + 1) + '지옥'}</span>` + hells[k].map(q => `<button class="sm broB" data-b="${q[0]}">${q[1]}<i>${q[2] + 1}층</i></button>`).join('') + '</div>';
+  pn.innerHTML = h + '</div>';
+  pn.querySelectorAll('.broB').forEach(b => b.onclick = () => dotGo(b.dataset.b));
+}
+function dotGo(k) {
+  amkMode = false; chMode = false; rushMode = false; practice = null; SAVE.diff.fw = false;
+  curChar = 'wolf'; selChar = 'wolf'; audioInit();
+  if (k === 'fw') { SAVE.fw.open = true; SAVE.fw.snap = { char: 'wolf', tier: 9 }; SAVE.shards = 1e8; startFw(); dotHud(true); return; }
+  const bk = k === 'an3' ? 'angel' : k, t = Math.min(OPEN_TIER, k === 'an3' ? 40 : BOSS_FLOOR[bk] | 0);
+  reset('wolf'); markDex('wolf:0');
+  P.tier = t; P.bossK = bk; P.fset = floorSet(t); P.fee = 0; P.goal = null; P.miniDone = true; P.poisonSpawned = true; P.exitLeft = 0; P.need = 1e12;
+  show('startBox', false); show('overBox', false); show('levelBox', false); show('pauseBox', false);
+  state = 'play'; raiseCastle(); enterArena(); dotHud(true);
+}
+function dotHud(on) {
+  let d = $('dotHud'); if (!d) { d = document.createElement('div'); d.id = 'dotHud'; d.style.cssText = 'position:fixed;left:12px;bottom:10px;z-index:50;padding:4px 10px;background:rgba(10,4,16,.78);color:#f6efe8;font:13px sans-serif;border:1px solid #8a5a48;pointer-events:none'; document.body.appendChild(d); }
+  d.textContent = 'Esc 마왕 목록 · K 마왕 체력 −20%'; d.style.display = on ? 'block' : 'none';
+}
+function dotMenu() {
+  for (const id of ['overBox', 'levelBox', 'pauseBox', 'evoBox', 'routeBox']) { if ($(id)) show(id, false); }
+  dotHud(false); show('startBox', true); state = 'menu'; reset('wolf'); buildCards();
+}
+if (DOTC) window.addEventListener('keydown', e => {
+  if (isOpen('startBox')) return;
+  if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); dotMenu(); }
+  else if (e.code === 'KeyK' && boss && boss.hp > 0) { e.stopImmediatePropagation(); hurtEnemy(boss, boss.max * 0.2); }
+}, true);
 /* v10.27 보스 러시 전용 빌드 — 시작 화면: 캐릭터(전부 열림) + 마왕 큐 + 난이도·맵 기믹·시작 레벨·라운드 사이 증강 */
 const broTierTxt = () => BRO_OPT.tier === 'rush' ? '러시 기본(지하 4·6·8·10층 순서로 올라감)' : BRO_OPT.tier === 'own' ? '마왕 본래 층' : floorName(BRO_OPT.tier | 0);
 const broModTxt = () => BRO_OPT.mods === 'rush' ? '러시 기본(라운드마다 쌓임)' : BRO_OPT.mods === 'all' ? '처음부터 전부' : '없음';
@@ -21561,6 +21604,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.76', '철식 강철이 이족 형태를 3배에서 2배로 줄여 흑철룡과 도트 굵기를 맞췄다(맞는 범위도 같이) · 도트 확인용 빌드 추가'],
   ['v10.75', '도트 정리 — 해골 궁수 최종 발밑 바닥선·혈혼마 리고르 칸 위 시트 테두리와 글씨·캐릭터와 미니 보스 칸 가장자리 잘린 부스러기를 지웠다. 네르칸 1배, 작게 줄여 그리는 마왕 이펙트는 선이 끊기지 않게 부드럽게'],
   ['v10.74', '카드 선택 렉 수정 — 진화 갈림길·최종 진화 그림을 선택 창이 떠 있는 동안 미리 만들어, 고르는 순간·진화 연출이 끊기지 않는다'],
   ['v10.73', '나머지 창 전부 도트 UI — 레벨업·진화·일시정지·설정·종료·기타·상점·심장·가챠·도감·업적·룰렛·제단에 뼈색 창 틀·제목 판·도트 버튼·칸 틀·게이지 적용'],

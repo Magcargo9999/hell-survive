@@ -3,6 +3,7 @@
       python3 src/build.py --split    → index.html (그림은 src/assets/ 를 따로 불러옴 · GitHub Pages 배포용, v8.14)
       python3 src/build.py [출력경로] (단일 파일, 경로 지정)
       --mobile 을 붙이면 📱 모바일 전용 빌드(v10.50): build/hell_survive_mobile.html (넓은 시야 · 터치 조작 · 모든 층·캐릭터 열림 · 영혼 조각 무한)
+      --dotcheck 를 붙이면 도트 확인용 빌드(v10.76): build/hell_survive_dotcheck.html (마왕 목록 → 바로 마왕전 · 체력 무한)
       --bossrush 를 붙이면 ⚔ 보스 러시 전용 빌드(v10.27): build/hell_survive_bossrush.html · --split 과 함께면 bossrush.html"""
 import base64, hashlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -172,7 +173,7 @@ ASSETS = {
     '__SKTW__': 'sk/sktower.webp'
 }
 def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
-SPLIT = '--split' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
+SPLIT = '--split' in sys.argv; DOTC = '--dotcheck' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
 def url(p):   # 분리 배포: 내용 해시를 붙여 그림이 바뀌면 브라우저 캐시도 자동으로 새로 받는다
     h = hashlib.md5(open(os.path.join(HERE, 'assets', p), 'rb').read()).hexdigest()[:8]
     return 'src/assets/' + p + '?v=' + h
@@ -183,13 +184,16 @@ for k, p in ASSETS.items():
 if '--release' in sys.argv:   # v10.66 출시 빌드: 개발 흔적(패치노트·쿠폰·마왕전 체험) 숨김
     assert s.count('const REL = false;') == 1
     s = s.replace('const REL = false;', 'const REL = true;')
+if DOTC:   # v10.76 도트 확인용 빌드: 플래그와 제목만 바꾼다 (마왕 목록 → 바로 마왕전, 그림은 본 게임 그대로)
+    assert s.count('const DOTC = false;') == 1 and s.count('<title>먹이에서 마왕까지</title>') == 1
+    s = s.replace('const DOTC = false;', 'const DOTC = true;').replace('<title>먹이에서 마왕까지</title>', '<title>먹이에서 마왕까지 — 도트 확인</title>')
 if BRO:   # 보스 러시 전용 빌드: 플래그와 제목만 바꾼다
     assert s.count('const BRO = false;') == 1 and s.count('<title>먹이에서 마왕까지</title>') == 1
     s = s.replace('const BRO = false;', 'const BRO = true;').replace('<title>먹이에서 마왕까지</title>', '<title>먹이에서 마왕까지 — 보스 러시</title>')
 if MOBILE:   # v10.50 📱 모바일 전용 빌드: 플래그 · 제목 · 뷰포트(확대 막기)만 바꾼다
     assert s.count('const MBL = false;') == 1 and s.count('<title>먹이에서 마왕까지</title>') == 1 and s.count('<meta name="viewport" content="width=device-width, initial-scale=1.0">') == 1
     s = s.replace('const MBL = false;', 'const MBL = true;').replace('<title>먹이에서 마왕까지</title>', '<title>먹이에서 마왕까지 — 모바일</title>').replace('<meta name="viewport" content="width=device-width, initial-scale=1.0">', '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">')
-out = os.path.join(ROOT, 'mobile.html' if MOBILE else 'bossrush.html' if BRO else 'index.html') if SPLIT else (args[0] if args else os.path.join(ROOT, 'build', 'hell_survive_mobile.html' if MOBILE else 'hell_survive_bossrush.html' if BRO else 'hell_survive.html'))
+out = os.path.join(ROOT, 'dotcheck.html' if DOTC else 'mobile.html' if MOBILE else 'bossrush.html' if BRO else 'index.html') if SPLIT else (args[0] if args else os.path.join(ROOT, 'build', 'hell_survive_dotcheck.html' if DOTC else 'hell_survive_mobile.html' if MOBILE else 'hell_survive_bossrush.html' if BRO else 'hell_survive.html'))
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, 'w', encoding='utf8').write(s)
 print(out, len(s) // 1024, 'KB', '(분리)' if SPLIT else '(단일 파일)')
