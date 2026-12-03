@@ -173,14 +173,22 @@ ASSETS = {
     '__SKTW__': 'sk/sktower.webp'
 }
 def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
+DEMO = '--demo' in sys.argv or '--demo-min' in sys.argv   # v10.78 웹 데모: --split + --release를 포함, 결과는 demo/ 폴더 + build/hell survive demo v.N.NN.zip
+DEMO_URL = 'https://preytodemonlord.org/'   # 데모 주소(og:url · og:image). 빈칸이면 og:url 줄을 빼고 빌드한다
+DEMO_MIN = '--demo-min' in sys.argv   # 인라인 스크립트를 terser로 압축 (검증을 모두 통과할 때만 기본값으로 쓴다 — 지금은 선택)
+if DEMO: sys.argv += ['--split', '--release']
 SPLIT = '--split' in sys.argv; DOTC = '--dotcheck' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
+DEMO_DROP = set('''GFLOOR GPROPS GMAP GMOB GNM SFLOOR SPROPS SMOB SMAP IFLOOR IPROPS IMOB FMOB FFLOOR FPROPS DMOB DFLOOR DPROPS FMAP DMAP IMAP
+  TMOB TTN HNT PFLOOR PPROPS PMAP TMAP TMAP2 TFLOOR TPROPSI BYU DOK DOKFX KNG VFT QN ADM ZOM IMP CVT SNK TIG TIGFX WHL WHLFX RUD RUDFX FRW LAD
+  BEAR BEARFX LIL LILFX STL TWA TWAFX AMK AMKFX AN3 AN3FX GRN HDOK'''.split()) if DEMO and '--demo-all' not in sys.argv else set()
+BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
 def url(p):   # 분리 배포: 내용 해시를 붙여 그림이 바뀌면 브라우저 캐시도 자동으로 새로 받는다
     h = hashlib.md5(open(os.path.join(HERE, 'assets', p), 'rb').read()).hexdigest()[:8]
     return 'src/assets/' + p + '?v=' + h
 s = open(os.path.join(HERE, 'game_template.html'), encoding='utf8').read()
 for k, p in ASSETS.items():
     assert s.count("'" + k + "'") == 1, k
-    s = s.replace("'" + k + "'", "'" + (url(p) if SPLIT else b64(p)) + "'")
+    s = s.replace("'" + k + "'", "'" + (BLANK if k.strip('_') in DEMO_DROP else url(p) if SPLIT else b64(p)) + "'")
 if '--release' in sys.argv:   # v10.66 출시 빌드: 개발 흔적(패치노트·쿠폰·마왕전 체험) 숨김
     assert s.count('const REL = false;') == 1
     s = s.replace('const REL = false;', 'const REL = true;')
@@ -193,6 +201,12 @@ if BRO:   # 보스 러시 전용 빌드: 플래그와 제목만 바꾼다
 if MOBILE:   # v10.50 📱 모바일 전용 빌드: 플래그 · 제목 · 뷰포트(확대 막기)만 바꾼다
     assert s.count('const MBL = false;') == 1 and s.count('<title>먹이에서 마왕까지</title>') == 1 and s.count('<meta name="viewport" content="width=device-width, initial-scale=1.0">') == 1
     s = s.replace('const MBL = false;', 'const MBL = true;').replace('<title>먹이에서 마왕까지</title>', '<title>먹이에서 마왕까지 — 모바일</title>').replace('<meta name="viewport" content="width=device-width, initial-scale=1.0">', '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">')
+if DEMO:   # v10.78 웹 데모: 플래그 · 범위(지하 10층) · 정식판 잠금 · 의견·후원 창. 데모 전용 코드는 src/demo/에 두고 여기서만 끼워 넣는다
+    import demo_build
+    s = demo_build.patch(s, HERE, DEMO_URL)
+    if DEMO_MIN: s = demo_build.minify(s)
+    demo_build.write(s, ROOT, HERE, DEMO_DROP, ASSETS)
+    sys.exit(0)
 out = os.path.join(ROOT, 'dotcheck.html' if DOTC else 'mobile.html' if MOBILE else 'bossrush.html' if BRO else 'index.html') if SPLIT else (args[0] if args else os.path.join(ROOT, 'build', 'hell_survive_dotcheck.html' if DOTC else 'hell_survive_mobile.html' if MOBILE else 'hell_survive_bossrush.html' if BRO else 'hell_survive.html'))
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, 'w', encoding='utf8').write(s)

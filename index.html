@@ -1252,10 +1252,11 @@ function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = 
  * ============================================================ */
 const REL = false;   // v10.66 출시 빌드 — `python3 src/build.py --release`가 true로 바꾼다: 패치노트·쿠폰·마왕전 체험 버튼(개발 흔적)을 숨긴다
 const BRO = false;   // v10.27 ⚔ 보스 러시 전용 빌드 — `python3 src/build.py --bossrush`가 true로 바꾼다 (모든 캐릭터 · 보스 골라 큐 · 보상 없음 · 세이브는 따로)
+const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --demo`가 true로 바꾼다 (지하 10층까지 · 보스 러시 잠금 · 의견·후원 창 · 데모 전용 코드는 src/demo/에서 빌드할 때만 들어간다)
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.66';
+const GAME_VER = 'v10.78';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -21716,6 +21717,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.78', '웹 데모 빌드(--demo) 추가'],
   ['v10.77', 'UI 점검 19가지 — 시작 화면 한 화면에(캐릭터 카드 한 줄 · 층 고르기는 [시작하기] 위) · 시작 화면 뒤 HUD 숨김 · NEW 표식은 이름 옆 · 수집·업적·일시정지 창 높이를 화면에 맞춤 · [그만두기]는 한 번 더 눌러야 · 마왕전 안내는 두 줄(전체는 일시정지) · 이름 통일(카드 삭제권·★조합·스킬) · 레어 색 은회색 통일 · 도감 아래 탭은 밑줄 탭 · 단축키는 버튼에만 · 갈림길 카드 정렬 · 레벨업·일시정지 창 뒤 게임이 비침 · 체력바 크게·카드 칩 작게·진화 조건은 진화 3레벨 전부터 · 오른쪽 위 두 가지 색 + 목표 막대 · 진화 조건 도트 아이콘 · 체력 30% 아래 붉은 가장자리와 심장 소리 · 작은 안내는 일반 글꼴 · 고른 카드가 빛나며 커짐 · 잠긴 버튼에 해금 조건'],
   ['v10.76', '철식 강철이 이족 형태를 3배에서 2배로 줄여 흑철룡과 도트 굵기를 맞췄다(맞는 범위도 같이) · 도트 확인용 빌드 추가'],
   ['v10.75', '도트 정리 — 해골 궁수 최종 발밑 바닥선·혈혼마 리고르 칸 위 시트 테두리와 글씨·캐릭터와 미니 보스 칸 가장자리 잘린 부스러기를 지웠다. 네르칸 1배, 작게 줄여 그리는 마왕 이펙트는 선이 끊기지 않게 부드럽게'],

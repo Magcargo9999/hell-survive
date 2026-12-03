@@ -1,0 +1,11 @@
+  /* v10.78 웹 데모 (--demo 빌드에만 들어간다 · src/demo/demo.css) */
+  #startBar #hellRow button small.dfull, #menuRow button small.dfull { display: inline; font-size: 11px; margin-left: 4px; opacity: 0.85; color: #e8b850; }
+  #startBox #topBtns { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 24px); }
+  #demoBox { z-index: 40; }
+  #demoBox .dsub { margin: 0; font-size: 14px; color: #c9b8a0; line-height: 1.5; max-width: 420px; }
+  #demoBox .dlinks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 260px; }
+  #demoBox .dlinks button { min-width: 240px; }
+  #demoBox #dNone { margin: 0; font-size: 13px; color: #a89880; }
+  #overStats .demoend { display: inline-block; margin-top: 6px; color: #ffe2a0; font-weight: 700; }
+  #overStats #dEndFb { margin-top: 8px; }
+  @media (max-width: 700px) { #startBox #topBtns button { width: 104px; height: 42px; font-size: 13px; } }
