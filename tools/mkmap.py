@@ -6,6 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src', 'game_template.html')
 ANCHORS = [
     ('v10.65 pixelfx 스킬 이펙트 (pfx · PXL)', r'^/\* ---------- v10.65 pixelfx'),
+    ('v10.74 진화 그림 미리 만들기 (preTintChoices) · 렉 기록 (lagNote · __G.lagLog)', r'^function preTintChoices|^function lagNote'),
  ('● 데이터·설정', None),
  ('캐릭터 목록(소개·역할·약점)', r'^const CHARS = '),
  ('스킬 목록(이름·설명)', r'^const SKILLS = '), ('스킬 쿨타임·스킬 이름 함수', r'^const SKILL_CD|^const skillName'),
