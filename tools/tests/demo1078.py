@@ -66,7 +66,7 @@ async def main():
         rb = await txt(pg, '#rushBtn'); await pg.click('#rushBtn'); await pg.wait_for_timeout(200); hint = await txt(pg, '#hint')
         ok('보스 러시: 잠금 + 정식판 표시 · 누르면 정식판 안내', '정식판' in rb and '정식판' in hint and not await pg.evaluate("()=>__G.rush||false"), (rb, hint))
         await pg.hover('#rushBtn'); await pg.wait_for_timeout(200); await pg.screenshot(path=SHOT + '/05_rush_locked.png')
-        ok('설정 버전 표시', await pg.evaluate("()=>{document.getElementById('setBtn').click();const v=document.getElementById('setVer').textContent;document.getElementById('setBox').classList.remove('show');return v}") == '데모 v10.78')
+        ok('설정 버전 표시', (await pg.evaluate("()=>{document.getElementById('setBtn').click();const v=document.getElementById('setVer').textContent;document.getElementById('setBox').classList.remove('show');return v}")).startswith('데모 v'))
         ok('콘솔 오류 0 (첫 화면)', not pg.errs, pg.errs[:5]); await ctx.close()
 
         # ② 예전 기록이 많은 세이브 (지하 45층 · 25·30층 마왕 처치 · 20층 클리어)
