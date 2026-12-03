@@ -12,3 +12,12 @@ cd ~/ext/hsfx && node export.mjs specs.json && python3 pack.py <저장소>/src/a
 ```
 그다음 `pfx.json` 내용을 템플릿의 `const PXL = …;` 한 줄에 붙여 넣는다.
 specs.json: 이름 · pixelfx 이펙트 id · 옵션(팔레트는 "PAL.blood" 식) · 잘라 쓸 시간 t0~t1 · fps · margin.
+
+## 마왕 이펙트 둘째 시트 (v10.80)
+코드로 그리던 마왕 작은 이펙트(내려찍기·가시·불기둥·폭발·촉수 등 22종)는 `src/assets/pfx/pfxb.webp` + `pfxb.json`(폭 4096).
+템플릿의 `const PXLB = …;` 한 줄에 붙여 넣는다(항목마다 `im:'pfxb'`, `pfx()`가 그 그림을 씀). 사양은 `specs_boss.json`.
+```bash
+cd ~/ext/hsfx && node export.mjs specs_boss.json /root/ext/hsfx/rawb && python3 pack.py <저장소>/src/assets/pfx /root/ext/hsfx/rawb pfxb 4096
+```
+export.mjs 인자: 사양 파일 · 내보낼 폴더(기본 raw) / pack.py 인자: 출력 폴더 · 읽을 폴더 · 시트 이름 · 폭.
+`pfx()` 옵션: `ang`(돌리기, 할퀴기 방향) · `dl`(늦게 시작, 초). 확인 스크린샷 `tools/tests/pfxb1080.py`(도트 확인 빌드 필요).
