@@ -1263,7 +1263,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.82';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v10.83';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -2224,7 +2224,7 @@ function clearField() {   // 마왕전 입장처럼 맵을 옮길 때: 필드의
 }
 function enterArena() {
   if (trans) return;
-  if (!imgReady(['arena'].concat(P.bossK === 'whl' ? ['whl', 'whlfx'] : P.bossK === 'dok' ? ['dok', 'dokfx'] : P.bossK === 'byu' ? ['byu'] : P.bossK === 'stl' ? ['stl'] : P.bossK === 'ttn' ? ['ttn'] : P.bossK === 'hnt' ? ['hnt'] : P.bossK === 'slm' ? ['slm', 'slmfx'] : P.bossK === 'amk' ? ['amk', 'amkfx'] : P.bossK === 'twa' ? ['twa', 'twafx'] : []).concat((FSET_ARENA[P.fset] || P.fset) === 'dosan' ? ['dmap'] : arenaSetOf() === 'tar' ? [P.bossK === 'ttn' ? 'tmap' : 'tmap2'] : arenaSetOf() === 'pan' ? ['pmap'] : []).concat(P.bossK === 'angel' && an3Want() ? ['an3', 'an3fx'] : []))) { if (!enterArena.w) { enterArena.w = 1; setTimeout(() => { enterArena.w = 0; enterArena(); }, 250); } return; }   // v9.69 보스방 그림이 아직 안 왔으면 잠깐 기다린다
+  if (!imgReady(['arena'].concat(P.bossK === 'whl' ? ['whl', 'whlfx'] : P.bossK === 'dok' ? ['dok', 'dokfx'] : P.bossK === 'byu' ? ['byu'] : P.bossK === 'stl' ? ['stl'] : P.bossK === 'ttn' ? ['ttn'] : P.bossK === 'hnt' ? ['hnt'] : P.bossK === 'slm' ? ['slm', 'slmfx'] : P.bossK === 'amk' ? ['amk', 'amkfx'] : P.bossK === 'twa' ? ['twa', 'twafx'] : []).concat((FSET_ARENA[P.fset] || P.fset) === 'dosan' ? ['dmap'] : arenaSetOf() === 'tar' ? [P.bossK === 'ttn' ? 'tmap' : 'tmap2'] : arenaSetOf() === 'pan' ? ['pmap'] : []).concat(P.bossK === 'angel' && an3Want() ? ['an3', 'an3fx'] : []).concat((BR_IMGS[P.bossK] || []).filter(q => !/map$/.test(q) && SRC[q])))) { if (!enterArena.w) { enterArena.w = 1; setTimeout(() => { enterArena.w = 0; enterArena(); }, 250); } return; }   // v9.69 보스방 그림이 아직 안 왔으면 잠깐 기다린다
   startTrans(() => {
     const sealed = P.exitLeft <= 0, an = P.bossK === 'angel';
     arena = an ? { sealed, hold: 0, k: 'angel' } : { sealed, hold: 0 }; if (castle) castle.force = 0;
@@ -20876,7 +20876,7 @@ function dotListRender() {
 }
 function dotLiveGo(k) {
   if (!dotLive) { dotSnap = JSON.stringify(SAVE); saveLock = true; dotLive = true; }
-  show('dotBox', false); show('etcBox', false); dotGo(k);
+  show('etcBox', false); dotGo(k);
 }
 function dotLiveEnd() {
   dotLive = false; dotHud(false);
@@ -20895,7 +20895,14 @@ function dotRender() {
   pn.innerHTML = h + '</div>';
   pn.querySelectorAll('.broB').forEach(b => b.onclick = () => dotGo(b.dataset.b));
 }
-function dotGo(k) {
+/* v10.83 마왕 그림(나중에 받는 그림)이 다 올 때까지 기다렸다가 들어간다 — 안 그러면 처음 몇 초는 옛 코드 그림(대체 그림)이 보였다 */
+function dotGo(k, n = 0) {
+  const keys = (k === 'fw' ? ['fwb', 'fwfx', 'bmap'] : k === 'an3' ? ['an3', 'an3fx', 'tmap2'] : (BR_IMGS[k] || [])).concat(['pfxb']).filter(q => SRC[q]);
+  if (!imgReady(keys) && n < 160) { const h = $('dotList'); const t = '마왕 그림 불러오는 중…'; if ($('hint')) $('hint').textContent = t; if (h && dotLive) { let d = $('dotLd'); if (!d) { d = document.createElement('div'); d.id = 'dotLd'; d.className = 'broT'; h.prepend(d); } d.textContent = t; } setTimeout(() => dotGo(k, n + 1), 250); return; }
+  const dl = $('dotLd'); if (dl) dl.remove(); if (dotLive) show('dotBox', false);
+  dotGo0(k);
+}
+function dotGo0(k) {
   amkMode = false; chMode = false; rushMode = false; practice = null; SAVE.diff.fw = false;
   curChar = 'wolf'; selChar = 'wolf'; audioInit();
   if (k === 'fw') { SAVE.fw.open = true; SAVE.fw.snap = { char: 'wolf', tier: 9 }; SAVE.shards = 1e8; startFw(); dotHud(true); return; }
@@ -21746,6 +21753,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.83', '마왕 도트 확인: 마왕 그림을 다 받은 뒤 들어간다(처음 몇 초 옛 그림이 보이던 것) · 해군 제독·심해의 시체고래 새 도트'],
   ['v10.82', '기타에 마왕 도트 확인 추가 — 마왕을 골라 바로 보스방에서 새 도트를 본다 · 파리지옥 마왕 새 도트'],
   ['v10.81', '원숭이 마왕 새 도트 · 이독버섯 마왕 새 도트 · 원숭이 연타·꼬리 회전에 붉은 궤적 이펙트 · 독액 달팽이(0진화) 기본 공격 피격 이펙트를 초록으로'],
   ['v10.80', '마왕 작은 이펙트 22종을 pixelfx로 새로 그림: 스켈레톤 내려찍기·뼈 가시·영혼 불기둥 · 원숭이 착지 · 낙석·마력 폭발 · 마안 촉수 · 이독버섯 가스·핵심 포자 · 해군 제독 함포·포탄 · 어인왕 물기둥 · 불구렁이 돌출·용암 기둥 · 반업수 응시 고리·재현 칼날·할퀴기 · 강철이 강타·가시·할퀴기 · 파리지옥 포자 · 온실주 유리 씨앗 · 서리혈랑 혈빙 가시'],
