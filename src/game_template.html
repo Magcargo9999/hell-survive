@@ -1263,7 +1263,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.83';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v10.84';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -2252,6 +2252,7 @@ function exitArena() {
   startTrans(() => {
     arena = null; boss = null; enemies = []; orbs = []; zones = []; shards = []; globs = []; ebul = []; skp = []; skSp = []; anOrbs = []; anFx = [];
     shkSp = []; shkFx = []; shkDeath = null; toxFl = []; toxFx = []; toxFog = null; DEBUFF.clearAll(); mini = null; mdeath = null; admFx = []; admBalls = []; admAnc = null; admPull = null; admDeath = null; QNW.spores = []; QNW.roots = []; QNW.pools = []; QNW.fx = []; QNW.pollen = null; QNW.death = null; qn = null; P.bindT = 0; VFW.spores = []; VFW.hearts = []; VFW.traps = []; VFW.fx = []; VFW.wave = null; VFW.fog = null; VFW.death = null; vf = null; P.charmT = 0; P.bleedT = 0; kgClear(); triClear(); KGW.fx = []; KGW.death = null; whClear(); WHW.fx = []; WHW.death = null; dokClear(); DOKW.fx = []; DOKW.death = null; byuClear(); BYUW.fx = []; BYUW.death = null; stlClear(); STLW.fx = []; STLW.death = null; ttnClear(); TTW.fx = []; TTW.death = null; hntClear(); HNW.fx = []; HNW.death = null; slmClear(); SLW.fx = []; SLW.death = []; panClear(); if (P) { P.hgT = 0; P.sealT = 0; P.chainT = 0; } grnClear();   // v8.22: 성 밖으로 나오면 마왕 이펙트·디버프도 정리
+    if (!castle) return;   // v10.84 안전장치
     P.x = castle.x; P.y = castle.base + 46; cam.x = P.x; cam.y = P.y - 20; placeAllies();
     castle.force = REGRACE; castle.re = true;
     banner = { txt: `성 밖으로 나왔다!  마왕은 체력을 모두 회복했다\n${REGRACE}초 뒤 강제로 다시 입장하며, 이번엔 출구가 봉인된다 (성문으로 가면 바로 입장)`, t: 9, c: '#ffe28a' };
@@ -9620,6 +9621,7 @@ function reset(char) {
   { const n = rand() < 0.5 ? 2 : 3; slotPlan = []; let t0 = 75 + rand() * 40; for (let i = 0; i < n; i++) { slotPlan.push(t0); t0 += 120 + rand() * 60; } }   // 잭팟 머신: 판당 2~3번
   embers = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H, v: 12 + rand() * 30, d: rand() * 6.28, s: 1 + ((rand() * 2) | 0) }));
   fwd = null; fwFx = []; bsig = null; chal = null; cutSaws = [];
+  trans = null;   // v10.84 출구 전환 중 새 판을 시작하면 콜백이 새 판에서 터지던 버그(castle null)
   gt = 0; darkT = 0; smokes = []; mini = null; mdeath = null; mfx = []; skDead = []; skp = []; skSp = []; skDeath = null; anOrbs = []; anFx = []; anDeath = null; shkFx = []; shkSp = []; shkDeath = null; toxFx = []; toxFl = []; toxFog = null; DEBUFF.clearAll(); admFx = []; admBalls = []; admAnc = null; admPull = null; admDeath = null; gunFx = []; rollQ = null; gunDq = null; spawnT = 0.4; deadT = 0; overShown = false; shake = 0; castle = null; arena = null; trans = null; banner = null; boss = null; winT = 0;
   cam.x = 0; cam.y = 0;
   nextGoal();
@@ -12049,9 +12051,9 @@ function spawnUniq(k) {
   uniqCd = (P.tier || 0) >= 3 ? 40 : 80;
   enemies.push({ kind: 'uniq', uk: k, x: P.x + Math.cos(a) * d, y: P.y + Math.sin(a) * d, kx: 0, ky: 0, sp: U.spd, spec: null, sc: 1, r: 23, hp, max: hp, dmg: 0, exp: 0, elite: false,
     flash: 0, t: rand() * 4, orbCd: 0, slowT: 0, kres: 0.3, face: -1, st: 'chase', cd: 1.6, at: null, tele: [], rage: false, mv: false });
-  if (k === 'shroom') { const e = enemies[enemies.length - 1]; e.r = 46; e.st = 'rest'; e.cd = 1.4; e.kres = 0.15; shroomPick(e); banner = { txt: `히든 마물 ${U.name} 등장!  ${U.sub}\n제멋대로 뛰어다니며 독 웅덩이를 남긴다 — 웅덩이를 밟지 말고, 멈춰 쉴 때 잡아라`, t: 6, c: '#ff9ae8' }; sfx('skill'); markDex('uq:' + k, 1); return; }
-  if (k === 'octo') { const e = enemies[enemies.length - 1]; e.r = 30; e.st = 'chase'; e.cd = 2.2; banner = { txt: `히든 마물 ${U.name} 등장!  ${U.sub}\n곧게 뻗는 마법 — 바닥의 줄·원 경고를 옆으로 피해라`, t: 6, c: '#e0a0ff' }; sfx('skill'); markDex('uq:' + k, 1); return; }
-  banner = { txt: `${U.name} 등장!  ${U.sub}\n빠르게 쫓아오는 불꽃채찍 — 바닥의 부채꼴 경고가 사라지기 전에 벗어나라 (맞으면 기절 + 화상)`, t: 5.5, c: '#ffb070' }; sfx('skill');
+  if (k === 'shroom') { const e = enemies[enemies.length - 1]; e.r = 46; e.st = 'rest'; e.cd = 1.4; e.kres = 0.15; shroomPick(e); banner = { txt: `히든 마물 ${U.name} 등장!  ${U.sub}`, t: 5, c: '#ff9ae8' }; sfx('skill'); markDex('uq:' + k, 1); return; }
+  if (k === 'octo') { const e = enemies[enemies.length - 1]; e.r = 30; e.st = 'chase'; e.cd = 2.2; banner = { txt: `히든 마물 ${U.name} 등장!  ${U.sub}`, t: 5, c: '#e0a0ff' }; sfx('skill'); markDex('uq:' + k, 1); return; }
+  banner = { txt: `${U.name} 등장!  ${U.sub}`, t: 5, c: '#ffb070' }; sfx('skill');
   markDex('uq:' + k, 1);
 }
 function angDiff(a, b) { let d = a - b; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; return d; }
@@ -15408,7 +15410,7 @@ function spawnHorse(kind) {
   mini = { kind: 'mini', bk: kind, x: P.x + Math.cos(a) * d, y: P.y + Math.sin(a) * d, kx: 0, ky: 0, sp: 0, spec: null, sc: 1, r: H.r, hp, max: hp, dmg: 0, exp: 0, elite: false, flash: 0, t: 0, orbCd: 0, slowT: 0,
     kres: 0.3, face: -1, st: 'chase', cd: 1.5, chaseT: 0, at: null, tele: [], jh: 0, invul: false, rage: false, n: 0, moveT: 0 };
   enemies.push(mini);
-  banner = { txt: kind === 'rig' ? '혈혼마 리고르가 나타났다!  피의 돌진 · 참격 · 저주 장판\n붉은 경고가 고정되면 피해라' : '네르칸이 나타났다!  흔령 소환 · 묘비 가시 · 사령의 울음\n경고가 고정되면 피해라', t: 4.5 }; sfx('skill');
+  banner = { txt: kind === 'rig' ? '혈혼마 리고르가 나타났다!' : '네르칸이 나타났다!', t: 4 }; sfx('skill');
 }
 const H_ = () => H;   // 화면 높이 (아래 HORSE 상수와 이름이 겹쳐 따로 부른다)
 function spawnMiniPick() {   // Lv.15 미니 보스: 말 2종은 각 15% · 나머지는 원래대로 (어인섬 = 절단안의 짐승)
@@ -19181,7 +19183,7 @@ class AwakenedMonkeyAI {
       this.tele({ k: 'rect', x: ox, y: oy, ang: a, len, w: AMK.shWd, dur: w, rgb: '255,110,30', fire: t => { if (amkOn()) AMW.waves.push({ x: t.x, y: t.y, ang: t.ang, len: t.len, d: 0, sp: AMK.shSp / K, hit: false, cr: null, t: 0 }); } });
     }
     this.later(w, () => { if (!amkOn()) return; shake = Math.max(shake, 14); sfx('boom'); amkFxAdd('erupt', ox, oy + 8, { life: 0.6, s: 1.5 }); });
-    amkTip('sh', '각성한 원숭이 마왕: 대지 파열! 주황 줄 사이로 피해라 — 충격파가 지나간 자리에는 8초 동안 불타는 균열이 남는다\n균열을 밟으면 화상(지속 피해) — 균열을 넘어야 할 땐 짧게 건너기');
+    amkTip('sh', '각성한 원숭이 마왕: 대지 파열 — 지나간 자리에 불타는 균열이 남는다');
   }
   whirlStart() {   // B 멸망의 휠윈드: 원 → 고리 → 더 큰 고리 (각각 그 띠만 때린다)
     const e = this.e, K = this.k, R = AMK.whR, w0 = AMK.whWind * K, st = AMK.whStep * K, tot = w0 + st * (R.length - 1) + AMK.whRest;
@@ -19195,7 +19197,7 @@ class AwakenedMonkeyAI {
       } })); };
     band(0); floatNum(e.x, e.y - 240, '멸망의 휠윈드!', '#ff8a8a'); sfx('skill');
     this.later(e.spinEnd + 0.1, () => { if (amkOn()) this.twSpawn(e.ph === 2 ? AMK.twN2 : AMK.twN); });   // v10.54 잔류 회오리
-    amkTip('wh', '각성한 원숭이 마왕: 멸망의 휠윈드! 제 둘레 원 → 고리 → 더 큰 고리 순서로 3번 팽창한다 (그 띠만 맞는다)\n원이 터지면 곧바로 안쪽으로 파고들면 딜 타임 — 아니면 맨 바깥 고리 밖에서 기다리기', 5.5);
+    amkTip('wh', '각성한 원숭이 마왕: 멸망의 휠윈드 — 고리가 세 번 팽창한다', 5.5);
   }
   pillarStart() {   // C 마그마 융기: 엇박자 5번 — 짝수째는 내 자리, 홀수째는 달리는 방향 앞(터질 때 내가 있을 자리)
     const e = this.e, K = this.k, w = AMK.piW * K; this.cd.pillar = AMK.piCd * amkM(); let t = 0.35;
@@ -19209,7 +19211,7 @@ class AwakenedMonkeyAI {
           if (state === 'play' && Math.hypot(P.x - tt.x, P.y - tt.y) < tt.r + amkPad()) amkHit(AMK.piDm); petAoE(tt.x, tt.y, tt.r, AMK.piDm);
         } }); });
     }
-    amkTip('pi', '각성한 원숭이 마왕: 마그마 융기! 붉은 마법진이 엇박자로 5번 — 내 자리와, 달리는 방향 앞에 번갈아 생긴다\n멈춰 있어도, 곧게 달려도 맞는다 — 마법진마다 방향을 꺾어 벗어나기');
+    amkTip('pi', '각성한 원숭이 마왕: 마그마 융기 — 마법진이 엇박자로 솟는다');
   }
   leapStart() {   // 도약 강타 (멀 때만): 내 자리로 뛰어올라 내리찍는다
     const e = this.e, K = this.k, w = AMK.lpW * K; this.cd.leap = AMK.lpCd * amkM();
@@ -19222,7 +19224,7 @@ class AwakenedMonkeyAI {
   barrageStart() {   // F 무한 난타 (v10.51)
     const e = this.e; this.cd.barrage = AMK.baCd * amkM(); this.bn = 0; this.bMax = e.ph === 2 ? AMK.baN2 : AMK.baN; this.bs = null; e.face = P.x >= e.x ? 1 : -1;
     const w = AMK.baWind * this.k; this.go('baWind', w, 'roar', w); floatNum(e.x, e.y - 240, '무한 난타!', '#ff5a5a'); sfx('skill'); shake = Math.max(shake, 8);
-    amkTip('ba', '각성한 원숭이 마왕: 무한 난타! 한 대마다 한 걸음씩 다가오며 붉은 부채꼴로 계속 친다 (점점 빨라짐)\n부채꼴마다 옆으로 비키거나, 계속 달려서 멀리(420 밖) 벗어나면 끊긴다 — 끝까지 버티면 마왕이 헐떡이는 틈 타임', 6);
+    amkTip('ba', '각성한 원숭이 마왕: 무한 난타 — 멀리 벗어나면 끊긴다', 6);
   }
   baStrike() {
     const e = this.e, K = this.k; this.bn++;
@@ -19241,7 +19243,7 @@ class AwakenedMonkeyAI {
   frenzyStart() {   // G 광폭 질주 (v10.52)
     const e = this.e, w = AMK.fzWind * this.k; this.cd.frenzy = AMK.fzCd * amkM(); this.go('fzRoar', w, 'roar', w); e.invul = false;
     floatNum(e.x, e.y - 240, '광폭 질주!', '#ff4a3a'); sfx('skill'); shake = Math.max(shake, 10); addRing(e.x, e.y - 60, 20, 380, 0.6, '255,60,40', 10);
-    amkTip('fz', '각성한 원숭이 마왕: 광폭 질주! 7초 동안 마왕이 나보다 빠르게 쫓아온다 (붉은 잔상)\n도망쳐도 따라잡히니 거리를 벌리기보다 공격 예고를 보고 피하기', 5);
+    amkTip('fz', '각성한 원숭이 마왕: 광폭 질주 — 잠시 나보다 빠르다', 5);
   }
   twSpawn(n) {   // H 잔류 회오리 (v10.54): 무작위 자리에 예고 → 그 자리 둘레를 도는 회오리
     const K = this.k, A = AMK, q = [];
@@ -19257,7 +19259,7 @@ class AwakenedMonkeyAI {
     for (const o of q) { const a0 = rand() * 6.283, x = o.cx + Math.cos(a0) * o.ro, y = o.cy + Math.sin(a0) * o.ro;
       this.tele({ k: 'circle', x, y, r: A.twR + 20, dur: A.twW * K, rgb: '255,70,120', fire: () => { if (amkOn()) AMW.tw.push({ cx: o.cx, cy: o.cy, ro: o.ro, a: a0, dir: rand() < 0.5 ? -1 : 1, x, y, t: 0, life: A.twLife * K, hc: 0 }); } }); }
     if (q.length) { floatNum(this.e.x, this.e.y - 260, '잔류 회오리!', '#ff7ab0');
-      amkTip('tw', '각성한 원숭이 마왕: 잔류 회오리! 휠윈드·환영 쇄도 뒤 붉은 회오리가 여기저기 생겨 제자리를 빙빙 돈다\n몸에 닿으면 아프고, 가까이 가면 회오리 쪽으로 끌려간다 — 끌리는 반대쪽으로 걸으며 다음 패턴을 피하기', 6); }
+      amkTip('tw', '각성한 원숭이 마왕: 잔류 회오리 — 가까이 가면 끌려간다', 6); }
   }
   baEnd(esc) { const e = this.e; this.bs = null; floatNum(e.x, e.y - 230, esc ? '난타가 끊겼다!' : '헉… 헉…', esc ? '#ffd27a' : '#9fe0ff'); this.cd.claw = Math.max(this.cd.claw, 1.5); this.recover(AMK.baRest); }
   rageStart() {   // D 폭주 강림 (50%)
@@ -19268,7 +19270,7 @@ class AwakenedMonkeyAI {
   }
   phantomStart() {   // E 환영 쇄도
     const e = this.e; this.cd.phantom = AMK.phCd * amkM(); e.tele = []; e.invul = true; this.phHit = false; this.go('phFade', AMK.phFade, 'clone', AMK.phFade); sfx('skill'); floatNum(e.x, e.y - 240, '환영 쇄도!', '#ff7ab0');
-    amkTip('ph', '각성한 원숭이 마왕: 환영 쇄도! 분신 4기가 화면 네 모서리에서 내가 서 있던 자리로 X자 돌진 → 가운데서 합쳐지며 대폭발\n대각선(붉은 줄)을 피해 위·아래·옆으로 곧장 달려 주황 원 밖까지 — 멈추면 늦는다', 6);
+    amkTip('ph', '각성한 원숭이 마왕: 환영 쇄도 — 분신이 모이는 자리가 터진다', 6);
   }
   phantomAim() {
     const e = this.e, K = this.k, C = { x: P.x, y: P.y }, cx = W * AMK.phCx, cy = H * AMK.phCy, wA = AMK.phW * K, wD = AMK.phDash * K, wB = AMK.phBoom * K, L = Math.hypot(cx, cy);
@@ -20492,7 +20494,7 @@ class HunterAI {
     }
     while (HNW.traps.length > HNT.snCap) HNW.traps.shift();
     sfx('chain'); floatNum(e.x, e.y - 260, '올가미 함정!', '#d8b0ff');
-    if (!HNW.tip.snare) { HNW.tip.snare = true; banner = { txt: '사냥꾼: 올가미 함정 ' + n + '개! 시야·등불 빛 안에서만 또렷이 보이고, 어둠 속에서는 1초에 한 번 금속이 반짝인다\n밟으면 1초 속박(그동안 사냥꾼 공격은 맞지 않음) · 10초 뒤 사라진다', t: 5.5, c: '#d8b0ff' }; }
+    if (!HNW.tip.snare) { HNW.tip.snare = true; banner = { txt: '사냥꾼: 올가미 함정 — 어둠 속에서는 반짝임으로만 보인다', t: 4.5, c: '#d8b0ff' }; }
   }
   sfStart() {   // C 소등 습격
     const e = this.e, lit = HNW.lamps.filter(l => l.on > 0); if (!lit.length) return false;
@@ -21753,6 +21755,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.84', '출구 전환 중 새 판을 시작하면 오류가 나던 버그 수정 · 각성한 원숭이·사냥꾼 함정·히든 마물·미니 보스 배너를 이름 위주로 축소 · 마하칼 루드라 새 도트'],
   ['v10.83', '마왕 도트 확인: 마왕 그림을 다 받은 뒤 들어간다(처음 몇 초 옛 그림이 보이던 것) · 해군 제독·심해의 시체고래 새 도트'],
   ['v10.82', '기타에 마왕 도트 확인 추가 — 마왕을 골라 바로 보스방에서 새 도트를 본다 · 파리지옥 마왕 새 도트'],
   ['v10.81', '원숭이 마왕 새 도트 · 이독버섯 마왕 새 도트 · 원숭이 연타·꼬리 회전에 붉은 궤적 이펙트 · 독액 달팽이(0진화) 기본 공격 피격 이펙트를 초록으로'],
