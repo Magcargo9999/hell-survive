@@ -1,24 +1,440 @@
 [
- {"im":"pfxb","name":"sk_slam","id":"impacts/ground-slam","opts":{"palette":["#1a0516","#3d0a33","#701560","#b0228f","#f53cd1","#ff86e6","#ffd2f6"],"stone":"#5e5648"},"t0":0,"t1":1.2,"fps":12},
- {"im":"pfxb","name":"sk_spike","id":"nature/earth-spike","opts":{"palette":"PAL.bone","glow":["#3d0a33","#b0228f","#f53cd1","#ff86e6","#ffd2f6"]},"t0":0.25,"t1":1.8,"fps":10},
- {"im":"pfxb","name":"sk_pillar","id":"fire/flame-pillar","opts":{"palette":["#2a0626","#5a0c4a","#8a1470","#c0229a","#f53cd1","#ff70de","#ffa6ec","#ffd8f8","#ffffff"]},"t0":0.55,"t1":2.3,"fps":10},
- {"im":"pfxb","name":"mk_slam","id":"impacts/ground-slam","opts":{"palette":"PAL.lava","stone":"#5a3a3a"},"t0":0,"t1":1.2,"fps":12},
- {"im":"pfxb","name":"ex_rock","id":"explosions/dirt-explosion","opts":{},"t0":0,"t1":1.8,"fps":10},
- {"im":"pfxb","name":"eye_tent","id":"shadow/grasping-hands","opts":{"palette":"PAL.arcane"},"t0":0.1,"t1":2.5,"fps":10},
- {"im":"pfxb","name":"tox_gas","id":"explosions/smoke-bomb","opts":{"palette":["#14060e","#3a0a2a","#5e1440","#3f6a1e","#6cb82a","#b6ff6a","#f4ffb0"]},"t0":0.95,"t1":3.4,"fps":8},
- {"im":"pfxb","name":"tox_core","id":"explosions/plasma-explosion","opts":{"palette":["#14060e","#3a0a2a","#701560","#c01c6a","#ff2a8a","#b6ff6a","#e0ff8a","#ffffff"],"accent":["#1a0c06","#265e18","#6cb82a","#b6ff6a","#f4ffb0"]},"t0":0,"t1":0.75,"fps":16},
- {"im":"pfxb","name":"adm_boom","id":"explosions/barrel-explosion","opts":{"palette":"PAL.cyber","barrel":["#140e0a","#2e2214","#4a3420","#6a4a2c","#8e6638","#b88a52"]},"t0":0.85,"t1":2.4,"fps":10},
- {"im":"pfxb","name":"adm_blast","id":"explosions/grenade","opts":{"palette":"PAL.cyber","body":["#0c0e14","#1c2230","#2e3648","#4a5468","#6e7a90"]},"t0":1.65,"t1":2.9,"fps":10},
- {"im":"pfxb","name":"kg_pillar","id":"water/geyser","opts":{"palette":"PAL.water"},"t0":1.05,"t1":2.6,"fps":10},
- {"im":"pfxb","name":"sn_pillar","id":"fire/flame-pillar","opts":{"palette":"PAL.lava"},"t0":0.55,"t1":2.3,"fps":10},
- {"im":"pfxb","name":"sn_burst","id":"explosions/dirt-explosion","opts":{"palette":["#120a0a","#241414","#3a2020","#523028","#704438","#8e5c48","#b07a60"],"fire":"PAL.lava"},"t0":0,"t1":1.8,"fps":10},
- {"im":"pfxb","name":"by_smite","id":"holy/smite","opts":{"palette":"PAL.blood","stone":"#3a2a30"},"t0":0.45,"t1":1.5,"fps":12},
- {"im":"pfxb","name":"by_blade","id":"nature/earth-spike","opts":{"palette":["#14080c","#2a0e16","#481420","#6a1c2a","#902a38","#c04a56","#e8889a","#fff0f2"],"glow":["#3a0a14","#a01824","#ff3a5a","#ff9aa8","#fff0f2"]},"t0":0.25,"t1":1.8,"fps":10},
- {"im":"pfxb","name":"gr_shatter","id":"ice/ice-shatter","opts":{},"t0":0.65,"t1":1.6,"fps":12},
- {"im":"pfxb","name":"vf_bleed","id":"nature/acid-splash","opts":{"palette":"PAL.blood"},"t0":0.25,"t1":1.4,"fps":12},
- {"im":"pfxb","name":"st_slam","id":"impacts/ground-slam","opts":{"palette":["#1c0e0a","#3a1e14","#6a3420","#a8501a","#e8893a","#ffc764","#fff0b4"],"stone":"#4a5468"},"t0":0,"t1":1.2,"fps":12},
- {"im":"pfxb","name":"st_spike","id":"nature/earth-spike","opts":{"palette":"PAL.metal","glow":["#4a1a0c","#a8401a","#ff8a2a","#ffd27a","#fff4d0"]},"t0":0.25,"t1":1.8,"fps":10},
- {"im":"pfxb","name":"st_claw","id":"melee/claw-swipe","opts":{},"t0":0,"t1":0.45,"fps":20},
- {"im":"pfxb","name":"by_claw","id":"melee/claw-swipe","opts":{"palette":"PAL.blood","sparks":["#ffe0e8","#ff9aa8","#ff3a5a","#a01824"]},"t0":0,"t1":0.45,"fps":20},
- {"im":"pfxb","name":"frw_spike","id":"nature/earth-spike","opts":{"palette":["#0c1430","#162c5c","#1f4f94","#2f7fcc","#58b4ec","#9bdcff","#d8f4ff","#ffffff"],"glow":["#3a0a14","#a01824","#ff3a5a","#ff9aa8","#fff0f2"]},"t0":0.25,"t1":1.6,"fps":10}
+ {
+  "im": "pfxb",
+  "name": "sk_slam",
+  "id": "impacts/ground-slam",
+  "opts": {
+   "palette": [
+    "#1a0516",
+    "#3d0a33",
+    "#701560",
+    "#b0228f",
+    "#f53cd1",
+    "#ff86e6",
+    "#ffd2f6"
+   ],
+   "stone": "#5e5648"
+  },
+  "t0": 0,
+  "t1": 1.2,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "sk_spike",
+  "id": "nature/earth-spike",
+  "opts": {
+   "palette": "PAL.bone",
+   "glow": [
+    "#3d0a33",
+    "#b0228f",
+    "#f53cd1",
+    "#ff86e6",
+    "#ffd2f6"
+   ]
+  },
+  "t0": 0.25,
+  "t1": 1.8,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "sk_pillar",
+  "id": "fire/flame-pillar",
+  "opts": {
+   "palette": [
+    "#2a0626",
+    "#5a0c4a",
+    "#8a1470",
+    "#c0229a",
+    "#f53cd1",
+    "#ff70de",
+    "#ffa6ec",
+    "#ffd8f8",
+    "#ffffff"
+   ]
+  },
+  "t0": 0.55,
+  "t1": 2.3,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "mk_slam",
+  "id": "impacts/ground-slam",
+  "opts": {
+   "palette": "PAL.lava",
+   "stone": "#5a3a3a"
+  },
+  "t0": 0,
+  "t1": 1.2,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "ex_rock",
+  "id": "explosions/dirt-explosion",
+  "opts": {},
+  "t0": 0,
+  "t1": 1.8,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "eye_tent",
+  "id": "shadow/grasping-hands",
+  "opts": {
+   "palette": "PAL.arcane"
+  },
+  "t0": 0.1,
+  "t1": 2.5,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "tox_gas",
+  "id": "explosions/smoke-bomb",
+  "opts": {
+   "palette": [
+    "#14060e",
+    "#3a0a2a",
+    "#5e1440",
+    "#3f6a1e",
+    "#6cb82a",
+    "#b6ff6a",
+    "#f4ffb0"
+   ]
+  },
+  "t0": 0.95,
+  "t1": 3.4,
+  "fps": 8
+ },
+ {
+  "im": "pfxb",
+  "name": "tox_core",
+  "id": "explosions/plasma-explosion",
+  "opts": {
+   "palette": [
+    "#14060e",
+    "#3a0a2a",
+    "#701560",
+    "#c01c6a",
+    "#ff2a8a",
+    "#b6ff6a",
+    "#e0ff8a",
+    "#ffffff"
+   ],
+   "accent": [
+    "#1a0c06",
+    "#265e18",
+    "#6cb82a",
+    "#b6ff6a",
+    "#f4ffb0"
+   ]
+  },
+  "t0": 0,
+  "t1": 0.75,
+  "fps": 16
+ },
+ {
+  "im": "pfxb",
+  "name": "adm_boom",
+  "id": "explosions/barrel-explosion",
+  "opts": {
+   "palette": "PAL.cyber",
+   "barrel": [
+    "#140e0a",
+    "#2e2214",
+    "#4a3420",
+    "#6a4a2c",
+    "#8e6638",
+    "#b88a52"
+   ]
+  },
+  "t0": 0.85,
+  "t1": 2.4,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "adm_blast",
+  "id": "explosions/grenade",
+  "opts": {
+   "palette": "PAL.cyber",
+   "body": [
+    "#0c0e14",
+    "#1c2230",
+    "#2e3648",
+    "#4a5468",
+    "#6e7a90"
+   ]
+  },
+  "t0": 1.65,
+  "t1": 2.9,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "kg_pillar",
+  "id": "water/geyser",
+  "opts": {
+   "palette": "PAL.water"
+  },
+  "t0": 1.05,
+  "t1": 2.6,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "sn_pillar",
+  "id": "fire/flame-pillar",
+  "opts": {
+   "palette": "PAL.lava"
+  },
+  "t0": 0.55,
+  "t1": 2.3,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "sn_burst",
+  "id": "explosions/dirt-explosion",
+  "opts": {
+   "palette": [
+    "#120a0a",
+    "#241414",
+    "#3a2020",
+    "#523028",
+    "#704438",
+    "#8e5c48",
+    "#b07a60"
+   ],
+   "fire": "PAL.lava"
+  },
+  "t0": 0,
+  "t1": 1.8,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "by_smite",
+  "id": "holy/smite",
+  "opts": {
+   "palette": "PAL.blood",
+   "stone": "#3a2a30"
+  },
+  "t0": 0.45,
+  "t1": 1.5,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "by_blade",
+  "id": "nature/earth-spike",
+  "opts": {
+   "palette": [
+    "#14080c",
+    "#2a0e16",
+    "#481420",
+    "#6a1c2a",
+    "#902a38",
+    "#c04a56",
+    "#e8889a",
+    "#fff0f2"
+   ],
+   "glow": [
+    "#3a0a14",
+    "#a01824",
+    "#ff3a5a",
+    "#ff9aa8",
+    "#fff0f2"
+   ]
+  },
+  "t0": 0.25,
+  "t1": 1.8,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "gr_shatter",
+  "id": "ice/ice-shatter",
+  "opts": {},
+  "t0": 0.65,
+  "t1": 1.6,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "vf_bleed",
+  "id": "nature/acid-splash",
+  "opts": {
+   "palette": "PAL.blood"
+  },
+  "t0": 0.25,
+  "t1": 1.4,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "st_slam",
+  "id": "impacts/ground-slam",
+  "opts": {
+   "palette": [
+    "#1c0e0a",
+    "#3a1e14",
+    "#6a3420",
+    "#a8501a",
+    "#e8893a",
+    "#ffc764",
+    "#fff0b4"
+   ],
+   "stone": "#4a5468"
+  },
+  "t0": 0,
+  "t1": 1.2,
+  "fps": 12
+ },
+ {
+  "im": "pfxb",
+  "name": "st_spike",
+  "id": "nature/earth-spike",
+  "opts": {
+   "palette": "PAL.metal",
+   "glow": [
+    "#4a1a0c",
+    "#a8401a",
+    "#ff8a2a",
+    "#ffd27a",
+    "#fff4d0"
+   ]
+  },
+  "t0": 0.25,
+  "t1": 1.8,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "st_claw",
+  "id": "melee/claw-swipe",
+  "opts": {},
+  "t0": 0,
+  "t1": 0.45,
+  "fps": 20
+ },
+ {
+  "im": "pfxb",
+  "name": "by_claw",
+  "id": "melee/claw-swipe",
+  "opts": {
+   "palette": "PAL.blood",
+   "sparks": [
+    "#ffe0e8",
+    "#ff9aa8",
+    "#ff3a5a",
+    "#a01824"
+   ]
+  },
+  "t0": 0,
+  "t1": 0.45,
+  "fps": 20
+ },
+ {
+  "im": "pfxb",
+  "name": "frw_spike",
+  "id": "nature/earth-spike",
+  "opts": {
+   "palette": [
+    "#0c1430",
+    "#162c5c",
+    "#1f4f94",
+    "#2f7fcc",
+    "#58b4ec",
+    "#9bdcff",
+    "#d8f4ff",
+    "#ffffff"
+   ],
+   "glow": [
+    "#3a0a14",
+    "#a01824",
+    "#ff3a5a",
+    "#ff9aa8",
+    "#fff0f2"
+   ]
+  },
+  "t0": 0.25,
+  "t1": 1.6,
+  "fps": 10
+ },
+ {
+  "im": "pfxb",
+  "name": "mk_slash",
+  "id": "melee/sword-slash",
+  "opts": {
+   "palette": [
+    "#2a0406",
+    "#5c0a0e",
+    "#a01418",
+    "#e0281e",
+    "#ff6a4a",
+    "#ffc0b0",
+    "#ffffff"
+   ],
+   "radius": 58
+  },
+  "t0": 0.05,
+  "t1": 0.6,
+  "fps": 16
+ },
+ {
+  "im": "pfxb",
+  "name": "mk_spin",
+  "id": "melee/spin-slash",
+  "opts": {
+   "palette": [
+    "#2a0406",
+    "#5c0a0e",
+    "#a01418",
+    "#e0281e",
+    "#ff6a4a",
+    "#ffc0b0",
+    "#ffffff"
+   ],
+   "sparks": [
+    "#ffd0c0",
+    "#ff8a6a",
+    "#ff3a2a",
+    "#8a1418"
+   ],
+   "radius": 70
+  },
+  "t0": 0.05,
+  "t1": 0.75,
+  "fps": 16
+ },
+ {
+  "im": "pfxb",
+  "name": "venom0",
+  "id": "explosions/plasma-explosion",
+  "opts": {
+   "palette": [
+    "#0d1a0c",
+    "#173a14",
+    "#265e18",
+    "#3f8a1e",
+    "#6cb82a",
+    "#a8e04a",
+    "#e0ff8a"
+   ],
+   "accent": [
+    "#0d1a0c",
+    "#265e18",
+    "#4fa02a",
+    "#7dff5a",
+    "#d8ffb0"
+   ]
+  },
+  "t0": 0,
+  "t1": 0.8,
+  "fps": 20
+ }
 ]
