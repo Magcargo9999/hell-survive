@@ -310,10 +310,11 @@
   .etclist { width: min(560px, 92vw); }
   .etcrow { display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; }
   #broPanel { width: min(980px, 96vw); margin: 0 auto 8px; text-align: left; font-size: 13px; }
-  #broPanel .broT { color: var(--gold); font-weight: 700; margin: 8px 0 4px; } #broPanel .broT small { color: var(--muted); font-weight: 400; margin-left: 6px; }
-  #broPanel .broG { display: flex; flex-direction: column; gap: 4px; }
-  #broPanel .broH { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } #broPanel .broH > span { width: 132px; color: #c9a0ff; font-size: 12px; flex: none; }
-  #broPanel button.sm { padding: 4px 9px; font-size: 12px; margin: 0; } #broPanel .broB i { font-style: normal; color: var(--muted); font-size: 10px; margin-left: 5px; }
+  #broPanel .broT, #dotList .broT { color: var(--gold); font-weight: 700; margin: 8px 0 4px; } #broPanel .broT small, #dotList .broT small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  #broPanel .broG, #dotList .broG { display: flex; flex-direction: column; gap: 4px; }
+  #broPanel .broH, #dotList .broH { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } #broPanel .broH > span, #dotList .broH > span { width: 132px; color: #c9a0ff; font-size: 12px; flex: none; }
+  #dotList { max-height: 62vh; overflow-y: auto; text-align: left; }   /* v10.82 기타 → 마왕 도트 확인 */
+  #broPanel button.sm, #dotList button.sm { padding: 4px 9px; font-size: 12px; margin: 0; } #dotList .broB i, #broPanel .broB i { font-style: normal; color: var(--muted); font-size: 10px; margin-left: 5px; }
   #broQ { display: flex; flex-wrap: wrap; gap: 4px; min-height: 26px; } #broPanel .broC { border-color: #ff9a3a; } #broPanel .broE { color: var(--muted); }
   #broPanel .broR, #broPanel .broO { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; align-items: center; }
   #broPanel select { background: #1a0e1e; color: #f0e0ff; border: 1px solid #5a3a6a; border-radius: 6px; padding: 3px 6px; font: inherit; }
@@ -674,9 +675,15 @@
     <div class="etcrow"><div><b>연습장</b><br><small>선택한 캐릭터로 조작·레벨업을 단계별로 연습한다 · 죽지 않고 영혼 조각은 없다</small></div><button class="sm" id="pracBtn">연습 시작</button></div>
     <div class="etcrow"><div><b>각성한 원숭이 마왕 — 마왕전 체험</b><br><small>선택한 캐릭터로 Lv.25까지 스킬 카드를 직접 고른 뒤 곧바로 마왕과 싸운다 · 층에 넣기 전 미리 보기 · 영혼 조각·보상은 없다</small></div><button class="sm" id="amkBtn">도전</button></div>
     <div class="etcrow"><div><b>타락천사 (새 도트) — 마왕전 체험</b><br><small>새 도트·새 패턴(창 비·심판의 원진·절망의 날개)과 후반층 난이도로 다시 만든 타락천사 · Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="an3Btn">도전</button></div>
+    <div class="etcrow"><div><b>마왕 도트 확인</b><br><small>마왕을 골라 바로 보스방에 들어가 새 도트를 본다 · 늑대 Lv.1 · 죽지 않는다 · Esc 목록으로 · K 마왕 체력 −20% · 나오면 진행 기록은 들어가기 전으로 되돌아간다</small></div><button class="sm" id="dotBtn">목록</button></div>
     <div class="etcrow"><div><b>종말의 쌍두천사 (새 마왕) — 마왕전 체험</b><br><small>움직이지 않는 거대 석상 · 극성 흡수 · 여섯 팔 가위질 · 피눈물 레이저 · 광륜 칼날 · 종말의 찬가 — 9지옥 지옥 성당에서 Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="twaBtn">도전</button></div>
   </div>
   <button id="etcClose" class="sm">닫기</button>
+</div>
+<div class="overlay" id="dotBox">
+  <h2>마왕 도트 확인</h2>
+  <div class="panel" id="dotList"></div>
+  <button id="dotClose" class="sm">닫기</button>
 </div>
 
 <script>
@@ -1256,7 +1263,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.81';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v10.82';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -10040,7 +10047,7 @@ function goalComplete() {
 }
 function die() {
   if (state === 'dead') return;
-  if (DOTC) { P.hp = P.max; P.stunT = 0; P.bindT = 0; return; }   // v10.76 도트 확인용: 안 죽는다
+  if (DOTC || dotLive) { P.hp = P.max; P.stunT = 0; P.bindT = 0; return; }   // v10.76 도트 확인용: 안 죽는다
   if (practice) { P.hp = P.max; P.inv = 1.5; P.stunT = 0; P.bindT = 0; floatNum(P.x, P.y - 90, '연습장: 안 죽는다', '#9bffc0'); return; }   // v9.41 연습장
   P.low10 = true; P.minHp = 0;   // v10.49 죽음 = 체력 10 이하 (부활해도 버서커 진화 조건 인정)
   if (P.rel.phoenix && !P.phxUsed) { phoenixRevive(); return; }   // 피닉스의 심장
@@ -13035,7 +13042,7 @@ function update(dt) {
     if (deadT > 1.7 && !overShown) showOver();
     return;
   }
-  gt += dt; if (rush) rushTick(dt); if (practice) practiceTick(); if (DOTC && P) { P.hp = P.max; P.need = 1e12; }   // v10.76 도트 확인용: 체력 무한 · 레벨업 창 안 뜸
+  gt += dt; if (rush) rushTick(dt); if (practice) practiceTick(); if ((DOTC || dotLive) && P) { P.hp = P.max; P.need = 1e12; }   // v10.76 도트 확인용: 체력 무한 · 레벨업 창 안 뜸
   if (P.lvl >= 15 && !P.miniDone && !arena && !trans && !chal && !practice) spawnMiniPick();   // v7.13: 미니 보스 선택   // Lv.15: 미니 보스 등장 (한 판에 한 번)
 
   // --- 이동 (WASD / 방향키, 8방향) ---
@@ -17144,7 +17151,7 @@ function drawChaser(c, x, y) {   // 심연 추격자: 검은 기운 속의 눈 (
 /* ============================================================
  * 6. 화면 전환 / 입력 / 시작
  * ============================================================ */
-function show(id, on) { document.getElementById(id).classList.toggle('show', on); }
+function show(id, on) { if (on && id === 'startBox' && dotLive) dotLiveEnd(); document.getElementById(id).classList.toggle('show', on); }
 const $ = id => document.getElementById(id);
 const joy = { on: false, id: null, ox: 0, oy: 0, x: 0, y: 0 };
 const isOpen = id => $(id).classList.contains('show');
@@ -20857,6 +20864,25 @@ function chMenu() {   // v6.20: 시작 화면의 챌린지 버튼 · 룬 · 보�
    캐릭터는 기본 캐릭터(늑대 Lv.1) · 체력 무한(die 무시 + 매 프레임 가득) · 레벨업 창 안 뜸 · Esc = 목록으로 · K = 마왕 체력 −20%(페이즈·사망 모션 보기)
    그림·배율·보스방 맵은 본 게임과 같은 코드 그대로 쓴다. 세이브는 따로(hellSurvivorDotCheck1). */
 const DOT_LIST = () => BR_ORDER.map(k => [k, BR_NAME[k], BOSS_FLOOR[k]]).concat([['an3', '타락천사 (새 도트 · 9지옥)', 40], ['fw', '타락한 혈랑왕 (숨은 마왕)', 9]]);
+/* v10.82 본 게임 기타 → 마왕 도트 확인: 들어갈 때 세이브를 통째로 떠 두고 저장을 막았다가, 나오면(시작 화면이 열리면) 그대로 되돌린다 */
+let dotLive = false, dotSnap = null;
+function dotListRender() {
+  const hells = {}; for (const q of DOT_LIST()) { const h = hellOf(q[2]); (hells[h] = hells[h] || []).push(q); }
+  const HN = ['1지옥 마왕성', '2지옥 버섯 동굴', '3지옥 악마 식물원', '4지옥 어인섬', '5지옥 팔한지옥', '6지옥 팔열지옥', '7지옥 업경의 심판정', '8지옥 타르타로스', '9지옥 판데모니움'];
+  let h = '<div class="broT">마왕을 누르면 바로 보스방으로 들어간다 <small>늑대 Lv.1 · 죽지 않는다 · Esc 목록으로 · K 마왕 체력 −20%</small></div><div class="broG">';
+  for (const k of Object.keys(hells).sort((a, b) => a - b)) h += `<div class="broH"><span>${HN[k] || (+k + 1) + '지옥'}</span>` + hells[k].map(q => `<button class="sm broB" data-b="${q[0]}">${q[1]}<i>${q[2] + 1}층</i></button>`).join('') + '</div>';
+  $('dotList').innerHTML = h + '</div>';
+  $('dotList').querySelectorAll('.broB').forEach(b => b.onclick = () => dotLiveGo(b.dataset.b));
+}
+function dotLiveGo(k) {
+  if (!dotLive) { dotSnap = JSON.stringify(SAVE); saveLock = true; dotLive = true; }
+  show('dotBox', false); show('etcBox', false); dotGo(k);
+}
+function dotLiveEnd() {
+  dotLive = false; dotHud(false);
+  if (dotSnap) { try { SAVE = JSON.parse(dotSnap); } catch (e) { /* 무시 */ } dotSnap = null; }
+  saveLock = false; try { buildCards(); } catch (e) { /* 무시 */ }
+}
 function dotRender() {
   for (const id of ['diffRow', 'hellRow', 'diffDesc', 'menuRow', 'achBtn', 'chInfo', 'charCards', 'startBtn', 'hint', 'shardTxt']) { const el = $(id); if (el) el.style.display = 'none'; }
   const h1 = document.querySelector('#startBox h1'); if (h1) h1.textContent = '도트 확인 — 마왕전';
@@ -20887,9 +20913,10 @@ function dotMenu() {
   for (const id of ['overBox', 'levelBox', 'pauseBox', 'evoBox', 'routeBox']) { if ($(id)) show(id, false); }
   dotHud(false); show('startBox', true); state = 'menu'; reset('wolf'); buildCards();
 }
-if (DOTC) window.addEventListener('keydown', e => {
+window.addEventListener('keydown', e => {
+  if (!DOTC && !dotLive) return;
   if (isOpen('startBox')) return;
-  if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); dotMenu(); }
+  if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (dotLive) { dotMenu(); show('dotBox', true); } else dotMenu(); }
   else if (e.code === 'KeyK' && boss && boss.hp > 0) { e.stopImmediatePropagation(); hurtEnemy(boss, boss.max * 0.2); }
 }, true);
 /* v10.27 보스 러시 전용 빌드 — 시작 화면: 캐릭터(전부 열림) + 마왕 큐 + 난이도·맵 기믹·시작 레벨·라운드 사이 증강 */
@@ -21719,6 +21746,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.82', '기타에 마왕 도트 확인 추가 — 마왕을 골라 바로 보스방에서 새 도트를 본다 · 파리지옥 마왕 새 도트'],
   ['v10.81', '원숭이 마왕 새 도트 · 이독버섯 마왕 새 도트 · 원숭이 연타·꼬리 회전에 붉은 궤적 이펙트 · 독액 달팽이(0진화) 기본 공격 피격 이펙트를 초록으로'],
   ['v10.80', '마왕 작은 이펙트 22종을 pixelfx로 새로 그림: 스켈레톤 내려찍기·뼈 가시·영혼 불기둥 · 원숭이 착지 · 낙석·마력 폭발 · 마안 촉수 · 이독버섯 가스·핵심 포자 · 해군 제독 함포·포탄 · 어인왕 물기둥 · 불구렁이 돌출·용암 기둥 · 반업수 응시 고리·재현 칼날·할퀴기 · 강철이 강타·가시·할퀴기 · 파리지옥 포자 · 온실주 유리 씨앗 · 서리혈랑 혈빙 가시'],
   ['v10.79', '마왕전 시작 안내를 꼭 필요한 새 규칙 한 줄로 줄임 · 패턴 안내 배너도 짧게'],
@@ -21996,10 +22024,12 @@ $('diffPlus').addEventListener('click', () => {
 $('soulBtn').addEventListener('click', () => hubOpen('soul', shopKind));   // v9.41 영혼 상점
 $('colBtn').addEventListener('click', () => hubOpen('col', colLast));   // v9.41 수집 (보스 심장 · 도감 · 스킨 가챠)
 $('etcBtn').addEventListener('click', () => show('etcBox', true));
+$('dotBtn').addEventListener('click', () => { show('etcBox', false); dotListRender(); show('dotBox', true); });   // v10.82
+$('dotClose').addEventListener('click', () => show('dotBox', false));
 $('etcClose').addEventListener('click', () => show('etcBox', false));
 $('routeClose').addEventListener('click', () => show('routeBox', false));
 $('pracBtn').addEventListener('click', () => { show('etcBox', false); startPractice(selChar); });
-if (REL) { ['cpIn', 'amkBtn', 'twaBtn', 'an3Btn'].forEach(id => { const e = $(id), r = e && e.closest('.setrow, .etcrow'); if (r) r.style.display = 'none'; }); $('patchBtn').style.display = 'none'; const m = $('cpMsg'); if (m) m.style.display = 'none'; }   // v10.66 출시 빌드: 개발 흔적 숨김
+if (REL) { ['cpIn', 'amkBtn', 'twaBtn', 'an3Btn', 'dotBtn'].forEach(id => { const e = $(id), r = e && e.closest('.setrow, .etcrow'); if (r) r.style.display = 'none'; }); $('patchBtn').style.display = 'none'; const m = $('cpMsg'); if (m) m.style.display = 'none'; }   // v10.66 출시 빌드: 개발 흔적 숨김
 $('amkBtn').addEventListener('click', () => { if (!SAVE.chars[selChar]) { $('hint').textContent = '가진 캐릭터를 먼저 골라라'; show('etcBox', false); return; } show('etcBox', false); startAmkTrial(selChar); });   // v10.46
 $('twaBtn').addEventListener('click', () => { if (!SAVE.chars[selChar]) { $('hint').textContent = '가진 캐릭터를 먼저 골라라'; show('etcBox', false); return; } show('etcBox', false); startBossTrial('twa', selChar); });   // v10.61
 $('an3Btn').addEventListener('click', () => { if (!SAVE.chars[selChar]) { $('hint').textContent = '가진 캐릭터를 먼저 골라라'; show('etcBox', false); return; } show('etcBox', false); startBossTrial('an3', selChar); });   // v10.57
@@ -22055,7 +22085,8 @@ window.addEventListener('keydown', e => {
   else if ((e.code === 'Enter' || e.code === 'Space') && isOpen('chBox')) enterChallenge();
   else if (e.code === 'Escape' && isOpen('routeBox')) show('routeBox', false);
   else if (e.code === 'Escape' && isOpen('etcBox')) show('etcBox', false);
-  else if (isOpen('setBox') || isOpen('shopBox') || isOpen('dexBox') || isOpen('gachaBox') || isOpen('heartBox') || isOpen('achBox') || isOpen('chBox') || isOpen('routeBox') || isOpen('etcBox')) return;
+  else if (e.code === 'Escape' && isOpen('dotBox')) show('dotBox', false);
+  else if (isOpen('setBox') || isOpen('shopBox') || isOpen('dexBox') || isOpen('gachaBox') || isOpen('heartBox') || isOpen('achBox') || isOpen('chBox') || isOpen('routeBox') || isOpen('etcBox') || isOpen('dotBox')) return;
   else if (state === 'menu' && (e.code === 'Enter' || e.code === 'Space')) { amkMode = false; chMode = false; rushMode = BRO; startGame(selChar); }
   else if (state === 'menu' && e.code === 'Digit1') selectChar('wolf');
   else if (state === 'menu' && e.code === 'Digit2') selectChar('snail');
