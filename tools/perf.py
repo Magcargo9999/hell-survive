@@ -18,6 +18,9 @@ SCENES = {
     'ghost0': "()=>{const G=__G;G.SAVE.chars.ghost=true;G.startGame('ghost');window.__rt=0;__lv(8);G.setT(560);for(let i=0;i<260;i++)G.spawnEnemy();}",   # v9.72 구슬 유령 0진화 (기준)
     'ghost1': "()=>{const G=__G;G.SAVE.chars.ghost=true;G.startGame('ghost');window.__rt=0;__lv(12);G.setT(560);for(let i=0;i<260;i++)G.spawnEnemy();}",   # 연보라 총령 1진화
     'ghost2': "()=>{const G=__G;G.SAVE.chars.ghost=true;G.startGame('ghost');window.__rt=0;__lv(22);G.setT(560);for(let i=0;i<260;i++)G.spawnEnemy();}",   # 수호령의 총령 최종
+    'lil': "async()=>{__G.dotGo('lil');for(let i=0;i<300&&!(__G.boss&&__G.boss.bk==='lil'&&__G.state==='play');i++)await new Promise(r=>setTimeout(r,100));}",   # v10.86 릴세르카 1페이즈
+    'lil2': "async()=>{__G.dotGo('lil');for(let i=0;i<300&&!(__G.boss&&__G.boss.bk==='lil'&&__G.state==='play');i++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,2500));__G.boss.hp=__G.boss.max*0.24;}",   # 무도회(25%)
+    'bear': "async()=>{__G.dotGo('bear');for(let i=0;i<300&&!(__G.boss&&__G.boss.bk==='bear'&&__G.state==='play');i++)await new Promise(r=>setTimeout(r,100));}",
     'chal': "()=>{const G=__G;G.SAVE.ch.open=true;G.setChMode(true);G.startGame('octo');__lv(20);G.setT(900);for(let i=0;i<220;i++)G.spawnEnemy();}",
 }
 HOOK = """()=>{window.__ft=[];let l=performance.now();const f=t=>{window.__ft.push(t-l);l=t;requestAnimationFrame(f)};requestAnimationFrame(f);

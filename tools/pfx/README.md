@@ -21,3 +21,11 @@ cd ~/ext/hsfx && node export.mjs specs_boss.json /root/ext/hsfx/rawb && python3 
 ```
 export.mjs 인자: 사양 파일 · 내보낼 폴더(기본 raw) / pack.py 인자: 출력 폴더 · 읽을 폴더 · 시트 이름 · 폭.
 `pfx()` 옵션: `ang`(돌리기, 할퀴기 방향) · `dl`(늦게 시작, 초). 확인 스크린샷 `tools/tests/pfxb1080.py`(도트 확인 빌드 필요).
+
+## 릴세르카 바닥 마법진 (v10.86)
+`pfxl.webp`(폭 4096). 그림은 `hs/_lilcircle.js` + `hs/lil-zone.js`·`lil-ball.js`·`lil-spot.js`(위처럼 pixelfx `src/fx/hs/`에 복사).
+```bash
+cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lil.json /root/ext/hsfx/rawl && python3 pack.py <저장소>/src/assets/pfx /root/ext/hsfx/rawl pfxl 4096
+python3 <저장소>/tools/pfx/outline.py <저장소>/src/assets/pfx/pfxl.webp 0.7   # 밝은 얼음 바닥 위에서 보이게 1px 테두리
+```
+그다음 `pfxl.json`을 템플릿 `const PXLL = …;` 한 줄에.

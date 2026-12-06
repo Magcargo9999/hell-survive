@@ -169,7 +169,7 @@ ASSETS = {
     '__CHBTN__': 'ui/chbtn.png',
     '__CHBTNR__': 'ui/chbtnr.png',
     '__TITLE__': 'title/title.webp',
-    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
+    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
 }
 def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
@@ -178,7 +178,7 @@ DEMO_URL = 'https://preytodemonlord.org/'   # 데모 주소(og:url · og:image).
 DEMO_MIN = '--demo-min' in sys.argv   # 인라인 스크립트를 terser로 압축 (검증을 모두 통과할 때만 기본값으로 쓴다 — 지금은 선택)
 if DEMO: sys.argv += ['--split', '--release']
 SPLIT = '--split' in sys.argv; DOTC = '--dotcheck' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
-DEMO_DROP = set('''GFLOOR GPROPS GMAP GMOB GNM SFLOOR SPROPS SMOB SMAP IFLOOR IPROPS IMOB FMOB FFLOOR FPROPS DMOB DFLOOR DPROPS FMAP DMAP IMAP
+DEMO_DROP = set('''PFXL GFLOOR GPROPS GMAP GMOB GNM SFLOOR SPROPS SMOB SMAP IFLOOR IPROPS IMOB FMOB FFLOOR FPROPS DMOB DFLOOR DPROPS FMAP DMAP IMAP
   TMOB TTN HNT PFLOOR PPROPS PMAP TMAP TMAP2 TFLOOR TPROPSI BYU DOK DOKFX KNG VFT QN ADM ZOM IMP CVT SNK TIG TIGFX WHL WHLFX RUD RUDFX FRW LAD
   BEAR BEARFX LIL LILFX STL TWA TWAFX AMK AMKFX AN3 AN3FX GRN HDOK'''.split()) if DEMO and '--demo-all' not in sys.argv else set()
 BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
