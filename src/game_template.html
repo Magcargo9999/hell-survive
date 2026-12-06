@@ -1263,7 +1263,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.84';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v10.85';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -21755,6 +21755,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.85', '새 도트: 영벌의 화염죄수 · 타락한 어인왕 · 릴세르카(본체·얼음 마법) · 거대 버섯마귀 · 스켈레톤 마왕·소환 해골병'],
   ['v10.84', '출구 전환 중 새 판을 시작하면 오류가 나던 버그 수정 · 각성한 원숭이·사냥꾼 함정·히든 마물·미니 보스 배너를 이름 위주로 축소 · 마하칼 루드라 새 도트'],
   ['v10.83', '마왕 도트 확인: 마왕 그림을 다 받은 뒤 들어간다(처음 몇 초 옛 그림이 보이던 것) · 해군 제독·심해의 시체고래 새 도트'],
   ['v10.82', '기타에 마왕 도트 확인 추가 — 마왕을 골라 바로 보스방에서 새 도트를 본다 · 파리지옥 마왕 새 도트'],
