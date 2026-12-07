@@ -29,3 +29,10 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lil.json /root/ext/
 python3 <저장소>/tools/pfx/outline.py <저장소>/src/assets/pfx/pfxl.webp 0.7   # 밝은 얼음 바닥 위에서 보이게 1px 테두리
 ```
 그다음 `pfxl.json`을 템플릿 `const PXLL = …;` 한 줄에.
+
+## 스킬 카드 이펙트 (v10.88)
+`pfxc.webp`(폭 2048). 그림은 `hs/k-*.js`(위처럼 pixelfx `src/fx/hs/`에 복사).
+```bash
+cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_card.json /tmp/rawk && NOFADE=1 python3 pack.py <저장소>/src/assets/pfx /tmp/rawk pfxc 2048
+```
+그다음 `pfxc.json`을 템플릿 `const PXLC = …;` 한 줄에. `NOFADE=1` = 칼날·구슬처럼 모양이 칸 끝까지 닿는 그림은 가장자리를 흐리지 않는다.

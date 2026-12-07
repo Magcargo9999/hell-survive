@@ -1,4 +1,4 @@
-import json, numpy as np, sys
+import json, numpy as np, sys, os
 from PIL import Image
 RAW=sys.argv[2] if len(sys.argv)>2 else '/root/ext/hsfx/raw'; NAME=sys.argv[3] if len(sys.argv)>3 else 'pfx'; W=int(sys.argv[4]) if len(sys.argv)>4 else 2048
 M=json.load(open(RAW+'/meta.json'))
@@ -8,7 +8,7 @@ for m in M:
     a=a.copy().astype(np.float32)
     h,w=m['h'],m['w']; E=max(6,int(min(w,h)*0.12))
     fx=np.clip(np.minimum(np.arange(w),w-1-np.arange(w))/E,0,1); fy=np.clip(np.minimum(np.arange(h),h-1-np.arange(h))/E,0,1)
-    a[...,3]*=np.minimum.outer(fy,fx)[None]   # 칸 가장자리에서 빛이 네모로 잘리지 않게
+    if not os.environ.get('NOFADE'): a[...,3]*=np.minimum.outer(fy,fx)[None]   # 칸 가장자리에서 빛이 네모로 잘리지 않게 (NOFADE=1이면 안 함 — 모양이 칸 끝까지 닿는 칼날·구슬 등)
     a=a.astype(np.uint8); a[a[...,3]<10]=0
     fr=[]
     for i in range(m['n']):

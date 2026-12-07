@@ -1,0 +1,56 @@
+[
+{
+"im": "pfxc",
+"name": "kblade",
+"id": "hs/k-blade",
+"fps": 32,
+"margin": 4
+},
+{
+"im": "pfxc",
+"name": "korb",
+"id": "hs/k-orb",
+"fps": 15,
+"margin": 4
+},
+{
+"im": "pfxc",
+"name": "kaura",
+"id": "hs/k-aura",
+"fps": 10,
+"margin": 6
+},
+{
+"im": "pfxc",
+"name": "knova",
+"id": "hs/k-nova",
+"fps": 24,
+"margin": 6
+},
+{
+"im": "pfxc",
+"name": "kice",
+"id": "hs/k-ice",
+"fps": 8,
+"margin": 4
+},
+{
+"im": "pfxc",
+"name": "kbone",
+"id": "hs/k-bone",
+"fps": 10,
+"margin": 2
+},
+{
+"im": "pfxc",
+"name": "kbolt",
+"id": "lightning/lightning-strike",
+"fps": 20,
+"margin": 8,
+"t0": 0.76,
+"t1": 1.9,
+"opts": {
+"palette": "PAL.holy"
+}
+}
+]
