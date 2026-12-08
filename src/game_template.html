@@ -1263,7 +1263,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.90';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v10.91';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -20915,7 +20915,7 @@ function chMenu() {   // v6.20: 시작 화면의 챌린지 버튼 · 룬 · 보�
 /* v10.76 도트 확인용 빌드 (--dotcheck): 시작 화면 = 마왕 목록. 누르면 곧바로 그 마왕이 처음 나오는 층의 보스방으로 들어간다.
    캐릭터는 기본 캐릭터(늑대 Lv.1) · 체력 무한(die 무시 + 매 프레임 가득) · 레벨업 창 안 뜸 · Esc = 목록으로 · K = 마왕 체력 −20%(페이즈·사망 모션 보기)
    그림·배율·보스방 맵은 본 게임과 같은 코드 그대로 쓴다. 세이브는 따로(hellSurvivorDotCheck1). */
-const DOT_LIST = () => BR_ORDER.map(k => [k, BR_NAME[k], BOSS_FLOOR[k]]).concat([['an3', '타락천사 (새 도트 · 9지옥)', 42], ['fw', '타락한 혈랑왕 (숨은 마왕)', 9]]);
+const DOT_LIST = () => BR_ORDER.map(k => k === 'angel' ? ['an3', '타락천사', 42] : [k, BR_NAME[k], BOSS_FLOOR[k]]).concat([['fw', '타락한 혈랑왕 (숨은 마왕)', 9]]).sort((x, y) => x[2] - y[2]);   // v10.91 본 게임 층 배치 그대로(지옥마다 마왕 셋) — 타락천사는 지하 43층 새 버전만, 층 순서로
 /* v10.82 본 게임 기타 → 마왕 도트 확인: 들어갈 때 세이브를 통째로 떠 두고 저장을 막았다가, 나오면(시작 화면이 열리면) 그대로 되돌린다 */
 let dotLive = false, dotSnap = null;
 function dotListRender() {
@@ -21805,6 +21805,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v10.91', '마왕 도트 확인 목록을 새 층 배치대로 — 스켈레톤 5층 · 종말의 쌍두천사 41층 · 타락천사(새 버전) 43층, 층 순서로 정렬'],
   ['v10.90', '지옥마다 마왕 셋 — 스켈레톤 마왕은 지하 5층(1지옥 최종), 타락천사는 지하 43층 새 버전으로, 종말의 쌍두천사는 지하 41층부터 · 지옥늑대·혈랑·쌍두 늑대·독액 달팽이·맹독 달팽이·폭탄 달팽이·물의 도마뱀 전사 고해상도 도트'],
   ['v10.89', '공허의 마해룡 포식자의 파도 새 모션 — 마해룡이 물살을 두르고 물의 아가리를 벌리며 돌진, 맞은 적을 물고 끝에서 물기둥이 터진다 · 시작 화면 아래 챌린지·보스 러시 설명 줄 삭제'],
   ['v10.88', '스킬 카드 이펙트를 선명한 도트로 새로 그림 — 회전 칼날 · 지옥불 구슬 · 불길 오라 · 지옥 낙뢰 · 충격파 · 수호의 방어막 · 빙결 얼음 · 뼈 투사체'],
