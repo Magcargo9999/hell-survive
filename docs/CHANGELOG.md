@@ -68,6 +68,14 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 - 신규 미니 보스 부패한 성상(타락천사 판): 원숭이 전사 대신 나온다. 패턴 3종 — 석상 베기 · 석상 파편 폭발(원 → 폭발 + 파편 6개 사방) · 부패한 성역(룬 원 3번 연속, 원은 그 순간 내 자리). 체력 미니×1.1 · 40% 분노(빠름 + 파편 8 · 성역 4). 다른 미니 보스 패턴을 복사하지 않음. 도감 항목 추가. 예외 미니 보스(말 2종·절단안의 짐승)와 히든 마물은 그대로.
 - CLAUDE.md 규칙 14: 미니 보스 자가복제 금지.
 
+## v10.96
+- 캐릭터별 기본 공격·스킬 소리(사용자 지시 — 과하지 않게 각자 개성): 레시피 `tools/audio/char_bank.py`(boss_bank.B에 더해 sfxb.ogg에 같이 묶임, 345키).
+- 맞는 소리 `pHitV()`(hurtEnemy의 `sfx('hit', pHitV())`): 출처가 기본 공격(`basic`·`g:*`·`twTip`·`twChain`·`fishAura`·출처 없음)일 때만 캐릭터·루트별 키 pc.claw·slime·venom·lava·bomb·arrow·bonearrow·fire·dream·wind·blade·shield·chain·orb·sabre·ink·bullet·water, 스킬·카드·장판 피해는 공용 'hit'. 역할 'tick'(-25)로 예전 타격음보다 조금 작다.
+- 쏘는 소리: 총성 `pc.gunshotf`(gunShot) · 활시위 `pc.arrowf`(arrowShot) · 구슬 발사 `pc.boltf`(ghostSpray) · 마력탄 `pc.inkf`(octoBolt) · 바람 칼날 `pc.windf`(airSlash) · 재장전 `pc.reload`. `sfx('', 키)` = 기본 소리 없이 이 소리만.
+- 스킬: `castSkill`이 `sfx('skill', 'sk.' + P.skill)` (30개 전부, 구르기는 gunRoll이 `sk.roll`) + 하위 소리(폭탄 투척·폭발 · 큰 화살·대궁·신성화살 발사 · 일제 사격 · 사슬 휘두르기 적중 · 천공 강하 · 천안 난무 · 브레스 불길 · 서리 도탄 · 수호령 폭발).
+- 원본 추가: Kenney Impact(나무·금속·판·유리 가벼운 타격) · Kenney RPG(metalClick·knifeSlice·creak·cloth) · rubberduck 100 CC0 SFX shot_02(총성). 활시위는 `twang()` 합성.
+- 미리 듣기 `build/sfx/효과음 미리듣기 v.10.96.html`(맨 아래 캐릭터 구역). 테스트 `tools/tests/sfx1096.py`(진화 경로 17개로 소리 키 집계, `PYTHONPATH=tools`).
+
 ## v10.95
 - 마왕별 효과음(사용자 지시 — 모든 마왕이 같은 소리, 스켈레톤 검기 '띵'이 허접): `sfx(기본 키, '마왕.패턴')` 두 번째 인자 = 마왕 소리 키(`SFXB`). 묶음이 아직 안 받아졌으면 기본 키 소리.
 - 소리 묶음 `src/assets/sfx/sfxb.ogg`(약 2MB · 277키 · 따로 불러옴 `sfxBufB`) — `tools/audio/boss_bank.py`(마왕별 소리 레시피: 원본 겹치기 + 합성) · `tools/audio/sfxlib.py`(자르기·속도·필터·잔향 + 칼바람·칼날 쉭·종·싱잉볼·합창·고래 울음·불티·얼음 반짝임 등 합성) → `tools/audio/sfx_build.py`가 sfx.ogg와 함께 만든다. 크기는 역할별(`ROLE_DB` 첫 0.6초 RMS · `ROLE_MAX` 최대 길이)로 맞춤.

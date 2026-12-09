@@ -8,8 +8,19 @@ BOSS = {'skel': '스켈레톤 마왕', 'bone': '해골 전사 (스켈레톤 판 
         'tox': '이독버섯 마왕', 'adm': '썩어버린 해군 제독', 'kg': '타락한 어인왕', 'bear': '팔한지옥의 백곰 마왕', 'rud': '마하칼 루드라',
         'cv': '영벌의 화염죄수', 'sn': '불구렁이', 'tg': '지옥의 화염 호랑이', 'lil': '대공작 릴세르카', 'vf': '파리지옥 마왕', 'qn': '타락한 원예의 여왕',
         'grn': '영원의 온실주 (챌린지)', 'ab': '심연의 촉수마왕 (챌린지)', 'tri': '무한의 삼위일체 (챌린지)', 'whl': '심해의 시체고래', 'dok': '검 도깨비 마왕',
-        'byu': '업경의 심판수 반업수', 'stl': '철식 강철이', 'ttn': '타르타로스의 티탄', 'twa': '종말의 쌍두천사', 'slm': '분열체 슬라임 왕', 'hnt': '암전의 사냥꾼'}
+        'byu': '업경의 심판수 반업수', 'stl': '철식 강철이', 'ttn': '타르타로스의 티탄', 'twa': '종말의 쌍두천사', 'slm': '분열체 슬라임 왕', 'hnt': '암전의 사냥꾼', 'pc': '캐릭터 기본 공격 (v10.96)', 'sk': '캐릭터 스킬 (v10.96)'}
 LB = {
+ 'pc.claw': '지옥늑대 — 발톱 적중', 'pc.slime': '달팽이 — 점액 적중', 'pc.venom': '맹독 달팽이 — 독 적중', 'pc.lava': '용암 달팽이 — 용암 적중', 'pc.bomb': '폭탄 달팽이 — 폭탄 적중',
+ 'pc.arrow': '지옥엘프 궁수 — 화살 적중', 'pc.bonearrow': '해골 궁수 — 뼈 화살 적중', 'pc.fire': '키메라 — 불 물기 적중', 'pc.dream': '몽환 키메라 — 적중', 'pc.wind': '바람 키메라 — 적중',
+ 'pc.blade': '리자드 — 칼 적중', 'pc.shield': '수호의 리자드 — 방패 적중', 'pc.chain': '사슬 악마 — 사슬 적중', 'pc.orb': '구슬 유령 — 구슬 적중', 'pc.sabre': '유령 기사 — 사브르 적중',
+ 'pc.ink': '문어 마법사 — 마력탄 적중', 'pc.bullet': '악마 총잡이 — 총알 적중', 'pc.water': '마계 물고기 — 물 적중',
+ 'pc.gunshotf': '악마 총잡이 — 총성', 'pc.arrowf': '궁수 — 활시위', 'pc.boltf': '구슬 유령 — 구슬 발사', 'pc.inkf': '문어 마법사 — 마력탄 발사', 'pc.windf': '바람 키메라 — 바람 칼날', 'pc.reload': '악마 총잡이 — 재장전',
+ 'sk.howl': '지옥의 울부짖음', 'sk.cerb': '삼두 연쇄 물기', 'sk.drain': '피의 갈취', 'sk.bloodrain': '신성한 피의 비', 'sk.bsigil': '혈왕의 진', 'sk.blast': '독 자국 폭파', 'sk.lavaburst': '용암 대분출',
+ 'sk.megabomb': '강화된 폭탄 투척 (시전)', 'sk.bombthrow': '폭탄 날아감', 'sk.bombboom': '폭탄 폭발', 'sk.bigarrow': '혼신의 큰 화살 (당기기)', 'sk.bigarrowf': '혼신의 큰 화살 (발사)',
+ 'sk.darkarrow': '칠흑의 대궁 (당기기)', 'sk.darkarrowf': '칠흑의 대궁 (발사)', 'sk.backdash': '후방 도약 사격', 'sk.volley': '후방 도약 일제 사격', 'sk.bombshot': '폭발 화살', 'sk.holyshot': '신성화살 (모으기)', 'sk.holyf': '신성화살 (발사)',
+ 'sk.breath': '화염 브레스', 'sk.breathf': '화염 브레스 불길', 'sk.dive': '천공 강하 (날아오름)', 'sk.divef': '천공 강하 (내리꽂기)', 'sk.diveland': '천공 강하 (착지)', 'sk.rush': '천안 난무', 'sk.rushf': '천안 난무 (한 번)',
+ 'sk.laser': '지옥 광선', 'sk.zone': '업화의 장판', 'sk.meteor': '운석 낙하', 'sk.rage': '광란', 'sk.tide': '물의 주술', 'sk.shell': '반격의 갑주', 'sk.whip': '사슬 휘두르기', 'sk.whiphit': '사슬 휘두르기 적중', 'sk.whipboom': '사슬 휘두르기 마무리',
+ 'sk.gcharge': '차지 샷', 'sk.gsummon': '수호령 소환', 'sk.palpop': '수호령 폭발', 'sk.lhead': '잃어버린 머리 소환', 'sk.ele': '코끼리 돌진', 'sk.otent': '문어의 심연', 'sk.roll': '구르기', 'sk.cryo': '서리 도탄', 'sk.vwave': '포식자의 파도',
  'skel.wave': '검기 날리기 (연속 베기 마무리)', 'skel.slash': '대검 베기', 'skel.lift': '대검 들어 올리기 (내려찍기 예고)', 'skel.slam': '내려찍기 착지', 'skel.plant': '대검 꽂기 (망자의 가시)',
  'skel.spike': '가시·영혼 불기둥 터짐', 'skel.roar': '결계·분노 포효', 'skel.dash': '망령 돌진', 'skel.spire': '해골 첨탑 부서짐', 'skel.heal': '체력 회복', 'skel.rattle': '해골 전사 등장',
  'bone.slash': '해골 검사 베기', 'bone.thrust': '해골 창병 찌르기',
@@ -50,7 +61,7 @@ LB = {
  'slm.land': '점액 도약 착지', 'slm.spit': '젤리 사출', 'slm.hop': '총총 뛰기', 'slm.split': '분열 포효', 'slm.splat': '분열', 'slm.call': '합체 신호', 'slm.stun': '합체 실패 경직', 'slm.merge': '합체', 'slm.pop': '몸 하나 쓰러짐',
  'hnt.lamp': '등불 켜짐', 'hnt.tele': '매복 예고', 'hnt.chain': '사슬 낫', 'hnt.douse': '소등 습격', 'hnt.black': '암전 (페이즈)', 'hnt.dark': '순간이동 베기 시작', 'hnt.slash': '베기', 'hnt.snare': '올가미에 걸림', 'hnt.sickle': '사슬 낫 적중',
 }
-OLDV = {'hit': 0.5, 'hurt': 0.75, 'shoot': 0.45, 'boom': 0.55, 'skill': 0.45, 'zap': 0.4, 'item': 0.4, 'chest': 0.6, 'snap': 0.55, 'chain': 0.5, 'draw': 0.5, 'orb': 0.28, 'evolve': 0.55, 'levelup': 0.5}
+OLDV = {'hit': 0.5, 'hurt': 0.75, 'shoot': 0.45, 'boom': 0.55, 'skill': 0.45, 'zap': 0.4, 'item': 0.4, 'chest': 0.6, 'snap': 0.55, 'chain': 0.5, 'draw': 0.5, 'orb': 0.28, 'evolve': 0.55, 'levelup': 0.5, 'roll': 0.5}
 
 
 def main():
@@ -65,14 +76,14 @@ def main():
         if g != cur:
             if cur: rows.append('</table>')
             rows.append(f'<h2>{BOSS.get(g, g)}</h2><table>'); cur = g
-        o = old.get(k, ''); ob = f'<button class="o" onclick="playOld(\'{o}\')">예전</button>' if o in OLDV else ''
+        o = old.get(k, 'hit' if k.startswith('pc.') else 'skill' if k.startswith('sk.') else ''); ob = f'<button class="o" onclick="playOld(\'{o}\')">예전</button>' if o in OLDV else ''
         rows.append(f'<tr><td>{LB.get(k, k)}</td><td><button onclick="play(\'{k}\')">새 소리</button> {ob}</td><td class="k">{k}</td></tr>')
     rows.append('</table>')
-    html = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>마왕 효과음 미리 듣기 v{VER}</title>
+    html = f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>효과음 미리 듣기 v{VER}</title>
 <style>body{{background:#140a10;color:#f0e4d0;font:15px 'Malgun Gothic',sans-serif;max-width:820px;margin:24px auto;padding:0 16px}}h1{{font-size:22px;color:#ffd27a}}h2{{font-size:17px;color:#ffb27a;margin:22px 0 6px;border-bottom:1px solid #4a2a2a;padding-bottom:4px}}
 table{{width:100%;border-collapse:collapse}}td{{padding:3px 6px;border-bottom:1px solid #2a1a1a}}td.k{{color:#7a6a60;font:12px monospace;text-align:right}}button{{background:#5a1a1a;color:#ffe0c0;border:1px solid #a04a3a;border-radius:4px;padding:3px 12px;cursor:pointer;font:inherit}}
 button.o{{background:#2a2a30;border-color:#5a5a6a;color:#c8c8d8}}button:hover{{filter:brightness(1.3)}}#all{{margin:6px 0}}</style></head><body>
-<h1>마왕 효과음 미리 듣기 (v{VER})</h1><p><small>마왕마다 패턴 소리를 새로 만들었다. [새 소리]는 누를 때마다 음높이가 조금 달라지고, 변형이 있으면 무작위로 바뀐다. [예전]은 지금까지 나던 공용 소리.<br>원숭이 마왕·각성한 원숭이 마왕은 바꾸지 않았다.</small></p>
+<h1>효과음 미리 듣기 (v{VER})</h1><p><small>마왕마다 패턴 소리를 새로 만들었다. [새 소리]는 누를 때마다 음높이가 조금 달라지고, 변형이 있으면 무작위로 바뀐다. [예전]은 지금까지 나던 공용 소리.<br>원숭이 마왕·각성한 원숭이 마왕은 바꾸지 않았다. 맨 아래에 캐릭터 기본 공격·스킬 소리(v10.96)가 있다.</small></p>
 <p><small>음량 <input type="range" min="0" max="1" step="0.05" value="0.6" oninput="G&&(G.gain.value=this.value)"></small></p>
 {''.join(rows)}
 <p><small>원본: OpenGameArt CC0 묶음(StarNinjas · rubberduck · AntumDeluge · qubodup · artisticdude 외) · Kenney — 모두 CC0. 종·싱잉볼·합창·검기 울림 등은 직접 합성.</small></p>
@@ -84,7 +95,7 @@ function pl(buf,c,vol){{const s=AC.createBufferSource(),g=AC.createGain();s.buff
 async function play(k){{await init();if(AC.state==='suspended')AC.resume();const L=SB[k];pl(BUF,L[(Math.random()*L.length)|0],0.6/0.6);}}
 async function playOld(k){{await init();const kk=k==='evolve'?'evolve2':k==='levelup'?'level':k;const L=SO[kk];if(!L)return;pl(OLD,L[(Math.random()*L.length)|0],(OV[k]||0.5)/0.6);}}
 </script></body></html>'''
-    dst = os.path.join(ROOT, 'build', 'sfx', f'마왕 효과음 미리듣기 v.{VER}.html')
+    dst = os.path.join(ROOT, 'build', 'sfx', f'효과음 미리듣기 v.{VER}.html')
     open(dst, 'w', encoding='utf-8').write(html); print(dst, os.path.getsize(dst) // 1024, 'KB', len(sfxb), '키')
 
 

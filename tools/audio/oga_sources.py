@@ -124,6 +124,15 @@ A = {
     'wings': (O + 'r9/large-wings-flap/wings_flap_large/wings_flap_large.ogg',), 'dflap': (O + 'r9/dragon-flap-0/dragonflap.wav', 0, 1.2),
     'heartS': (O + 'r11/heartbeat-sounds/heartbeat_slow_0.wav',),
     'weirdw': (O + 'r10/30-weird-cc0-sfx/30-cc0-weird-sfx/weird_09.ogg',), 'weird3': (X1 + 'weird_03.ogg',), 'weird5': (X1 + 'weird_05.ogg',),
+    # v10.96 캐릭터 기본 공격·스킬
+    'kwood1': (KI + 'impactWood_light_001.ogg',), 'kwood2': (KI + 'impactWood_light_003.ogg',), 'kplank': (KI + 'impactPlank_medium_001.ogg',),
+    'kmetl1': (KI + 'impactMetal_light_001.ogg',), 'kmetl2': (KI + 'impactMetal_light_003.ogg',), 'kplatl': (KI + 'impactPlate_light_001.ogg',),
+    'kplatm': (KI + 'impactPlate_medium_002.ogg',), 'ktin': (KI + 'impactTin_medium_001.ogg',), 'kglassl': (KI + 'impactGlass_light_001.ogg',),
+    'kgen1': (KI + 'impactGeneric_light_001.ogg',), 'kgen2': (KI + 'impactGeneric_light_003.ogg',), 'ksofth': (KI + 'impactSoft_heavy_001.ogg',),
+    'rshot1': (X1 + 'shot_01.ogg',), 'rshot2': (X1 + 'shot_02.ogg',), 'mclick': ('/tmp/kn/donation/RPG sounds (50 sounds)/metalClick.ogg',),
+    'mlatch': ('/tmp/kn/donation/RPG sounds (50 sounds)/metalLatch.ogg',), 'kslice': ('/tmp/kn/donation/RPG sounds (50 sounds)/knifeSlice.ogg',),
+    'kslice2': ('/tmp/kn/donation/RPG sounds (50 sounds)/knifeSlice2.ogg',), 'chop': ('/tmp/kn/donation/RPG sounds (50 sounds)/chop.ogg',),
+    'creak1': ('/tmp/kn/donation/RPG sounds (50 sounds)/creak1.ogg',), 'cloth2': ('/tmp/kn/donation/RPG sounds (50 sounds)/cloth2.ogg',),
     'timestop': (O + 'r10/time-slow/time_stop_0.mp3', 0, 3.0),
 }
 

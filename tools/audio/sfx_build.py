@@ -66,7 +66,7 @@ def main():
     open(os.path.join(ROOT, 'build', 'sfx', 'sfxs.json'), 'w').write(json.dumps(tbl, separators=(',', ':')))
     print(dst, os.path.getsize(dst) // 1024, 'KB', round(t, 1), '초', len(tbl), '키')
     # 2) v10.95 마왕별 소리 (tools/audio/boss_bank.py) → sfxb.ogg + build/sfx/sfxb.json (템플릿 SFXB) — 게임은 음량 0.6으로 튼다
-    import boss_bank
+    import boss_bank, char_bank   # char_bank가 boss_bank.B에 캐릭터 소리(pc.* · sk.*)를 더한다
     PLAY = 0.6
     out, tbl, t = [], {}, 0.0
     for k, (role, fs) in boss_bank.B.items():
