@@ -6,13 +6,19 @@
 from sfxlib import *
 
 ROLE_MAX = {'hit': 0.3, 'gun': 0.5, 'tick': 0.35, 'atk': 0.65, 'shot': 0.6, 'cast': 1.1, 'boom': 1.1, 'big': 1.5, 'roar': 2.0, 'long': 2.6}
-ROLE_DB = {'hit': -23, 'gun': -20, 'long': -16, 'tick': -25, 'atk': -21, 'shot': -23, 'cast': -21, 'boom': -17, 'big': -15, 'roar': -16}   # 첫 0.6초 RMS (기존 hit -23 · boom -18 · skill -22 와 맞춤)
+ROLE_DB = {'hit': -23, 'gun': -20, 'long': -17, 'tick': -25, 'atk': -21, 'shot': -23, 'cast': -21, 'boom': -18, 'big': -16.5, 'roar': -17}   # 첫 0.6초 RMS (기존 hit -23 · boom -18 · skill -22 와 맞춤)
 B = {}
 MAXD = {'rud.bell': 2.2, 'twa.bell': 1.4, 'adm.bell': 1.8, 'dok.gong': 1.8, 'byu.judge': 1.8, 'rud.silence': 1.6, 'whl.moan': 1.8}   # 울림이 긴 종소리는 더 길게
 
 
 def K(key, role, *fs):
     B[key] = (role, list(fs))
+
+
+def jaw(gain=1.0, at=0.0, rate=1.0):
+    """v10.98 무는 소리: 실제 씹는 녹음 대신 턱이 맞물리는 '탁' + 저음 + 짧은 점액 (덜 사실적으로)"""
+    return place(mix(sub(160 * rate, 55, 0.12, 0.6 * gain), S('mclose', rate=0.8 * rate, gain=0.45 * gain, lp=3000),
+                     S('wslime2', dur=0.12, gain=0.25 * gain, lp=2500, rate=rate)), at)
 
 
 def V(a, wet=0.2, dur=0.8, lp=5000):
@@ -60,7 +66,7 @@ K('eye.cast', 'cast', lambda: V(mix(S('magic4', rate=0.7, dur=1.0, gain=0.5), S(
 K('eye.roar', 'roar', lambda: V(mix(S('ghcry1', rate=0.6, gain=0.75), S('screech', dur=1.4, gain=0.3, rate=0.75), drone(46, 1.6, 0.3, lp=500)), 0.35, 1.2))
 
 # ================= 타락한 혈랑왕: 늑대 · 피 =================
-K('fw.bite', 'atk', lambda: mix(S('eat2', gain=0.6), S('wolfman', dur=0.35, gain=0.5, rate=0.85), S('wbreak3', dur=0.3, gain=0.35)))
+K('fw.bite', 'atk', lambda: mix(jaw(1.0), S('wolfman', dur=0.35, gain=0.5, rate=0.85)))
 K('fw.claw', 'atk', lambda: mix(whoosh(0.25, 400, 3000, 1.2, 0.4, 0.7), S('wbreak1', dur=0.35, gain=0.45, rate=1.2), S('mnstr9', dur=0.35, gain=0.3, rate=1.1)),
   lambda: mix(whoosh(0.25, 350, 2800, 1.2, 0.4, 0.7), S('wbreak3', dur=0.35, gain=0.45, rate=1.15), S('mnstr5', dur=0.35, gain=0.3, rate=1.1)))
 K('fw.spike', 'boom', lambda: mix(S('wbreak3', gain=0.65), S('splat', gain=0.5), sub(110, 45, 0.35, 0.55)))
@@ -109,7 +115,7 @@ K('tox.throw', 'shot', lambda: mix(S('spit1', rate=0.8, gain=0.7), S('wslime4', 
 K('tox.splat', 'boom', lambda: mix(S('splat', gain=0.7), S('wslime13', gain=0.5), hiss(0.7, 3500, 0.35, 0.05, fi=0.02)))
 K('tox.pop', 'atk', lambda: mix(S('squishpop', gain=0.7), hiss(0.35, 3500, 0.3, fi=0.01)))
 K('tox.gas', 'big', lambda: V(mix(burst(0.7, 1200, 200, 0.6), hiss(1.2, 1500, 0.55, fi=0.02, fo=0.6), S('wbreak1', gain=0.4), sub(80, 35, 0.6, 0.7)), 0.25, 1.0))
-K('tox.burp', 'cast', lambda: mix(S('burp', rate=0.65, gain=0.7), S('burble', gain=0.45, at=0.15)))
+K('tox.burp', 'cast', lambda: mix(S('burble', rate=0.6, gain=0.7), S('bubble3', rate=0.6, gain=0.4, at=0.1), sub(90, 45, 0.4, 0.4)))
 K('tox.roar', 'roar', lambda: V(mix(S('yucky4', rate=0.6, gain=0.8), S('burble', rate=0.6, gain=0.5, at=0.2), hiss(1.4, 2000, 0.3, 0.2, fi=0.3)), 0.3, 1.1))
 K('tox.dash', 'cast', lambda: mix(S('yucky6', rate=0.85, dur=0.7, gain=0.6), whoosh(0.55, 200, 1600, 1.0, 0.3, 0.6), S('wslime8', gain=0.35)))
 
@@ -121,9 +127,9 @@ K('adm.anchor', 'boom', lambda: mix(S('mslam', gain=0.7), S('splash3', gain=0.5)
 K('adm.bell', 'cast', lambda: V(mix(S('bellH0', rate=0.8, gain=0.6), S('ghmoan5', dur=1.0, gain=0.35, rate=0.9)), 0.4, 1.2))
 K('adm.cannon', 'boom', lambda: mix(S('cannonf', dur=1.2, gain=0.85), sub(70, 35, 0.5, 0.5)))
 K('adm.wood', 'atk', lambda: mix(S('rbrk2', gain=0.5), burst(0.25, 2500, 300, 0.4)))
-K('adm.call', 'cast', lambda: V(mix(S('bellH1', gain=0.55), S('bellH1', gain=0.4, at=0.35), S('undead2', dur=1.2, gain=0.35, rate=0.8)), 0.35, 1.2))
+K('adm.call', 'cast', lambda: V(mix(S('bellH1', gain=0.55), S('bellH1', gain=0.4, at=0.35), S('ghmoan5', dur=1.1, gain=0.35, rate=0.75)), 0.35, 1.2))
 K('adm.sweep', 'boom', lambda: mix(S('winch7', st=0.2, dur=0.7, gain=0.5), whoosh(0.6, 150, 1100, 0.8, 0.4, 0.6), S('splash5', gain=0.45, at=0.15)))
-K('adm.roar', 'roar', lambda: V(mix(S('zombey7', rate=0.7, gain=0.7), S('bellH0', rate=0.6, gain=0.45), S('cannonf', dur=1.2, gain=0.35, at=0.35)), 0.35, 1.3))
+K('adm.roar', 'roar', lambda: V(mix(S('ghmoan1', dur=1.4, rate=0.7, gain=0.65), S('bellH0', rate=0.6, gain=0.45), S('cannonf', dur=1.2, gain=0.35, at=0.35)), 0.35, 1.3))
 K('adm.blast', 'boom', lambda: mix(S('cannonh', dur=1.0, gain=0.8), sub(75, 32, 0.5, 0.6)))
 
 # ================= 타락한 어인왕: 물 · 삼지창 =================
@@ -163,9 +169,9 @@ K('rud.roar', 'roar', lambda: V(mix(S('gong1', rate=0.6, gain=0.6), choir((98, 1
 # ================= 영벌의 화염죄수: 쇠사슬 · 불 · 비명 =================
 K('cv.chain', 'shot', lambda: mix(S('chain1', gain=0.6), S('chain3', gain=0.35, at=0.08), whoosh(0.4, 250, 1600, 1.0, 0.3, 0.5)))
 K('cv.bind', 'atk', lambda: mix(S('lockopen', st=0.4, gain=0.5), S('chain2', gain=0.6), S('mclose', gain=0.45)))
-K('cv.burst', 'boom', lambda: V(mix(S('spfire6', gain=0.6), S('scream1', dur=0.7, gain=0.35, rate=0.75), sub(90, 40, 0.5, 0.6)), 0.3))
+K('cv.burst', 'boom', lambda: V(mix(S('spfire6', gain=0.6), S('ghmoan5', dur=0.7, gain=0.35, rate=0.7), sub(90, 40, 0.5, 0.6)), 0.3))
 K('cv.cast', 'cast', lambda: mix(S('winch7', dur=0.9, gain=0.5), S('mnstr14', dur=0.7, gain=0.5, rate=0.8)))
-K('cv.atone', 'roar', lambda: V(mix(S('zyell3', rate=0.7, gain=0.6), S('scream1', rate=0.6, gain=0.5, at=0.1), S('fire1', dur=1.2, gain=0.3, fi=0.2)), 0.4, 1.3))
+K('cv.atone', 'roar', lambda: V(mix(S('ghmoan1', dur=1.4, rate=0.85, gain=0.6), choir((147, 156, 175), 1.3, 'u', 0.35, fi=0.1), S('fire1', dur=1.2, gain=0.3, fi=0.2)), 0.4, 1.3))
 K('cv.furnace', 'cast', lambda: V(mix(S('thruster', dur=1.2, gain=0.5, fi=0.25, fo=0.5), S('fireball', dur=1.0, gain=0.4), sub(60, 40, 1.0, 0.3)), 0.25))
 K('cv.swing', 'atk', lambda: mix(whoosh(0.4, 150, 1100, 0.9, 0.45, 0.8), S('chain2', gain=0.5), S('flame', gain=0.4, at=0.12)))
 K('cv.roar', 'roar', lambda: V(mix(S('chain3', gain=0.6), S('mclose', rate=0.7, gain=0.5, at=0.05), S('croar2', rate=0.7, gain=0.6, at=0.15), S('spfire4', gain=0.45, at=0.25)), 0.35, 1.3))
@@ -177,7 +183,7 @@ K('sn.crack', 'boom', lambda: mix(S('rbrk1', gain=0.6), S('flame', gain=0.45), s
 K('sn.dig', 'cast', lambda: mix(S('bould_m', gain=0.6), S('cavein', dur=1.0, gain=0.4, fo=0.4), hiss(0.8, 3500, 0.35, fi=0.1, fo=0.4)))
 K('sn.inhale', 'cast', lambda: V(mix(whoosh(1.0, 2500, 250, 0.9, 0.85, 0.6), S('breath', rev=True, gain=0.5, rate=0.7), S('thruster', dur=0.9, gain=0.25, fi=0.4)), 0.25))
 K('sn.hiss', 'cast', lambda: mix(hiss(1.0, 4000, 0.6, fi=0.05, fo=0.5), S('flame', gain=0.35, rate=0.8)))
-K('sn.bite', 'atk', lambda: mix(S('eat4', gain=0.6), hiss(0.3, 4500, 0.4, fi=0.01, fo=0.15), S('wbreak1', dur=0.3, gain=0.35)))
+K('sn.bite', 'atk', lambda: mix(jaw(1.0, rate=1.1), hiss(0.3, 4500, 0.35, fi=0.01, fo=0.15)))
 K('sn.emerge', 'big', lambda: V(mix(S('rbrk1', gain=0.6), S('spfire6', gain=0.55), S('cavein', dur=0.8, gain=0.4), sub(70, 28, 0.8, 0.9), hiss(0.6, 3500, 0.3, 0.1, fi=0.05)), 0.25, 1.0))
 K('sn.roar', 'roar', lambda: V(mix(hiss(1.6, 2500, 0.55, fi=0.1, fo=0.6), S('roar05', rate=0.7, gain=0.6), S('fireball', dur=1.4, gain=0.4, at=0.15), drone(40, 1.6, 0.25, lp=300)), 0.3, 1.3))
 K('sn.pillar', 'boom', lambda: mix(S('thruster', dur=0.9, gain=0.6, fo=0.4), S('flame', gain=0.5), sub(100, 45, 0.4, 0.45)))
@@ -220,15 +226,15 @@ K('lil.crash', 'boom', lambda: V(mix(S('glass6', gain=0.65), S('chain2', gain=0.
 
 # ================= 파리지옥 마왕: 물어뜯는 식물 · 유혹 · 피 =================
 K('vf.charm', 'cast', lambda: V(mix(S('pixie', rate=0.8, dur=0.8, gain=0.45), heartbeat(0.6), bell(1568, 0.6, 0.2, 0.05)), 0.35))
-K('vf.chomp', 'atk', lambda: mix(S('eat2', gain=0.6, rate=0.8), S('wbreak3', gain=0.45), S('mclose', gain=0.3, rate=1.3)),
-  lambda: mix(S('eat4', gain=0.6, rate=0.8), S('wbreak1', gain=0.45), S('mclose', gain=0.3, rate=1.2)))
+K('vf.chomp', 'atk', lambda: mix(jaw(1.0, rate=0.85), S('wbreak3', gain=0.4)),
+  lambda: mix(jaw(1.0, rate=0.8), S('wbreak1', gain=0.4)))
 K('vf.skull', 'atk', lambda: mix(S('bones2', dur=0.4, gain=0.5), S('squishpop', gain=0.5), sub(110, 45, 0.25, 0.4)))
 K('vf.cast', 'cast', lambda: mix(S('burble', rate=0.75, gain=0.6), S('cslime1', rate=0.8, gain=0.4, at=0.15)))
 K('vf.lure', 'cast', lambda: V(mix(S('pixie', rate=0.7, gain=0.45), choir((523, 659), 1.0, 'o', 0.3, fi=0.2), heartbeat(0.5, 0.2)), 0.4, 1.2))
 K('vf.trap', 'cast', lambda: mix(S('mclose', rate=0.8, gain=0.5), S('cslime4', gain=0.4), S('troll2', rate=1.2, dur=0.6, gain=0.35)))
-K('vf.vomit', 'cast', lambda: mix(S('burp', rate=0.75, gain=0.6), S('bones2', gain=0.5, at=0.2)))
+K('vf.vomit', 'cast', lambda: mix(S('burble', rate=0.7, gain=0.6), S('bones2', gain=0.5, at=0.2)))
 K('vf.spore', 'shot', lambda: mix(S('spit2', gain=0.55, rate=0.9), burst(0.12, 1500, gain=0.3)))
-K('vf.roar', 'roar', lambda: V(mix(S('yucky6', rate=0.6, gain=0.7), S('eat2', rate=0.6, gain=0.4, at=0.3), S('cslime2', rate=0.6, gain=0.4, at=0.1), heartbeat(0.45, 0.5)), 0.35, 1.2))
+K('vf.roar', 'roar', lambda: V(mix(S('yucky6', rate=0.6, gain=0.7), jaw(0.7, 0.3, 0.7), S('cslime2', rate=0.6, gain=0.4, at=0.1), heartbeat(0.45, 0.5)), 0.35, 1.2))
 
 # ================= 원예의 여왕: 덩굴 · 뿌리 · 포자 =================
 K('qn.root', 'atk', lambda: mix(S('rbrk2', gain=0.55), S('squish1', gain=0.35), sub(110, 50, 0.25, 0.4)))
@@ -274,7 +280,7 @@ K('whl.breath', 'boom', lambda: V(mix(S('waterflow', dur=0.9, gain=0.55, fi=0.05
 K('whl.bones', 'boom', lambda: mix(S('dbreak9', gain=0.6), S('bones2', dur=0.5, gain=0.45), S('splash9', gain=0.35)))
 K('whl.slam', 'big', lambda: V(mix(S('cannonm', gain=0.7), S('dbreak6', gain=0.45), sub(55, 22, 1.0, 1.0)), 0.3, 1.2))
 K('whl.roar', 'long', lambda: V(mix(whale(52, 2.2, 0.8), S('deeproar', dur=2.0, gain=0.4, rate=0.8), S('waterloop', dur=2.0, gain=0.25, fi=0.4)), 0.45, 1.8))
-K('whl.bite', 'atk', lambda: mix(S('eat2', rate=0.7, gain=0.6), S('dbreak1', gain=0.4), S('splash9', gain=0.3)))
+K('whl.bite', 'atk', lambda: mix(jaw(1.0, rate=0.65), S('dbreak1', gain=0.4), S('splash9', gain=0.3)))
 K('whl.emerge', 'big', lambda: V(mix(S('splash3', gain=0.7, rate=0.8), S('cannonm', gain=0.45), whale(65, 1.0, 0.4), sub(65, 26, 0.8, 0.9)), 0.3, 1.2))
 K('whl.warn', 'cast', lambda: V(mix(whale(90, 1.0, 0.5), S('bellH1', rate=0.7, gain=0.35)), 0.4))
 K('whl.wave', 'big', lambda: V(mix(S('splash7', gain=0.7, rate=0.75), S('splash5', gain=0.5, at=0.15), whoosh(1.2, 120, 900, 0.7, 0.25, 0.6), sub(60, 25, 0.9, 0.7)), 0.3, 1.2))
@@ -326,7 +332,7 @@ K('stl.dragon', 'roar', lambda: V(mix(S('roar05', rate=0.6, gain=0.75), S('dflap
 K('stl.dash', 'cast', lambda: mix(S('spfire4', dur=0.8, gain=0.5), whoosh(0.6, 150, 1600, 0.9, 0.3, 0.6), S('mfall2', rate=0.7, dur=0.5, gain=0.25)))
 K('stl.breath', 'cast', lambda: V(mix(S('thruster', dur=1.3, gain=0.6, fi=0.15, fo=0.4), S('roar06', rate=0.65, gain=0.4), sub(60, 40, 1.2, 0.3)), 0.25))
 K('stl.spike', 'boom', lambda: mix(S('mhit3', gain=0.55, rate=0.85), S('rbrk2', gain=0.35), sub(110, 50, 0.25, 0.4)))
-K('stl.bite', 'atk', lambda: mix(S('eat4', rate=0.7, gain=0.5), S('mslam', gain=0.5, rate=1.2), S('roar04', dur=0.35, rate=0.9, gain=0.3)))
+K('stl.bite', 'atk', lambda: mix(jaw(1.0, rate=0.75), S('mslam', gain=0.5, rate=1.2), S('roar04', dur=0.35, rate=0.9, gain=0.3)))
 K('stl.shard', 'atk', lambda: mix(S('clink1', gain=0.6), S('mhit2', gain=0.35, rate=1.2)))
 
 # ================= 타르타로스의 티탄: 중력 · 사슬 · 대지 =================

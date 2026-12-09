@@ -29,10 +29,10 @@ def punch(gain=0.5, f0=150, at=0.0):
 
 def gunshot(var=0):
     """v10.97 리볼버 총성: 날카로운 '탕'(고음 잡음) + 몸통(중음 잡음) + 저음 반동 + 짧은 메아리 + 공이치기 철컥"""
-    n1 = filt(noise(0.03), 2500, None) * adsr(int(0.03 * SR), 0.0005, 0.006)
+    n1 = filt(noise(0.03), 1800, 6500) * adsr(int(0.03 * SR), 0.0005, 0.006)   # v10.98 귀를 찌르지 않게 위를 자름
     body = filt(noise(0.2), 180, 2600 - var * 300) * adsr(int(0.2 * SR), 0.001, 0.035)
     tail = filt(noise(0.45), 200, 1400) * adsr(int(0.45 * SR), 0.01, 0.12)
-    return mix(norm(n1, 0.9) * 0.9, norm(body, 0.9) * 0.85, sub(170 - var * 15, 42, 0.2, 0.9), place(norm(tail, 0.9) * 0.22, 0.025),
+    return mix(norm(n1, 0.9) * 0.6, norm(body, 0.9) * 0.85, sub(170 - var * 15, 42, 0.2, 0.9), place(norm(tail, 0.9) * 0.22, 0.025),
                S('rshot2', gain=0.35, rate=1.0 - var * 0.06), S('mclick', dur=0.1, gain=0.12, at=0.09))
 
 
@@ -74,7 +74,7 @@ K('pc.reload', 'tick', lambda: mix(S('mclick', gain=0.5), S('mlatch', gain=0.4, 
 # ================= 스킬 (시전 소리 + 일부 하위 소리) =================
 # 늑대
 K('sk.howl', 'cast', lambda: V(mix(S('howl', dur=1.1, gain=0.7), S('wolfmon', dur=0.6, gain=0.25, at=0.1)), 0.3, 1.0))
-K('sk.cerb', 'cast', lambda: mix(S('eat2', gain=0.55), S('eat4', gain=0.5, at=0.12, rate=1.1), S('eat2', gain=0.45, at=0.24, rate=0.9), S('wolfman', dur=0.4, gain=0.3)))
+K('sk.cerb', 'cast', lambda: mix(jaw(0.9), jaw(0.8, 0.12, 1.1), jaw(0.75, 0.24, 0.9), S('wolfman', dur=0.4, gain=0.3)))
 K('sk.drain', 'cast', lambda: V(mix(S('drain', dur=0.9, gain=0.5, rate=0.9), heartbeat(0.45, 0.15), S('wbreak1', dur=0.2, gain=0.25)), 0.3))
 K('sk.bloodrain', 'cast', lambda: V(mix(bell(784, 1.0, 0.35), choir((392, 494, 587), 0.9, 'a', 0.3, fi=0.1), S('splash9', gain=0.25, at=0.3)), 0.35, 1.0))
 K('sk.bsigil', 'cast', lambda: V(mix(drone(49, 1.0, 0.45, lp=400, fi=0.05), S('wbreak3', gain=0.3), bowl(147, 1.0, 0.3), S('wolfman', dur=0.5, gain=0.25, rate=0.7)), 0.35, 1.0))

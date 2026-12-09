@@ -45,6 +45,16 @@ def events(a, thr=0.12, gap=0.12, minlen=0.05):
     return out
 
 
+# v10.98 원본별 손질: 너무 사실적이거나 귀를 찌르는 녹음은 겹칠 때 자동으로 낮은 쪽만 남기고 작게 (lp=저역 통과 Hz, g=음량 배수)
+STY = {'wbreak1': dict(lp=2200, g=0.6), 'wbreak3': dict(lp=2200, g=0.6), 'splat': dict(lp=3000, g=0.8), 'glass1': dict(lp=4000, g=0.6),
+       'glass3': dict(lp=4500, g=0.7), 'glass4': dict(lp=4000, g=0.6), 'glass6': dict(lp=4000, g=0.6), 'cannonf': dict(lp=3500), 'cannonh': dict(lp=3500),
+       'screech': dict(lp=2500, g=0.5), 'ghcry1': dict(lp=3500, g=0.8), 'kslice': dict(lp=5000), 'kslice2': dict(lp=5000), 'ice4': dict(lp=5000, g=0.8),
+       'ice1': dict(lp=5000, g=0.8), 'ice33': dict(lp=5000, g=0.8), 'mfall2': dict(lp=4000, g=0.7), 'mhit3': dict(lp=4500, g=0.8), 'mhit2': dict(lp=4500, g=0.8),
+       'squishpop': dict(lp=4000), 'spit1': dict(lp=4000), 'spit2': dict(lp=4000), 'rshot2': dict(lp=5000), 'magic5': dict(lp=5000), 'clink1': dict(lp=5000, g=0.8),
+       'clash2': dict(lp=5500), 'clash4': dict(lp=5500), 'clash8': dict(lp=5500), 'unsh1': dict(lp=6000), 'unsh3': dict(lp=6000), 'unsh4': dict(lp=6000),
+       'confirmation_001.ogg': dict(lp=5000, g=0.75), 'confirmation_002.ogg': dict(lp=4500, g=0.65), 'confirmation_003.ogg': dict(lp=5000, g=0.75)}
+
+
 def S(name, st=0.0, dur=None, ev=None, gain=1.0, rate=1.0, at=0.0, hp=None, lp=None, rev=False, fi=0.0, fo=0.04, trim=True):
     """원본 조각: st/dur 초, ev=n이면 n번째 소리 덩어리, rate=재생 속도(음높이도 같이), at=놓는 시각"""
     a = raw(name)
@@ -59,8 +69,10 @@ def S(name, st=0.0, dur=None, ev=None, gain=1.0, rate=1.0, at=0.0, hp=None, lp=N
     if rev:
         a = a[::-1].copy(); k = np.argmax(np.abs(a) > 0.01 * (np.abs(a).max() or 1)); a = a[k:]
     if rate != 1.0: a = resample(a, rate)
+    sty = STY.get(name, {})
+    if sty.get('lp'): lp = min(lp, sty['lp']) if lp else sty['lp']
     a = filt(a, hp, lp)
-    return place(env(a, fi, fo) * gain, at)
+    return place(env(a, fi, fo) * gain * sty.get('g', 1.0), at)
 
 
 def resample(a, rate):
@@ -174,7 +186,7 @@ def burst(dur=0.4, lp=800, hp=None, gain=1.0, at=0.0, d=0.25):
 
 
 def hiss(dur=0.8, hp=3000, gain=1.0, at=0.0, fi=0.05, fo=0.3):
-    x = filt(noise(dur), hp, None)
+    x = filt(noise(dur), min(hp, 1800), 5500); gain *= 0.7   # v10.98 쉭 소리는 낮추고 5.5kHz 위를 자른다
     return place(env(norm(x, 0.9), fi, fo) * gain, at)
 
 
@@ -189,7 +201,8 @@ def crackle(dur=0.8, dens=60, gain=1.0, at=0.0, lp=6000):
 
 
 def tinkle(dur=1.0, n=10, f0=2500, f1=6000, gain=1.0, at=0.0, d=0.18):
-    """얼음·유리 반짝임: 높은 사인 핑들"""
+    """얼음·유리 반짝임: 높은 사인 핑들 (v10.98: 귀 아프지 않게 1400~4200Hz 안으로)"""
+    f0, f1 = max(1100, min(f0, 2600) * 0.6), min(f1, 3200); gain *= 0.7; d = min(d, 0.12)
     N = int(dur * SR); x = np.zeros(N, np.float32)
     for _ in range(n):
         i = rng.integers(0, max(1, N - int(0.3 * SR))); f = rng.uniform(f0, f1); L = int(d * 2 * SR)
@@ -254,6 +267,36 @@ def verb(a, dur=0.8, wet=0.25, lp=5000, pre=0.01):
     return d * (1 - wet) + norm(w, np.abs(a).max() or 0.5) * wet
 
 
+def biquad(kind, f0, gain_db, q=0.9):
+    """RBJ 쿡북 필터 계수 (peak / hshelf)"""
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; c, sn = np.cos(w), np.sin(w); al = sn / (2 * q)
+    if kind == 'peak':
+        b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
+    else:  # hshelf
+        sq = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq)]
+        a = [(A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq]
+    return np.array(b) / a[0], np.array(a) / a[0]
+
+
+def harsh_share(a):
+    X = np.abs(np.fft.rfft(a * np.hanning(len(a)))) ** 2; f = np.fft.rfftfreq(len(a), 1 / SR); t = X.sum() + 1e-12
+    return X[(f > 2000) & (f < 6000)].sum() / t, X[f > 6000].sum() / t
+
+
+def comfort(a):
+    """v10.98 귀 편한 소리: 귀가 가장 예민한 2~6kHz를 조금 깎고(-4dB, 날카로우면 더) 7kHz 위를 눌러 주고 11kHz 위는 자른다.
+    도트 게임 분위기에 맞게 '쨍한' 녹음 느낌을 줄인다."""
+    from scipy.signal import lfilter
+    if len(a) < 64: return a
+    h, air = harsh_share(a)
+    g3 = -4 - (4 if h > 0.5 else 2 if h > 0.3 else 0)
+    gs = -5 - (4 if air > 0.4 else 0)
+    for kind, f0, g in (('peak', 3300, g3), ('hshelf', 7000, gs)):
+        b, aa = biquad(kind, f0, g); a = lfilter(b, aa, a)
+    return filt(a.astype(np.float32), None, 11000)
+
+
 def norm(a, pk=0.9):
     m = np.abs(a).max()
     return (a * (pk / m)).astype(np.float32) if m > 0 else a
@@ -263,7 +306,10 @@ def loud(a, rms_db=-15.0, peak=0.9, maxd=None):
     """소리 크기 맞추기: 앞부분 0.5초의 RMS를 기준으로 맞추고 최대 음량은 넘지 않게"""
     a = a.astype(np.float32)
     seg = a[:int(0.6 * SR)]; r = np.sqrt(np.mean(seg ** 2)) or 1e-6
-    g = 10 ** (rms_db / 20) / r; a = a * g
+    g = 10 ** (rms_db / 20) / r; a = comfort(a * g)   # v10.98 크기를 먼저 맞춘 뒤 깎는다 — 날카로운 소리일수록 실제로 작아진다
+    w = int(0.05 * SR); top = max(np.sqrt(np.mean(a[i:i + w] ** 2)) for i in range(0, max(1, len(a) - w), w // 2))
+    cap = 10 ** (-7.0 / 20)   # v10.98 가장 큰 0.05초가 -7dB(게임에서 음량 0.6이면 약 -11.4dB = 플레이어 피격음 크기)를 넘지 않게
+    if top > cap: a = a * (cap / top)
     m = np.abs(a).max()
     if m > peak: a = np.tanh(a / m * 1.2) / np.tanh(1.2) * peak   # 넘치면 부드럽게 눌러 줌
     # 끝 자르기: 최대 음량보다 42dB 작아진 뒤는 버리고, 역할별 최대 길이로 자른 뒤 끝을 서서히 줄인다

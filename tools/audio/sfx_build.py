@@ -44,8 +44,12 @@ def load(fn, maxd):
     n = int(maxd * SR)
     if len(a) > n:
         a = a[:n]; f = min(len(a), int(0.08 * SR)); a[-f:] *= np.linspace(1, 0, f)
+    import sfxlib   # v10.98 공용 소리도 귀 편하게(comfort EQ + 원본별 손질 STY)
+    sty = sfxlib.STY.get(fn, {})
+    if sty.get('lp'): a = sfxlib.filt(a, None, sty['lp'])
+    a = sfxlib.comfort(a) * sty.get('g', 1.0)
     pk = np.abs(a).max() or 1
-    return a * (0.89 / pk)   # -1dB
+    return a * (0.89 * sty.get('g', 1.0) / pk)   # -1dB
 
 def enc(pcm, dst, q):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libvorbis', '-q:a', str(q), dst],
