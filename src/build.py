@@ -169,10 +169,10 @@ ASSETS = {
     '__CHBTN__': 'ui/chbtn.png',
     '__CHBTNR__': 'ui/chbtnr.png',
     '__TITLE__': 'title/title.webp',
-    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__PFXC__': 'pfx/pfxc.webp', '__PFXF__': 'pfx/pfxf.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
+    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__PFXC__': 'pfx/pfxc.webp', '__PFXF__': 'pfx/pfxf.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__SFXPK__': 'sfx/sfx.ogg', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
 }
-def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
+def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:audio/ogg' if p.endswith('.ogg') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
 DEMO = '--demo' in sys.argv or '--demo-min' in sys.argv   # v10.78 웹 데모: --split + --release를 포함, 결과는 demo/ 폴더 + build/hell survive demo v.N.NN.zip
 DEMO_URL = 'https://preytodemonlord.org/'   # 데모 주소(og:url · og:image). 빈칸이면 og:url 줄을 빼고 빌드한다
 DEMO_MIN = '--demo-min' in sys.argv   # 인라인 스크립트를 terser로 압축 (검증을 모두 통과할 때만 기본값으로 쓴다 — 지금은 선택)

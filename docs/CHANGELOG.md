@@ -68,6 +68,11 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 - 신규 미니 보스 부패한 성상(타락천사 판): 원숭이 전사 대신 나온다. 패턴 3종 — 석상 베기 · 석상 파편 폭발(원 → 폭발 + 파편 6개 사방) · 부패한 성역(룬 원 3번 연속, 원은 그 순간 내 자리). 체력 미니×1.1 · 40% 분노(빠름 + 파편 8 · 성역 4). 다른 미니 보스 패턴을 복사하지 않음. 도감 항목 추가. 예외 미니 보스(말 2종·절단안의 짐승)와 히든 마물은 그대로.
 - CLAUDE.md 규칙 14: 미니 보스 자가복제 금지.
 
+## v10.94
+- 효과음 샘플: CC0 원본 50개(`src/assets/sfx/src/`, 출처 `src/assets/sfx/CREDITS.md` — Kenney Impact·Digital·Interface·Sci-Fi·RPG Audio + artisticdude RPG Sound Pack)를 `tools/audio/sfx_build.py`가 한 파일 `src/assets/sfx/sfx.ogg`(165KB, 모노 32kHz)로 묶고 표 `SFXS`(시작·길이)를 만든다. 토큰 `__SFXPK__`(build.py가 .ogg는 data:audio/ogg). `audioInit` → `sfxLoad`(fetch → decodeAudioData) · `smp(키, 음량, 음높이, 흔들림, 지연)` · `SFX_SMP` 표가 17종을 샘플로, 샘플이 없으면 예전 합성음. 박자·띠링·심장·경보는 합성음 그대로. boom·skill·item에 간격 추가, 같은 소리 동시 3개까지.
+- 메인 BGM 2판(`bgmTick`): 예전 베이스 8음 그대로 + 아래 옥타브 · 북(1·5박, 마왕전엔 엇박까지) · 8박마다 화음 패드 `bgmPad`(Am·F·Dm·E) · 두 번째 줄부터 종소리 선율 `BGM_MEL` · 지옥마다 조 옮김 `BGM_KEY`.
+- 미리 듣기 페이지: `build/sfx/preview.html`(예전/새 소리 · 예전/새 BGM · 지옥별).
+
 ## v10.93
 - 엔딩 제목 '마왕이 되었다' → '지옥의 왕이 되었다'(사용자 지시).
 - 옛 테스트 11개 전부 다시 통과: `tools/h301.py`의 `newpage`가 LAZY 그림을 다 받을 때까지 기다림(`__G.allImgs`, 끄려면 `NOWAIT=1`) — 안 그러면 `enterArena`가 그림을 기다리며 돌아가 boss가 null이었다(shk717·lilfx923·rud910·bear902·lil920). `__G`에 BR·condItem·openFinal·openRoute(rush1014·rush1015, rush1014의 이속 기대값을 v10.28의 270~313으로). saveio855는 [고급 ▼]을 연 뒤, dex824는 `__G.openDex()`로. 병렬로 돌리면 메모리 부족으로 페이지가 죽으니 하나씩 돌릴 것.
