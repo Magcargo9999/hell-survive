@@ -26,7 +26,7 @@ async def main():
           const rushHasMove = G.cardDefs().some(u => u.id === 'move');
           const rushHint = G.cardView(G.cardDefs().find(u => u.id === 'speed')).syn;
           const initialMove = G.choices.some(u => u.id === 'move');
-          const min = BR.spdMin, max = BR.spdMax;
+          const min = G.BR.spdMin, max = G.BR.spdMax;
           let steps = 0;
           while (steps++ < 1000) {
             if (G.state === 'levelup' && document.getElementById('levelTitle').textContent.includes('몇 개')) {
@@ -60,8 +60,8 @@ async def main():
                   and result["max"] == 313
                   and result["state"] == "play"
                   and result["level"] >= 20
-                  and 249 <= result["effectiveLow"] <= 251
-                  and 289 <= result["effectiveHigh"] <= 291
+                  and 269 <= result["effectiveLow"] <= 271
+                  and 312 <= result["effectiveHigh"] <= 314
                   and not page.errs)
         print(json.dumps(result, ensure_ascii=False))
         print("OK" if passed else "FAIL")

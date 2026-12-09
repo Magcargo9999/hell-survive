@@ -13,7 +13,7 @@ async def main():
         await pg.evaluate("()=>{const G=__G;G.SAVE.shards=4321;G.SAVE.chars.octo=true;G.SAVE.diff.max=7;G.SAVE.playT=7200;G.SAVE.dex.kills.bug=99;G.saveSave()}")
         await pg.evaluate("()=>{window.confirm=()=>true}")
         # 파일 저장
-        await pg.click('#setBtn')
+        await pg.click('#setBtn'); await pg.click('#setAdv')   # v10.93 세이브 옮기기가 [고급 ▼] 안으로 들어감
         async with pg.expect_download() as d: await pg.click('#svFile')
         dl=await d.value; path=B+'save_test.json'; await dl.save_as(path); j=json.load(open(path)); print('file',dl.suggested_filename,j['game'],j['save']['shards'])
         # 코드 복사
@@ -30,6 +30,6 @@ async def main():
         async with pg.expect_navigation(timeout=90000): await pg.click('#svLoadC')
         await pg.wait_for_function('window.__G&&__G.SAVE',timeout=90000)
         print('after',await pg.evaluate("()=>({s:__G.SAVE.shards,octo:__G.SAVE.chars.octo,max:__G.SAVE.diff.max,bak:JSON.parse(localStorage.getItem('hellSurvivorSave1_bak')).shards})"))
-        await pg.click('#setBtn'); await pg.screenshot(path=B+'saveio.png')
+        await pg.click('#setBtn'); await pg.click('#setAdv'); await pg.screenshot(path=B+'saveio.png')
         print('errs',errs); await b.close()
 asyncio.run(main())

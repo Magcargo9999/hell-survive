@@ -19,18 +19,18 @@ async def main():
           const keys = [['wolf','crimson'],['wolf','twin'],['wolfFin','holy'],
               ['snail','lava'],['chimera','dream'],['archer','skel'],
               ['archerFin','holy'],['lizard','guard'],['lizardFin','rage']];
-          const normal = keys.map(([g,k]) => !!condItem(g,k).locked);
-          G.P.route = 'crimson'; G.P.fin = null; openFinal();
+          const normal = keys.map(([g,k]) => !!G.condItem(g,k).locked);
+          G.P.route = 'crimson'; G.P.fin = null; G.openFinal();
           const hiddenNormal = G.choices.some(x=>x.key==='fallen');
           G.startRush('wolf');
           Object.assign(G.P.up, {thirst:0,speed:0,heart:0});
           const free = keys.map(([g,k]) => {
-              const x=condItem(g,k); return !x.locked && x.tag?.includes('자유 진화');
+              const x=G.condItem(g,k); return !x.locked && x.tag?.includes('자유 진화');
           });
-          G.P.route='crimson'; G.P.fin=null; openFinal();
+          G.P.route='crimson'; G.P.fin=null; G.openFinal();
           const hiddenRush=G.choices.find(x=>x.key==='fallen');
           const hint=document.getElementById('levelHint').textContent;
-          G.P.route=null; openRoute();
+          G.P.route=null; G.openRoute();
           const wolf=G.choices.map(x=>({key:x.key,locked:!!x.locked}));
           return {normal,hiddenNormal,free,hiddenRush:!!hiddenRush,
                   hiddenLocked:!!hiddenRush?.locked,hint,wolf};
