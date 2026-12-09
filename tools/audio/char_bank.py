@@ -6,6 +6,7 @@ boss_bank.B에 같이 들어간다 (sfx_build.py가 둘 다 읽어 sfxb.ogg로 �
 from boss_bank import *
 
 PUNCH = 'impactPunch_medium_00{}.ogg'
+PG = 0.45   # v10.97 맞는 소리마다 더하는 저음 쿵의 크기
 SOFT = 'impactSoft_medium_00{}.ogg'
 
 
@@ -21,33 +22,49 @@ def twang(f=196, dur=0.35, gain=1.0, at=0.0):
     return place(norm(x.astype(np.float32), 0.9) * gain, at)
 
 
+def punch(gain=0.5, f0=150, at=0.0):
+    """v10.97 타격감: 짧은 저음 쿵 + 아주 짧은 딱 (길이 0.1초 남짓이라 겹쳐도 피곤하지 않게)"""
+    return place(mix(sub(f0, 52, 0.11, gain), burst(0.045, 3000, 250, gain * 0.55, d=0.12)), at)
+
+
+def gunshot(var=0):
+    """v10.97 리볼버 총성: 날카로운 '탕'(고음 잡음) + 몸통(중음 잡음) + 저음 반동 + 짧은 메아리 + 공이치기 철컥"""
+    n1 = filt(noise(0.03), 2500, None) * adsr(int(0.03 * SR), 0.0005, 0.006)
+    body = filt(noise(0.2), 180, 2600 - var * 300) * adsr(int(0.2 * SR), 0.001, 0.035)
+    tail = filt(noise(0.45), 200, 1400) * adsr(int(0.45 * SR), 0.01, 0.12)
+    return mix(norm(n1, 0.9) * 0.9, norm(body, 0.9) * 0.85, sub(170 - var * 15, 42, 0.2, 0.9), place(norm(tail, 0.9) * 0.22, 0.025),
+               S('rshot2', gain=0.35, rate=1.0 - var * 0.06), S('mclick', dur=0.1, gain=0.12, at=0.09))
+
+
 # ================= 기본 공격: 맞는 소리 (변형 2~3개, 짧게) =================
-K('pc.claw', 'tick',   # 늑대: 발톱 + 살 치는 소리
-  lambda: mix(S(PUNCH.format(0), gain=0.55), tiny(0.1, 3000, 8000, 0.35), S('wbreak1', dur=0.1, gain=0.2)),
-  lambda: mix(S(PUNCH.format(2), gain=0.55), tiny(0.1, 2800, 7500, 0.35), S('wbreak3', dur=0.1, gain=0.2)),
-  lambda: mix(S(PUNCH.format(4), gain=0.55), tiny(0.1, 3200, 8500, 0.35)))
-K('pc.slime', 'tick', lambda: mix(S('wslime2', dur=0.2, gain=0.6), S(SOFT.format(1), gain=0.35)), lambda: mix(S('wslime8', dur=0.2, gain=0.6), S(SOFT.format(3), gain=0.35)))
-K('pc.venom', 'tick', lambda: mix(S('wslime4', dur=0.2, gain=0.55), hiss(0.22, 4000, 0.3, fi=0.005, fo=0.12)), lambda: mix(S('wslime13', dur=0.2, gain=0.55), hiss(0.22, 4000, 0.3, fi=0.005, fo=0.12)))
-K('pc.lava', 'tick', lambda: mix(S(SOFT.format(2), gain=0.5), hiss(0.25, 2500, 0.4, fi=0.005, fo=0.15), sub(110, 55, 0.12, 0.35)), lambda: mix(S('flame', dur=0.22, gain=0.45, rate=1.3), S(SOFT.format(0), gain=0.45)))
-K('pc.bomb', 'tick', lambda: mix(burst(0.16, 1600, gain=0.55), sub(120, 55, 0.14, 0.5), tiny(0.06, 3000, 7000, 0.2)))
-K('pc.arrow', 'tick', lambda: mix(S('kwood1', gain=0.6), tiny(0.07, 3500, 9000, 0.25)), lambda: mix(S('kwood2', gain=0.6), tiny(0.07, 3500, 9000, 0.25)))
-K('pc.bonearrow', 'tick', lambda: mix(S('boner3', dur=0.15, gain=0.45), S('kwood1', gain=0.4, rate=0.85)), lambda: mix(S('boner8', dur=0.15, gain=0.45), S('kwood2', gain=0.4, rate=0.85)))
-K('pc.fire', 'tick', lambda: mix(S(PUNCH.format(1), gain=0.45), S('flame', dur=0.2, gain=0.35, rate=1.4)), lambda: mix(S(PUNCH.format(3), gain=0.45), S('spfire1', dur=0.2, gain=0.3, rate=1.3)))
-K('pc.dream', 'tick', lambda: mix(S(SOFT.format(1), gain=0.45), tinkle(0.2, 3, 2500, 5000, 0.35, d=0.06)), lambda: mix(S(SOFT.format(4), gain=0.45), tinkle(0.2, 3, 3000, 6000, 0.35, d=0.06)))
-K('pc.wind', 'tick', lambda: mix(S(PUNCH.format(0), gain=0.45), whoosh(0.16, 2000, 700, 1.2, 0.2, 0.4)), lambda: mix(S(PUNCH.format(2), gain=0.45), whoosh(0.16, 2200, 800, 1.2, 0.2, 0.4)))
-K('pc.blade', 'tick', lambda: mix(S('kslice', dur=0.18, gain=0.5), S('kmetl1', gain=0.3), S(PUNCH.format(1), gain=0.3)), lambda: mix(S('kslice2', dur=0.18, gain=0.5), S('kmetl2', gain=0.3), S(PUNCH.format(3), gain=0.3)))
-K('pc.shield', 'tick', lambda: mix(S('kplatm', gain=0.55), S('ksofth', gain=0.35)), lambda: mix(S('kplatl', gain=0.55, rate=0.85), S('ksofth', gain=0.35)))
-K('pc.chain', 'tick', lambda: mix(S('chain2', dur=0.18, gain=0.5, rate=1.15), S('kmetl1', gain=0.3)), lambda: mix(S('chain1', dur=0.18, gain=0.5, rate=1.2), S('kmetl2', gain=0.3)))
-K('pc.orb', 'tick', lambda: mix(zap(1500, 700, 0.12, 0.35, kind='sin'), S(SOFT.format(2), gain=0.35), tinkle(0.15, 2, 3000, 5000, 0.2, d=0.05)),
-  lambda: mix(zap(1300, 650, 0.12, 0.35, kind='sin'), S(SOFT.format(4), gain=0.35), tinkle(0.15, 2, 3000, 5000, 0.2, d=0.05)))
-K('pc.sabre', 'tick', lambda: mix(S('kslice', dur=0.16, gain=0.5, rate=1.15), tiny(0.08, 4000, 9500, 0.3), S('ghmoan5', dur=0.12, gain=0.12, rate=1.6)), lambda: mix(S('kslice2', dur=0.16, gain=0.5, rate=1.15), tiny(0.08, 4000, 9500, 0.3)))
-K('pc.ink', 'tick', lambda: mix(S('bubble3', dur=0.15, gain=0.5, rate=1.2), S('wslime2', dur=0.15, gain=0.4)), lambda: mix(S('bubble1', dur=0.15, gain=0.5, rate=1.3), S('wslime8', dur=0.15, gain=0.4)))
-K('pc.bullet', 'tick', lambda: mix(S(PUNCH.format(0), gain=0.45), S('kmetl1', gain=0.35, rate=1.2), tiny(0.05, 4000, 9000, 0.25)), lambda: mix(S(PUNCH.format(4), gain=0.45), S('kmetl2', gain=0.35, rate=1.2)))
-K('pc.water', 'tick', lambda: mix(S('splash9', dur=0.18, gain=0.45, rate=1.3), S(SOFT.format(0), gain=0.3)), lambda: mix(S('bubble3', dur=0.15, gain=0.45), S(SOFT.format(3), gain=0.3)))
+K('pc.claw', 'hit',   # 늑대: 발톱 + 살 치는 소리
+  lambda: mix(punch(PG), S(PUNCH.format(0), gain=0.55), tiny(0.1, 3000, 8000, 0.35), S('wbreak1', dur=0.1, gain=0.2)),
+  lambda: mix(punch(PG), S(PUNCH.format(2), gain=0.55), tiny(0.1, 2800, 7500, 0.35), S('wbreak3', dur=0.1, gain=0.2)),
+  lambda: mix(punch(PG), S(PUNCH.format(4), gain=0.55), tiny(0.1, 3200, 8500, 0.35)))
+K('pc.slime', 'hit', lambda: mix(punch(PG), S('wslime2', dur=0.2, gain=0.6), S(SOFT.format(1), gain=0.35)), lambda: mix(punch(PG), S('wslime8', dur=0.2, gain=0.6), S(SOFT.format(3), gain=0.35)))
+K('pc.venom', 'hit', lambda: mix(punch(PG), S('wslime4', dur=0.2, gain=0.55), hiss(0.22, 4000, 0.3, fi=0.005, fo=0.12)), lambda: mix(punch(PG), S('wslime13', dur=0.2, gain=0.55), hiss(0.22, 4000, 0.3, fi=0.005, fo=0.12)))
+K('pc.lava', 'hit', lambda: mix(punch(PG), S(SOFT.format(2), gain=0.5), hiss(0.25, 2500, 0.4, fi=0.005, fo=0.15), sub(110, 55, 0.12, 0.35)), lambda: mix(punch(PG), S('flame', dur=0.22, gain=0.45, rate=1.3), S(SOFT.format(0), gain=0.45)))
+K('pc.bomb', 'hit', lambda: mix(punch(PG), burst(0.16, 1600, gain=0.55), sub(120, 55, 0.14, 0.5), tiny(0.06, 3000, 7000, 0.2)))
+K('pc.arrow', 'hit', lambda: mix(punch(PG), S('kwood1', gain=0.6), tiny(0.07, 3500, 9000, 0.25)), lambda: mix(punch(PG), S('kwood2', gain=0.6), tiny(0.07, 3500, 9000, 0.25)))
+K('pc.bonearrow', 'hit', lambda: mix(punch(PG), S('boner3', dur=0.15, gain=0.45), S('kwood1', gain=0.4, rate=0.85)), lambda: mix(punch(PG), S('boner8', dur=0.15, gain=0.45), S('kwood2', gain=0.4, rate=0.85)))
+K('pc.fire', 'hit', lambda: mix(punch(PG), S(PUNCH.format(1), gain=0.45), S('flame', dur=0.2, gain=0.35, rate=1.4)), lambda: mix(punch(PG), S(PUNCH.format(3), gain=0.45), S('spfire1', dur=0.2, gain=0.3, rate=1.3)))
+K('pc.dream', 'hit', lambda: mix(punch(PG), S(SOFT.format(1), gain=0.45), tinkle(0.2, 3, 2500, 5000, 0.35, d=0.06)), lambda: mix(punch(PG), S(SOFT.format(4), gain=0.45), tinkle(0.2, 3, 3000, 6000, 0.35, d=0.06)))
+K('pc.wind', 'hit', lambda: mix(punch(PG), S(PUNCH.format(0), gain=0.45), whoosh(0.16, 2000, 700, 1.2, 0.2, 0.4)), lambda: mix(punch(PG), S(PUNCH.format(2), gain=0.45), whoosh(0.16, 2200, 800, 1.2, 0.2, 0.4)))
+K('pc.blade', 'hit', lambda: mix(punch(PG), S('kslice', dur=0.18, gain=0.5), S('kmetl1', gain=0.3), S(PUNCH.format(1), gain=0.3)), lambda: mix(punch(PG), S('kslice2', dur=0.18, gain=0.5), S('kmetl2', gain=0.3), S(PUNCH.format(3), gain=0.3)))
+K('pc.shield', 'hit', lambda: mix(punch(PG), S('kplatm', gain=0.55), S('ksofth', gain=0.35)), lambda: mix(punch(PG), S('kplatl', gain=0.55, rate=0.85), S('ksofth', gain=0.35)))
+K('pc.chain', 'hit', lambda: mix(punch(PG), S('chain2', dur=0.18, gain=0.5, rate=1.15), S('kmetl1', gain=0.3)), lambda: mix(punch(PG), S('chain1', dur=0.18, gain=0.5, rate=1.2), S('kmetl2', gain=0.3)))
+K('pc.orb', 'hit', lambda: mix(punch(PG), zap(1500, 700, 0.12, 0.35, kind='sin'), S(SOFT.format(2), gain=0.35), tinkle(0.15, 2, 3000, 5000, 0.2, d=0.05)),
+  lambda: mix(punch(PG), zap(1300, 650, 0.12, 0.35, kind='sin'), S(SOFT.format(4), gain=0.35), tinkle(0.15, 2, 3000, 5000, 0.2, d=0.05)))
+K('pc.sabre', 'hit', lambda: mix(punch(PG), S('kslice', dur=0.16, gain=0.5, rate=1.15), tiny(0.08, 4000, 9500, 0.3), S('ghmoan5', dur=0.12, gain=0.12, rate=1.6)), lambda: mix(punch(PG), S('kslice2', dur=0.16, gain=0.5, rate=1.15), tiny(0.08, 4000, 9500, 0.3)))
+K('pc.ink', 'hit', lambda: mix(punch(PG), S('bubble3', dur=0.15, gain=0.5, rate=1.2), S('wslime2', dur=0.15, gain=0.4)), lambda: mix(punch(PG), S('bubble1', dur=0.15, gain=0.5, rate=1.3), S('wslime8', dur=0.15, gain=0.4)))
+K('pc.bullet', 'hit', lambda: mix(punch(PG), S(PUNCH.format(0), gain=0.45), S('kmetl1', gain=0.35, rate=1.2), tiny(0.05, 4000, 9000, 0.25)), lambda: mix(punch(PG), S(PUNCH.format(4), gain=0.45), S('kmetl2', gain=0.35, rate=1.2)))
+K('pc.water', 'hit', lambda: mix(punch(PG), S('splash9', dur=0.18, gain=0.45, rate=1.3), S(SOFT.format(0), gain=0.3)), lambda: mix(punch(PG), S('bubble3', dur=0.15, gain=0.45), S(SOFT.format(3), gain=0.3)))
+
+K('pc.crit', 'hit', lambda: mix(sub(120, 40, 0.16, 0.9), burst(0.07, 4000, 300, 0.5, d=0.1), S('impactPunch_heavy_001.ogg', gain=0.45)),
+  lambda: mix(sub(115, 38, 0.16, 0.9), burst(0.07, 4000, 300, 0.5, d=0.1), S('impactPunch_heavy_003.ogg', gain=0.45)))   # v10.97 치명타일 때 한 겹 더
 
 # ================= 기본 공격: 쏘는 소리 (원거리만) =================
-K('pc.gunshotf', 'shot', lambda: mix(S('rshot2', gain=0.7), sub(140, 60, 0.12, 0.4), S('mclick', dur=0.08, gain=0.15, at=0.05)),
-  lambda: mix(S('rshot2', gain=0.7, rate=0.92), sub(130, 55, 0.12, 0.4)))
+K('pc.gunshotf', 'gun', lambda: gunshot(0), lambda: gunshot(1), lambda: gunshot(2))
 K('pc.arrowf', 'tick', lambda: mix(twang(185, 0.3, 0.45), whoosh(0.22, 900, 3500, 1.4, 0.25, 0.35, at=0.02)), lambda: mix(twang(208, 0.3, 0.45), whoosh(0.22, 900, 3500, 1.4, 0.25, 0.35, at=0.02)))
 K('pc.boltf', 'tick', lambda: mix(zap(900, 2200, 0.12, 0.25, kind='sin'), whoosh(0.2, 1200, 3500, 1.3, 0.3, 0.35)), lambda: mix(zap(800, 2000, 0.12, 0.25, kind='sin'), whoosh(0.2, 1100, 3300, 1.3, 0.3, 0.35)))
 K('pc.inkf', 'tick', lambda: mix(S('bubble1', dur=0.15, gain=0.5, rate=0.9), whoosh(0.2, 500, 1800, 1.2, 0.3, 0.3)))

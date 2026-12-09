@@ -5,8 +5,8 @@
 """
 from sfxlib import *
 
-ROLE_MAX = {'tick': 0.35, 'atk': 0.65, 'shot': 0.6, 'cast': 1.1, 'boom': 1.1, 'big': 1.5, 'roar': 2.0, 'long': 2.6}
-ROLE_DB = {'long': -16, 'tick': -25, 'atk': -21, 'shot': -23, 'cast': -21, 'boom': -17, 'big': -15, 'roar': -16}   # 첫 0.6초 RMS (기존 hit -23 · boom -18 · skill -22 와 맞춤)
+ROLE_MAX = {'hit': 0.3, 'gun': 0.5, 'tick': 0.35, 'atk': 0.65, 'shot': 0.6, 'cast': 1.1, 'boom': 1.1, 'big': 1.5, 'roar': 2.0, 'long': 2.6}
+ROLE_DB = {'hit': -23, 'gun': -20, 'long': -16, 'tick': -25, 'atk': -21, 'shot': -23, 'cast': -21, 'boom': -17, 'big': -15, 'roar': -16}   # 첫 0.6초 RMS (기존 hit -23 · boom -18 · skill -22 와 맞춤)
 B = {}
 MAXD = {'rud.bell': 2.2, 'twa.bell': 1.4, 'adm.bell': 1.8, 'dok.gong': 1.8, 'byu.judge': 1.8, 'rud.silence': 1.6, 'whl.moan': 1.8}   # 울림이 긴 종소리는 더 길게
 

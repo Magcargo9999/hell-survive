@@ -68,6 +68,13 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 - 신규 미니 보스 부패한 성상(타락천사 판): 원숭이 전사 대신 나온다. 패턴 3종 — 석상 베기 · 석상 파편 폭발(원 → 폭발 + 파편 6개 사방) · 부패한 성역(룬 원 3번 연속, 원은 그 순간 내 자리). 체력 미니×1.1 · 40% 분노(빠름 + 파편 8 · 성역 4). 다른 미니 보스 패턴을 복사하지 않음. 도감 항목 추가. 예외 미니 보스(말 2종·절단안의 짐승)와 히든 마물은 그대로.
 - CLAUDE.md 규칙 14: 미니 보스 자가복제 금지.
 
+## v10.97
+- 사용자 지시: 이공벌레 폭발음은 예전 것 · 총잡이 총소리를 더 총답게 · 기본 공격 타격감(피곤하지 않게).
+- 이공벌레 `explodeBug`는 `sfx('bugboom')` → 합성음 switch의 예전 'boom'(v10.93까지의 소리). `SFX_SMP`에 없어서 샘플이 안 끼어든다.
+- 기본 공격 맞는 소리 18종에 `punch()`(저음 150→52Hz 0.11초 + 짧은 딱)를 더하고 역할 'hit'(-23, 최대 0.3초)로 — 예전 공용 타격음과 같은 크기, 조금 더 묵직.
+- 치명타 기본 공격은 `pc.crit` 한 겹 더(hurtEnemy `crit && hv`).
+- 총성 `gunshot()` 합성: 고음 '탕' 30ms + 중음 몸통 0.2초 + 저음 반동 + 짧은 메아리 + rshot2 + 공이치기, 변형 3개, 역할 'gun'(-20).
+
 ## v10.96
 - 캐릭터별 기본 공격·스킬 소리(사용자 지시 — 과하지 않게 각자 개성): 레시피 `tools/audio/char_bank.py`(boss_bank.B에 더해 sfxb.ogg에 같이 묶임, 345키).
 - 맞는 소리 `pHitV()`(hurtEnemy의 `sfx('hit', pHitV())`): 출처가 기본 공격(`basic`·`g:*`·`twTip`·`twChain`·`fishAura`·출처 없음)일 때만 캐릭터·루트별 키 pc.claw·slime·venom·lava·bomb·arrow·bonearrow·fire·dream·wind·blade·shield·chain·orb·sabre·ink·bullet·water, 스킬·카드·장판 피해는 공용 'hit'. 역할 'tick'(-25)로 예전 타격음보다 조금 작다.
