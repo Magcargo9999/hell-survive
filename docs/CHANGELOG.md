@@ -68,6 +68,13 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 - 신규 미니 보스 부패한 성상(타락천사 판): 원숭이 전사 대신 나온다. 패턴 3종 — 석상 베기 · 석상 파편 폭발(원 → 폭발 + 파편 6개 사방) · 부패한 성역(룬 원 3번 연속, 원은 그 순간 내 자리). 체력 미니×1.1 · 40% 분노(빠름 + 파편 8 · 성역 4). 다른 미니 보스 패턴을 복사하지 않음. 도감 항목 추가. 예외 미니 보스(말 2종·절단안의 짐승)와 히든 마물은 그대로.
 - CLAUDE.md 규칙 14: 미니 보스 자가복제 금지.
 
+## v10.95
+- 마왕별 효과음(사용자 지시 — 모든 마왕이 같은 소리, 스켈레톤 검기 '띵'이 허접): `sfx(기본 키, '마왕.패턴')` 두 번째 인자 = 마왕 소리 키(`SFXB`). 묶음이 아직 안 받아졌으면 기본 키 소리.
+- 소리 묶음 `src/assets/sfx/sfxb.ogg`(약 2MB · 277키 · 따로 불러옴 `sfxBufB`) — `tools/audio/boss_bank.py`(마왕별 소리 레시피: 원본 겹치기 + 합성) · `tools/audio/sfxlib.py`(자르기·속도·필터·잔향 + 칼바람·칼날 쉭·종·싱잉볼·합창·고래 울음·불티·얼음 반짝임 등 합성) → `tools/audio/sfx_build.py`가 sfx.ogg와 함께 만든다. 크기는 역할별(`ROLE_DB` 첫 0.6초 RMS · `ROLE_MAX` 최대 길이)로 맞춤.
+- 원본: OpenGameArt CC0 묶음 사본(github zuujis-cc0/opengameart-sound-effect-N) + Kenney + artisticdude — 쓴 것만 `src/assets/sfx/src/oga/<별칭>.ogg`(목록 `tools/audio/oga_sources.py`).
+- 호출부 350곳(마왕 27종 + 해골 전사): 스켈레톤 검기 `skel.wave`(무거운 칼바람 + 칼날 쉭, 음높이 울림은 아주 작게) 등. 원숭이 마왕·각성한 원숭이 마왕·미니 보스(해골 전사 제외)는 그대로.
+- 미리 듣기 `build/sfx/마왕 효과음 미리듣기 v.10.95.html`(`tools/audio/boss_preview.py` — 패턴마다 새 소리/예전 소리). 테스트 `tools/tests/sfx1095.py`(전 키 재생 + 도트 확인 목록으로 마왕마다 실제로 난 소리 기록, 분리본 로컬 서버).
+
 ## v10.94
 - 효과음 샘플: CC0 원본 50개(`src/assets/sfx/src/`, 출처 `src/assets/sfx/CREDITS.md` — Kenney Impact·Digital·Interface·Sci-Fi·RPG Audio + artisticdude RPG Sound Pack)를 `tools/audio/sfx_build.py`가 한 파일 `src/assets/sfx/sfx.ogg`(165KB, 모노 32kHz)로 묶고 표 `SFXS`(시작·길이)를 만든다. 토큰 `__SFXPK__`(build.py가 .ogg는 data:audio/ogg). `audioInit` → `sfxLoad`(fetch → decodeAudioData) · `smp(키, 음량, 음높이, 흔들림, 지연)` · `SFX_SMP` 표가 17종을 샘플로, 샘플이 없으면 예전 합성음. 박자·띠링·심장·경보는 합성음 그대로. boom·skill·item에 간격 추가, 같은 소리 동시 3개까지.
 - 메인 BGM 2판(`bgmTick`): 예전 베이스 8음 그대로 + 아래 옥타브 · 북(1·5박, 마왕전엔 엇박까지) · 8박마다 화음 패드 `bgmPad`(Am·F·Dm·E) · 두 번째 줄부터 종소리 선율 `BGM_MEL` · 지옥마다 조 옮김 `BGM_KEY`.

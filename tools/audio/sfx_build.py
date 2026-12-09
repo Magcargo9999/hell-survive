@@ -7,7 +7,8 @@
 하는 일: 모노 32kHz · 앞 무음 자르기 · 길이 제한 + 끝 페이드 · 최대 음량을 -1dB로 맞춤 · 0.05초 간격으로 이어 붙임
 사용: python3 tools/audio/sfx_build.py  →  src/assets/sfx/sfx.ogg 와 build/sfx/sfxs.json (템플릿 SFXS 에 붙여 넣는다)
 """
-import os, json, subprocess, numpy as np
+import os, sys, json, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'src', 'assets', 'sfx', 'src')
 SR = 32000
@@ -46,7 +47,14 @@ def load(fn, maxd):
     pk = np.abs(a).max() or 1
     return a * (0.89 / pk)   # -1dB
 
+def enc(pcm, dst, q):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libvorbis', '-q:a', str(q), dst],
+                   input=pcm.astype(np.float32).tobytes(), check=True)
+
+
 def main():
+    os.makedirs(os.path.join(ROOT, 'build', 'sfx'), exist_ok=True)
+    # 1) 공용 효과음 → sfx.ogg + build/sfx/sfxs.json (템플릿 SFXS)
     out, tbl, t = [], {}, 0.0
     for k, (files, maxd) in MAP.items():
         tbl[k] = []
@@ -54,14 +62,23 @@ def main():
             a = load(fn, maxd)
             tbl[k].append([round(t, 4), round(len(a) / SR, 4)])
             out.append(a); out.append(np.zeros(int(GAP * SR), np.float32)); t += len(a) / SR + GAP
-    pcm = np.concatenate(out).astype(np.float32)
-    os.makedirs(os.path.join(ROOT, 'build', 'sfx'), exist_ok=True)
-    dst = os.path.join(ROOT, 'src', 'assets', 'sfx', 'sfx.ogg')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libvorbis', '-q:a', '4', dst],
-                   input=pcm.tobytes(), check=True)
-    js = json.dumps(tbl, separators=(',', ':'))
-    open(os.path.join(ROOT, 'build', 'sfx', 'sfxs.json'), 'w').write(js)
-    print(dst, os.path.getsize(dst) // 1024, 'KB', round(t, 1), '초'); print(js)
+    dst = os.path.join(ROOT, 'src', 'assets', 'sfx', 'sfx.ogg'); enc(np.concatenate(out), dst, 4)
+    open(os.path.join(ROOT, 'build', 'sfx', 'sfxs.json'), 'w').write(json.dumps(tbl, separators=(',', ':')))
+    print(dst, os.path.getsize(dst) // 1024, 'KB', round(t, 1), '초', len(tbl), '키')
+    # 2) v10.95 마왕별 소리 (tools/audio/boss_bank.py) → sfxb.ogg + build/sfx/sfxb.json (템플릿 SFXB) — 게임은 음량 0.6으로 튼다
+    import boss_bank
+    PLAY = 0.6
+    out, tbl, t = [], {}, 0.0
+    for k, (role, fs) in boss_bank.B.items():
+        tbl[k] = []
+        for f in fs:
+            a = boss_bank.loud(f(), boss_bank.ROLE_DB[role] - 20 * np.log10(PLAY), maxd=boss_bank.MAXD.get(k, boss_bank.ROLE_MAX[role]))
+            tbl[k].append([round(t, 4), round(len(a) / SR, 4)])
+            out.append(a); out.append(np.zeros(int(GAP * SR), np.float32)); t += len(a) / SR + GAP
+    dst = os.path.join(ROOT, 'src', 'assets', 'sfx', 'sfxb.ogg'); enc(np.concatenate(out), dst, 2)
+    open(os.path.join(ROOT, 'build', 'sfx', 'sfxb.json'), 'w').write(json.dumps(tbl, separators=(',', ':')))
+    print(dst, os.path.getsize(dst) // 1024, 'KB', round(t, 1), '초', len(tbl), '키')
+
 
 if __name__ == '__main__':
     main()

@@ -169,7 +169,7 @@ ASSETS = {
     '__CHBTN__': 'ui/chbtn.png',
     '__CHBTNR__': 'ui/chbtnr.png',
     '__TITLE__': 'title/title.webp',
-    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__PFXC__': 'pfx/pfxc.webp', '__PFXF__': 'pfx/pfxf.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__SFXPK__': 'sfx/sfx.ogg', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
+    '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__PFXC__': 'pfx/pfxc.webp', '__PFXF__': 'pfx/pfxf.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__SFXPK__': 'sfx/sfx.ogg', '__SFXPKB__': 'sfx/sfxb.ogg', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
     '__SKTW__': 'sk/sktower.webp'
 }
 def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:audio/ogg' if p.endswith('.ogg') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
