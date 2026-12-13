@@ -22,6 +22,13 @@ async def main():
             st = await pg.evaluate("[__G.state, __G.boss && __G.boss.bk, Math.round(__G.boss.hp/__G.boss.max*100)]"); print(k, st)
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(600)
             print(' 목록 다시 열림', await pg.evaluate("document.getElementById('dotBox').classList.contains('show')"))
+        for k in ['fish:2', 'wolf:1:crimson', 'ghost:2k']:   # v10.99 플레이어
+            await pg.click(f'#dotList .dpB[data-p="{k}"]')
+            await pg.wait_for_function("__G.state==='play'", timeout=60000); await pg.wait_for_timeout(1500)
+            await pg.keyboard.press('KeyH'); await pg.wait_for_timeout(150); await pg.keyboard.press('KeyJ'); await pg.wait_for_timeout(400)
+            d = await pg.evaluate("__G.state"); await pg.wait_for_timeout(2800); a = await pg.evaluate("[__G.state, __G.P.char, __G.P.form]")
+            await pg.screenshot(path=f'build/chk/dotp_{k.replace(":","_")}.png'); print(k, d, a)
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(600)
         after = await pg.evaluate("localStorage.getItem('hellSurvivorSave1')")
         print('세이브 그대로', before == after, 'errors', errs)
         await b.close()
