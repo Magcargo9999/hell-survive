@@ -1264,7 +1264,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v10.99';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.00';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -21916,6 +21916,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.00', '플레이어 도트 7종 고해상도 교체 — 새끼 늑대 · 어린 지옥엘프 · 혈랑(진화형) · 성혈랑 · 타락한 혈랑 · 진화한 독액 달팽이 · 맹독 달팽이(최종형) · 도트 확인에서도 새 그림으로 보인다'],
   ['v10.99', '도트 확인에 플레이어 추가 — 캐릭터 형태(53개)를 누르면 그 모습으로 지하 1층 필드에서 시작한다 · Space 스킬 · H 피격 모션 · J 사망 모션 · 혈랑 1진화 새 고해상도 도트'],
   ['v10.98', '효과음 전체 검수 — 귀가 가장 예민한 높은 소리를 깎고 날카로운 반짝임·쉭 소리를 낮춤 · 가장 큰 순간의 크기에 상한 · 사람 비명·좀비 목소리·트림·씹는 소리처럼 너무 사실적인 녹음을 망령 신음·거품·턱 맞물리는 소리로 교체 · 경보·박자·수정 획득 소리를 둥글고 낮게'],
   ['v10.97', '기본 공격 적중음에 짧은 저음 타격을 더해 손맛을 올림(조금 더 크게, 여전히 짧게) · 치명타는 한 겹 더 묵직하게 · 악마 총잡이 총성을 진짜 총소리처럼(탕 + 반동 + 메아리) · 이공벌레 폭발은 예전 소리로'],
