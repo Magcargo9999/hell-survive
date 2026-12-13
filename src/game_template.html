@@ -710,7 +710,7 @@ const SNAIL_RECTS = [[0, 0, 216, 146], [220, 0, 273, 208], [497, 0, 276, 208], [
 const PROP_RECTS = [[0, 0, 38, 48], [40, 0, 22, 49], [64, 0, 34, 48], [100, 0, 26, 44], [128, 0, 29, 44], [159, 0, 56, 44], [217, 0, 64, 59], [283, 0, 42, 44], [327, 0, 20, 48], [349, 0, 62, 62], [413, 0, 47, 64], [462, 0, 44, 56], [0, 66, 33, 62], [35, 66, 36, 56], [73, 66, 28, 57], [103, 66, 19, 29], [124, 66, 20, 46], [146, 66, 18, 28], [166, 66, 18, 23], [186, 66, 19, 31], [207, 66, 21, 31], [230, 66, 22, 30], [254, 66, 21, 18], [277, 66, 20, 19], [299, 66, 32, 50], [333, 66, 32, 49], [367, 66, 40, 46], [409, 66, 39, 46], [450, 66, 33, 45], [0, 130, 37, 45], [39, 130, 19, 29], [60, 130, 18, 29], [80, 130, 17, 18], [99, 130, 20, 19], [121, 130, 20, 20], [143, 130, 58, 60], [203, 130, 31, 54], [236, 130, 30, 54], [268, 130, 30, 54], [300, 130, 47, 53], [349, 130, 28, 53], [379, 130, 31, 53], [412, 130, 43, 41], [457, 130, 44, 40], [0, 192, 36, 11], [38, 192, 25, 16], [65, 192, 48, 11], [115, 192, 76, 57], [193, 192, 43, 49], [238, 192, 21, 21], [261, 192, 35, 45], [298, 192, 50, 38], [350, 192, 67, 77], [419, 192, 53, 57], [0, 271, 45, 79], [47, 271, 53, 24], [102, 271, 32, 36], [136, 271, 59, 53]];
 // 늑대 형태별 스프라이트 설정: 한 칸 크기, 배율, 원본이 바라보는 방향(flip), 공격이 맞는 프레임(hitF), 동작별 (줄, 프레임 수, 초당 프레임)
 const WOLF_FORMS = [
-  { name: '새끼 늑대', cw: 123, ch: 105, ws: 0.85, flip: 1, hitF: 3, sh: 30, pv: [0, 123],
+  { name: '새끼 늑대', cw: 208, ch: 154, cx: 104, fy: 142, ws: 0.625, flip: 1, hitF: 3, sh: 30, pv: [43, 121],
     anim: { idle: { row: 0, n: 8, fps: 8 }, walk: { row: 1, n: 8, fps: 14 }, attack: { row: 2, n: 8, fps: 16 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 9, fps: 9 } } },
   { name: '지옥늑대', cw: 264, ch: 208, cx: 132, fy: 198, ws: 0.55, flip: -1, hitF: 4, sh: 30, pv: [52,161],
     anim: { idle: { row: 0, n: 10, fps: 9 }, walk: { row: 1, n: 10, fps: 15 }, attack: { row: 2, n: 8, fps: 16 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 8, fps: 9 } } },
@@ -728,7 +728,7 @@ const SNAIL_FORMS = [
 // 지옥엘프 궁수: 어린 지옥엘프(시작) -> Lv.10 루트: 성장한 지옥엘프(민첩) / 저주받은 해골 궁수(저체력·강한 한 방). 원본은 모두 오른쪽을 본다
 // aim: 화살이 나가는 높이(발 기준 키 비율), ax: 화살이 나가는 앞쪽 거리, pv: 카드·도감용 잘라내기 [x, 너비]
 const ARCHER_FORMS = [
-  { src: 'elf0', name: '어린 지옥엘프', cw: 203, ch: 115, ws: 0.9, flip: 1, hitF: 3, sh: 22, aim: 0.6, ax: 52, pv: [52, 110], rgb: '255,90,110', c1: '#e0505e', c2: '#ffb0b8',
+  { src: 'elf0', name: '어린 지옥엘프', cw: 224, ch: 174, cx: 112, fy: 162, ws: 0.625, flip: 1, hitF: 3, sh: 22, aim: 0.5710344827586207, ax: 74.88, pv: [52, 120], rgb: '255,90,110', c1: '#e0505e', c2: '#ffb0b8',
     anim: { idle: { row: 0, n: 6, fps: 8 }, walk: { row: 1, n: 8, fps: 14 }, attack: { row: 2, n: 4, fps: 14 }, hit: { row: 3, n: 5, fps: 14 }, death: { row: 4, n: 5, fps: 8 } } },
 ];
 const ARCHER_ROUTE_FORMS = {
@@ -759,11 +759,11 @@ const ARCHER_ROUTES = {
 const ROUTE_FORMS = {
   crimson: { 1: { src: 'blood', name: '혈랑', cw: 294, ch: 170, cx: 147, fy: 160, ws: 0.625, flip: -1, hitF: 3, sh: 30, pv: [69,155],
     anim: { idle: { row: 0, n: 8, fps: 8 }, walk: { row: 1, n: 7, fps: 14 }, attack: { row: 2, n: 6, fps: 14, fl: -1 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 7, fps: 9 } } } },
-  crimsonB: { 2: { src: 'blood2', name: '혈랑 (진화형)', cw: 157, ch: 86, ws: 1.6, flip: 1, hitF: 2, sh: 34, pv: [36, 86],
+  crimsonB: { 2: { src: 'blood2', name: '혈랑 (진화형)', cw: 376, ch: 200, cx: 188, fy: 188, ws: 0.625, flip: 1, hitF: 2, sh: 34, pv: [67, 242],
     anim: { idle: { row: 0, n: 5, fps: 8 }, walk: { row: 1, n: 6, fps: 13 }, attack: { row: 2, n: 5, fps: 14 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 5, fps: 8 } } } },
-  crimsonH: { 2: { src: 'holy', name: '성혈랑', cw: 163, ch: 93, ws: 1.5, flip: 1, hitF: 1, hits: [1, 2], hm: 0.50, sh: 36, pv: [34, 96],
+  crimsonH: { 2: { src: 'holy', name: '성혈랑', cw: 360, ch: 224, cx: 180, fy: 212, ws: 0.625, flip: 1, hitF: 1, hits: [1, 2], hm: 0.50, sh: 36, pv: [67, 226],
     anim: { idle: { row: 0, n: 5, fps: 8 }, walk: { row: 1, n: 5, fps: 12 }, attack: { row: 2, n: 4, fps: 12 }, hit: { row: 3, n: 2, fps: 8 }, death: { row: 4, n: 4, fps: 8 } } } },
-  crimsonF: { 2: { src: 'fwp', name: '타락한 혈랑', cw: 180, ch: 90, cx: 79, fy: 84, ws: 1.42, flip: 1, hitF: 2, sh: 38, pv: [17, 124],
+  crimsonF: { 2: { src: 'fwp', name: '타락한 혈랑', cw: 400, ch: 200, cx: 200, fy: 188, ws: 0.625, flip: 1, hitF: 2, sh: 38, pv: [65, 269],
     anim: { idle: { row: 0, n: 4, fps: 6 }, walk: { row: 1, n: 4, fps: 9 }, attack: { row: 2, n: 4, fps: 11 }, frenzy: { row: 3, n: 4, fps: 11 }, skill: { row: 4, n: 1, fps: 4 }, hit: { row: 5, n: 2, fps: 10 }, death: { row: 6, n: 3, fps: 5 } } } },   // 숨은 보스를 쓰러뜨리면 열린다 (공격은 물어뜯기 / 광폭을 번갈아)
   twin: {
     1: { src: 'twin', name: '쌍두 늑대', cw: 258, ch: 194, cx: 129, fy: 184, ws: 0.625, flip: 1, hitF: 3, hits: [3, 5], hm: 0.8, sh: 34, pv: [73,112],
@@ -784,9 +784,9 @@ const LAVA_FORMS = {
 };
 // 맹독 달팽이 (달팽이 1번째 루트): Lv.10 진화형 -> Lv.20 최종 진화. 원본은 왼쪽을 본다
 const VENOM_FORMS = {
-  1: { src: 'venom2', name: '진화한 독액 달팽이', cw: 228, ch: 160, cx: 114, fy: 150, ws: 0.75, flip: -1, hitF: 5, sh: 34, pv: [43,143,8,144], rgb: '190,90,255', c1: '#b45aff', c2: '#e3b8ff', tdm: 1.35, tr: 38, tl: 4.2,
+  1: { src: 'venom2', name: '진화한 독액 달팽이', cw: 320, ch: 192, cx: 160, fy: 180, ws: 0.625, flip: -1, hitF: 5, sh: 34, pv: [70, 180, 17, 165], rgb: '190,90,255', c1: '#b45aff', c2: '#e3b8ff', tdm: 1.35, tr: 38, tl: 4.2,
     anim: { idle: { row: 0, n: 8, fps: 8 }, walk: { row: 1, n: 8, fps: 12 }, attack: { row: 2, n: 7, fps: 12 }, hit: { row: 3, n: 6, fps: 14 }, death: { row: 4, n: 8, fps: 8 } } },
-  2: { src: 'venom3', name: '맹독 달팽이 (최종형)', cw: 338, ch: 154, cx: 169, fy: 144, ws: 0.9, flip: -1, hitF: 5, sh: 42, pv: [102,135,14,132], rgb: '215,70,255', c1: '#d046ff', c2: '#f0b8ff', tdm: 1.35, tr: 46, tl: 5.0,
+  2: { src: 'venom3', name: '맹독 달팽이 (최종형)', cw: 304, ch: 216, cx: 152, fy: 204, ws: 0.625, flip: -1, hitF: 5, sh: 42, pv: [39, 225, 18, 188], rgb: '215,70,255', c1: '#d046ff', c2: '#f0b8ff', tdm: 1.35, tr: 46, tl: 5.0,
     anim: { idle: { row: 0, n: 8, fps: 8 }, walk: { row: 1, n: 8, fps: 12 }, attack: { row: 2, n: 7, fps: 12 }, hit: { row: 3, n: 6, fps: 14 }, death: { row: 4, n: 9, fps: 8 } } },
 };
 // v5.13: 폭탄 달팽이 (달팽이 3번째 루트): 기본 공격이 폭탄 던지기 · 던질수록 폭탄이 커진다. 원본은 오른쪽을 본다. br/bdm: 폭발 반경·피해 배율
@@ -20916,7 +20916,7 @@ function startGame(char) {
 /* 캐릭터 카드 */
 const PV = {};
 function drawPreviews() {
-  const g1 = PV.wolf.getContext('2d'); g1.imageSmoothingEnabled = true; g1.imageSmoothingQuality = 'high'; g1.drawImage(hq(IMG.base), 0, 0, 369, 315, 3, 0, 123, 105);
+  const g1 = PV.wolf.getContext('2d'); g1.imageSmoothingEnabled = true; g1.imageSmoothingQuality = 'high'; { const d = WOLF_FORMS[0], f = Math.min(126 / d.pv[1], 100 / d.ch); g1.drawImage(IMG.base, d.pv[0], 0, d.pv[1], d.ch, (130 - d.pv[1] * f) / 2, 104 - d.ch * f, d.pv[1] * f, d.ch * f); }
   const g2 = PV.snail.getContext('2d'), r = SNAIL_RECTS[0], k = Math.min(126 / r[2], 100 / r[3]);
   g2.translate(130, 0); g2.scale(-1, 1); g2.drawImage(IMG.snail, r[0], r[1], r[2], r[3], (130 - r[2] * k) / 2, 104 - r[3] * k, r[2] * k, r[3] * k);
   const g3 = PV.archer.getContext('2d'), d0 = ARCHER_FORMS[0], H0 = hq(IMG.elf0), K0 = H0.width / IMG.elf0.width, f0 = Math.min(126 / d0.pv[1], 100 / d0.ch);
