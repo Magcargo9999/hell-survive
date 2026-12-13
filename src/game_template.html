@@ -757,7 +757,7 @@ const ARCHER_ROUTES = {
 };
 // 루트 전용 형태: 혈랑(1단계) / 쌍두(1단계) -> 삼두(최종). flip: 원본이 바라보는 방향(-1 = 왼쪽), hits: 공격 한 번에 타격이 들어가는 프레임, hm: 타격당 피해 배율
 const ROUTE_FORMS = {
-  crimson: { 1: { src: 'blood', name: '혈랑', cw: 294, ch: 170, cx: 147, fy: 160, ws: 0.625, flip: -1, hitF: 3, sh: 30, pv: [83,129],
+  crimson: { 1: { src: 'blood', name: '혈랑', cw: 294, ch: 170, cx: 147, fy: 160, ws: 0.625, flip: -1, hitF: 3, sh: 30, pv: [69,155],
     anim: { idle: { row: 0, n: 8, fps: 8 }, walk: { row: 1, n: 7, fps: 14 }, attack: { row: 2, n: 6, fps: 14, fl: -1 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 7, fps: 9 } } } },
   crimsonB: { 2: { src: 'blood2', name: '혈랑 (진화형)', cw: 157, ch: 86, ws: 1.6, flip: 1, hitF: 2, sh: 34, pv: [36, 86],
     anim: { idle: { row: 0, n: 5, fps: 8 }, walk: { row: 1, n: 6, fps: 13 }, attack: { row: 2, n: 5, fps: 14 }, hit: { row: 3, n: 4, fps: 14 }, death: { row: 4, n: 5, fps: 8 } } } },
