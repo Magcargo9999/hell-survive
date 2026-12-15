@@ -15,7 +15,7 @@ async def main():
         await pg.wait_for_function('__G.IMG&&__G.IMG.boss', timeout=90000)
         print('tiers', await ev(pg, "()=>{const G=__G,o={};o.open=G.OPEN_TIER;o.top=G.TOP_TIER;o.set=[39,40,44].map(t=>G.floorSet(t));o.cnt={};for(const t of [36,37,38,39,40,41,42,43,44]){const c={};for(let i=0;i<400;i++){const k=G.pickBossK(t);c[k]=(c[k]||0)+1}o.cnt[t+1]=c}return JSON.stringify(o)}"))
         for t in (only or [36, 37, 38, 39, 40, 41, 42, 43, 44]):
-            for bk in ({40: ['angel'], 44: ['twa']}.get(t) or {37: ['amk'], 38: ['amk', 'stl'], 39: ['hnt'], 41: ['angel', 'stl', 'amk'], 42: ['stl', 'hnt', 'byu']}.get(t) or ['ttn']):
+            for bk in ({40: ['angel'], 44: ['chr']}.get(t) or {37: ['amk'], 38: ['amk', 'stl'], 39: ['hnt'], 41: ['angel', 'stl', 'amk'], 42: ['stl', 'hnt', 'byu']}.get(t) or ['ttn']):
                 pg2 = await h301.newpage(b, 1280, 720); e2 = []
                 pg2.on('pageerror', lambda e: e2.append(str(e))); pg2.on('console', lambda m: e2.append(m.text) if m.type == 'error' else None)
                 await pg2.wait_for_function('__G.IMG&&__G.IMG.boss', timeout=90000)

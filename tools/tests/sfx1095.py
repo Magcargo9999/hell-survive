@@ -19,7 +19,7 @@ async def main():
         print('전체 키', len(keys), '재생 안 된 키', bad[:20])
         await pg.evaluate('window.__sfxLog = []')
         await pg.click('#etcBtn'); await pg.wait_for_timeout(300); await pg.click('#dotBtn'); await pg.wait_for_timeout(300)
-        ks = await pg.evaluate("[...document.querySelectorAll('#dotList .broB')].map(b => b.dataset.b)")
+        ks = await pg.evaluate("[...document.querySelectorAll('#dotList .broB[data-b]')].map(b => b.dataset.b)")
         only = os.environ.get('ONLY'); ks = only.split(',') if only else ks
         res = {}
         for k in ks:
