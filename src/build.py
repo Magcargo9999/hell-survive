@@ -129,7 +129,7 @@ ASSETS = {
     '__HFW__': 'heart/hfw.webp',
     '__DK__': 'dk/dk.webp',
     '__STL__': 'stl/stl.webp',
-    '__GOLDR__': 'gold/gold.webp', '__CHFLOOR__': 'chmap/chfloor.webp', '__CHDOT__': 'chmap/chdot.webp', '__CHSQ__': 'chmap/chsq.webp', '__TRI__': 'tri/tri.webp', '__CHPROPS__': 'chmap/chprops.webp', '__TMOB__': 'tar/tmob.webp', '__TTN__': 'tar/ttn.webp', '__HNT__': 'hnt/hnt.webp', '__PFLOOR__': 'pan/pfloor.webp', '__PPROPS__': 'pan/pprops.webp', '__PMAP__': 'pan/pmap.webp', '__TMAP__': 'tar/tmap.webp', '__TMAP2__': 'tar/tmap2.webp', '__SLM__': 'slm/slm.webp', '__SLMFX__': 'slm/slmfx.webp', '__TFLOOR__': 'tar/tfloor.webp', '__TPROPSI__': 'tar/tprops.webp',
+    '__GOLDR__': 'gold/gold.webp', '__CHFLOOR__': 'chmap/chfloor.webp', '__CHDOT__': 'chmap/chdot.webp', '__CHSQ__': 'chmap/chsq.webp', '__TRI__': 'tri/tri.webp', '__CHPROPS__': 'chmap/chprops.webp', '__TMOB__': 'tar/tmob.webp', '__PMOB__': 'pan/pmob.webp', '__TTN__': 'tar/ttn.webp', '__HNT__': 'hnt/hnt.webp', '__PFLOOR__': 'pan/pfloor.webp', '__PPROPS__': 'pan/pprops.webp', '__PMAP__': 'pan/pmap.webp', '__TMAP__': 'tar/tmap.webp', '__TMAP2__': 'tar/tmap2.webp', '__SLM__': 'slm/slm.webp', '__SLMFX__': 'slm/slmfx.webp', '__TFLOOR__': 'tar/tfloor.webp', '__TPROPSI__': 'tar/tprops.webp',
     '__BYU__': 'bny/bny.webp',
     '__DOK__': 'dok/dok.webp',
     '__DOKFX__': 'dokfx/dokfx.webp',
@@ -179,7 +179,7 @@ DEMO_MIN = '--demo-min' in sys.argv   # 인라인 스크립트를 terser로 압�
 if DEMO: sys.argv += ['--split', '--release']
 SPLIT = '--split' in sys.argv; DOTC = '--dotcheck' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
 DEMO_DROP = set('''PFXF PFXL GFLOOR GPROPS GMAP GMOB GNM SFLOOR SPROPS SMOB SMAP IFLOOR IPROPS IMOB FMOB FFLOOR FPROPS DMOB DFLOOR DPROPS FMAP DMAP IMAP
-  TMOB TTN HNT PFLOOR PPROPS PMAP TMAP TMAP2 TFLOOR TPROPSI BYU DOK DOKFX KNG VFT QN ADM ZOM IMP CVT SNK TIG TIGFX WHL WHLFX RUD RUDFX FRW LAD
+  TMOB PMOB TTN HNT PFLOOR PPROPS PMAP TMAP TMAP2 TFLOOR TPROPSI BYU DOK DOKFX KNG VFT QN ADM ZOM IMP CVT SNK TIG TIGFX WHL WHLFX RUD RUDFX FRW LAD
   BEAR BEARFX LIL LILFX STL TWA TWAFX AMK AMKFX AN3 AN3FX GRN HDOK'''.split()) if DEMO and '--demo-all' not in sys.argv else set()
 BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
 def url(p):   # 분리 배포: 내용 해시를 붙여 그림이 바뀌면 브라우저 캐시도 자동으로 새로 받는다
