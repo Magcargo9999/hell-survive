@@ -84,7 +84,7 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    for(const q of EB){ if(q._ig===undefined) q._ig=rnd()<(+window.__IGN||0.25); if(q._ig) continue; const dx=P.x-q.x,dy=P.y-q.y,d=Math.hypot(dx,dy); const R0=q.r+75; if(d<R0){ const sp=Math.hypot(q.vx,q.vy)||1,ux=q.vx/sp,uy=q.vy/sp; const along=dx*ux+dy*uy; if(along>-25){ const side=dx*(-uy)+dy*ux, sg=side>=0?1:-1, w=(R0-d)/R0; fx+=-uy*sg*w*2.4; fy+=ux*sg*w*2.4; fx+=dx/(d||1)*w*0.8; fy+=dy/(d||1)*w*0.8; } } }
    if(b.st==='dash'||b.st==='air'||b.st==='rDash'||b.st==='gcharge'||b.st==='pAir'){ const d=Math.hypot(P.x-b.x,P.y-b.y); if(d<b.r+120){fx+=(P.x-b.x)/(d||1);fy+=(P.y-b.y)/(d||1);} }
    return [fx,fy]; }
- const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} if(window.__TANK){P.max=P.hp=1e6;}   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
+ const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} if(window.__TANK){P.max=P.hp=1e6;} if(window.__HPF&&G.boss){G.boss.hp=G.boss.max*window.__HPF;}   /* v11.02 HPF: 마왕 체력을 이 비율로 놓고 시작(페이즈별 난이도) */   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
  while(bt<DUR && G.boss && (G.state==='play'||G.state==='levelup'||G.state==='evolve')){   /* v9.40: 보스전 중 레벨업(영혼 구슬)이 나와도 판이 끝나지 않게 */
    const b=G.boss; if(pump())continue; let TG=b; if(b.shield){ let bd=1e9; for(const q of G.enemies) if(q.kind==='skh'&&q.hp>0){ const dd=Math.hypot(q.x-P.x,q.y-P.y); if(dd<bd){bd=dd;TG=q;} } }
    let dx=TG.x-P.x,dy=TG.y-P.y,d=Math.hypot(dx,dy)||1; if(d<30){ const a=(Math.floor(bt*2)%8)*0.785; dx=-Math.cos(a)*30; dy=-Math.sin(a)*30; d=30; }
@@ -104,10 +104,10 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    if(P.skill&&P.skT<=0&&d<420&&!window.__NOCAST){G.cast();bcasts++;}
    if(god){P.hp=9999;} const hb=P.hp, st0=G.boss?G.boss.st:'-'; G.tick(dt); bt+=dt; if(P.hp<hb&&!(god&&hb-P.hp>5000)){bloss+=hb-P.hp; HL[st0]=(HL[st0]||0)+Math.round(hb-P.hp);}   /* v9.40: GOD에서 레벨업 등으로 체력이 최대치로 잘리는 건 피해로 안 센다 */
    if(G.state==='dead'){deadAt=bt;break;}
-   if(!G.arena||!G.arena.k){ if(P.y>1055)P.y=1055; } else if(G.arena.k==='angel'&&P.y>1740)P.y=1740;
+   if(G.arena&&G.arena.ice&&G.IMAP){ if(P.y>G.IMAP.start[1])P.y=G.IMAP.start[1]; } else if(G.arena&&G.arena.mush){ } else if(!G.arena||!G.arena.k){ if(P.y>1055)P.y=1055; }   /* v11.02: 팔각 광장(IMAP) 보스방은 출발점 아래(출구)로만 못 나가게 */ else if(G.arena.k==='angel'&&P.y>1740)P.y=1740;
  }
  rec.dm=Object.fromEntries(Object.entries(G.DMETER).map(([k,v])=>[G.dmName?G.dmName(k):k,Math.round(v)])); rec.unk=G.DUNK; rec.dboss=Object.fromEntries(Object.entries(G.DBOSS).map(([k,v])=>[G.dmName(k),Math.round(v)]));
- rec.boss={bdmg:G.boss?Math.round(G.boss.max-G.boss.hp):0,mx:G.boss?Math.round(G.boss.max):0,t:Math.round(bt),dead:G.state==='dead',left:G.boss?Math.round(G.boss.hp):0,loss:Math.round(bloss),hp0:Math.round(hp0),casts:bcasts,hl:HL};
+ rec.boss={bdmg:G.boss?Math.round(G.boss.max-G.boss.hp):0,mx:G.boss?Math.round(G.boss.max):0,t:Math.round(bt),dead:G.state==='dead',left:G.boss?Math.round(G.boss.hp):0,loss:Math.round(bloss),hp0:Math.round(hp0),casts:bcasts,hl:HL,st:G.boss?G.boss.st:'-',px:Math.round(P.x),py:Math.round(P.y),ar:G.arena?Object.keys(G.arena).filter(k=>G.arena[k]===true).join(','):'',state:G.state,tier:P.tier};
  return rec;
 }"""
 SEM=asyncio.Semaphore(int(os.environ.get('PAR','4')))
@@ -116,6 +116,7 @@ async def run(b,cfg):
         pg=await b.new_page(viewport={'width':800,'height':500})
         if os.environ.get('SEED'): await pg.add_init_script("(()=>{let a=%d*2654435761>>>0;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})()" % (cfg[8]*7+int(os.environ.get('SEED'))))
         await pg.goto(URL);await pg.wait_for_function('window.__G&&__G.ready',timeout=60000)
+        await pg.wait_for_function('!__G.allImgs || __G.allImgs()',timeout=180000,polling=500)   # v11.02 LAZY 그림(보스방·마왕)이 다 와야 enterArena가 바로 들어간다
         if os.environ.get('NOSPD'): await pg.evaluate('()=>{window.__NOSPD=1}')
         if os.environ.get('FW'): await pg.evaluate('()=>{window.__FW=1}')
         if os.environ.get('TWJ'): await pg.evaluate('(j)=>{window.__TW=JSON.parse(j)}',os.environ['TWJ'])
@@ -129,6 +130,7 @@ async def run(b,cfg):
         if os.environ.get('ANJ'): await pg.evaluate('(j)=>{window.__AN=JSON.parse(j)}',os.environ['ANJ'])
         if os.environ.get('NOEX'): await pg.evaluate('()=>{window.__NOEX=1}')
         if os.environ.get('TANK'): await pg.evaluate('()=>{window.__TANK=1}')
+        if os.environ.get('HPF'): await pg.evaluate('(d)=>{window.__HPF=d}',float(os.environ['HPF']))
         try: r=await pg.evaluate(JS,cfg)
         except Exception as e: r={'err':str(e)[:1500]}
         await pg.close();return r
