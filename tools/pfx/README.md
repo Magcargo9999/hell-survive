@@ -45,3 +45,6 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv
 ```
 그다음 `pfxs.json`을 템플릿 `const PXLS = …;` 한 줄에. 이어 붙이는 타일(참호 `sntrench`·균열 `sncrack`·빛줄기 `bylaser`·자력선 `stmag`·고통의 줄 `cvbeam`)은 원점이 왼쪽 끝이고 가로가 정확히 주기(32 또는 16px)여야 한다 — 칸 밖으로 빛(`glow`)이 새면 잘라 낸 폭이 달라져 이음매가 생긴다. pixelfx는 반투명 점(`dot` 알파)을 체크 무늬로 그리므로, 바닥 빛은 어두운 색을 꽉 칠하고 게임에서 'lighter'로 더해 그린다(`fheat`).
 
+## 마왕 기술 이펙트 3차 (v11.07)
+`pfxt.webp`(폭 2048). 영원의 온실주(`hs/gr-*`) · 파리지옥(`hs/vf-*`) · 해군 제독(`hs/ad-*`) · 티탄(`hs/tt-*`), 팔레트 `_gardpal.js`(도트 하트 `heart()` 포함). 사양 `specs_gard.json`, 시트 이름 `pfxt`, 템플릿 `const PXLT = …;`. 호를 따라 늘어놓는 타일은 게임의 `pfxArc`, 한 번짜리 그림을 기존 효과 목록의 진행도로 그릴 땐 `pfxP`.
+
