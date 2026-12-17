@@ -28,7 +28,7 @@ async def main():
             const S=W.sigil;if(!S){o.exo.push('nosigil');continue}const d=Math.hypot(S.x-P.x,S.y-P.y);o.sig=o.sig||[Math.round(d),G.inPoly(S.x,S.y)];o.pos=o.pos||P.posT;
             const h0=e.hp;P.x=S.x;P.y=S.y;for(let i=0;i<70&&W.sigil;i++)G.tick(1/60);o.exo.push(+(100*(h0-e.hp)/e.max).toFixed(2));o.vuln=W.vulnT>0;o.posAfter=P.posT;P.y+=200;}
           o.exoN=W.exoN;return o})()"""); out['exorcise'] = r
-        await ev(RESET, {}); await ev("(()=>{const G=__G,P=G.P,W=G.CHW;W.ghosts=[{x:P.x,y:P.y,a:0,t:5,warn:0.9,life:9,i:0}];G.tick(1/60);G.cam.x=(P.x+W.sigil.x)/2;G.cam.y=(P.y+W.sigil.y)/2})()"); await ev(RUN, 0.3); await shot(pg, 'possessed')
+        await ev(RESET, {}); await ev("(()=>{const G=__G,P=G.P,W=G.CHW;P.inv=0;P.shield=0;P.posImm=0;W.ghosts=[{x:P.x,y:P.y,a:0,t:5,warn:0.9,life:9,i:0}];G.tick(1/60);if(!W.sigil)return;G.cam.x=(P.x+W.sigil.x)/2;G.cam.y=(P.y+W.sigil.y)/2})()"); await ev(RUN, 0.3); await shot(pg, 'possessed')
         # 빙의 중 투사체 왜곡 · 2페이즈 스킬 카드 훔치기
         out['deflect'] = await ev("""(()=>{const G=__G,P=G.P;const a=[];for(let i=0;i<40;i++){const s={x:P.x,y:P.y,vx:460,vy:0,life:1,hit:new Set()};G.shards=[s];G.tick(1/60);a.push(Math.abs(Math.atan2(s.vy,s.vx)))}G.shards=[];return {max:+Math.max(...a).toFixed(2),min:+Math.min(...a).toFixed(2),lim:+G.CHR.posAng.toFixed(2)}})()""")
         out['steal'] = await ev("""(()=>{const G=__G,P=G.P,W=G.CHW,e=G.boss;P.posT=0;P.posImm=0;W.sigil=null;e.ph=2;P.up.blade=2;G.chrPossess();const o={stolen:W.stolen&&W.stolen.id,upDuring:P.up.blade};for(let i=0;i<30;i++)G.tick(1/60);o.blades=W.stBlades.length;G.chrExorcise();o.upAfter=P.up.blade;o.left=W.stolen;P.up.blade=0;return o})()""")
