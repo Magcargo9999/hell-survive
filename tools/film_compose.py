@@ -37,7 +37,7 @@ def frame(j, a=1.0):
   if pb_path and os.path.exists(pb_path): im.paste(panel(pb_path), (0, P2))
   else: d.rectangle([0, P2, W, P2 + PH], fill=(30, 20, 34)); text_c(d, P2 + PH // 2 - 30, '도트 촬영 대기', F(48), (120, 100, 130))
   chip(d, 24, P1 + 22, '전 · 코드로 그린 임시', F(32), (234, 229, 242), (42, 30, 61))
-  chip(d, 24, P2 + 22, '후 · 도트', F(32), (24, 12, 20), (255, 94, 69))
+  chip(d, 24, P2 + 22, '후 · 구체화', F(32), (24, 12, 20), (255, 94, 69))
   # 패턴 이름: 두 패널 사이 띠
   d.rectangle([0, P1 + PH, W, P2], fill=BG)
   cf = F(36); w = d.textlength(cap, font=cf); d.rectangle([W / 2 - w / 2 - 26, 158, W / 2 + w / 2 + 26, 158 + 50], fill=(255, 94, 69)); text_c(d, 164, cap, cf, (24, 12, 20))

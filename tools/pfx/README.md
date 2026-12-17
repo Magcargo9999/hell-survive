@@ -36,3 +36,12 @@ python3 <저장소>/tools/pfx/outline.py <저장소>/src/assets/pfx/pfxl.webp 0.
 cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_card.json /tmp/rawk && NOFADE=1 python3 pack.py <저장소>/src/assets/pfx /tmp/rawk pfxc 2048
 ```
 그다음 `pfxc.json`을 템플릿 `const PXLC = …;` 한 줄에. `NOFADE=1` = 칼날·구슬처럼 모양이 칸 끝까지 닿는 그림은 가장자리를 흐리지 않는다.
+
+## 마왕 기술 이펙트 2차 (v11.06)
+`pfxs.webp`(폭 2048). 불구렁이·영벌의 화염죄수(`hs/sn-*`·`cv-*`·`f-ember`, 팔레트 `_lavapal.js`) · 철식 강철이·반업수(`hs/st-*`·`by-*`, `_ironpal.js`) · 타락한 어인왕(`hs/kg-*`, `_seapal.js`).
+```bash
+cp tools/pfx/hs/*.js ~/ext/pixelfx/src/fx/hs/
+cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv && NOFADE=1 python3 pack.py <저장소>/src/assets/pfx /tmp/rawv pfxs 2048
+```
+그다음 `pfxs.json`을 템플릿 `const PXLS = …;` 한 줄에. 이어 붙이는 타일(참호 `sntrench`·균열 `sncrack`·빛줄기 `bylaser`·자력선 `stmag`·고통의 줄 `cvbeam`)은 원점이 왼쪽 끝이고 가로가 정확히 주기(32 또는 16px)여야 한다 — 칸 밖으로 빛(`glow`)이 새면 잘라 낸 폭이 달라져 이음매가 생긴다. pixelfx는 반투명 점(`dot` 알파)을 체크 무늬로 그리므로, 바닥 빛은 어두운 색을 꽉 칠하고 게임에서 'lighter'로 더해 그린다(`fheat`).
+
