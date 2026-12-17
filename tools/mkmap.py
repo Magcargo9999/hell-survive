@@ -19,6 +19,7 @@ ANCHORS = [
  ('보스 러시 전용 빌드 BRO(v10.27)', r'^const BRO = |^function broRender|^function brTierAt|^function brModsAt|^const BOSS_FLOOR'),
  ('8지옥 잡몹 TSPECIES(v10.26)', r'^let TSPECIES|^const TAR_MOB|^function buildTarSpecies'),
  ('타르타로스의 티탄(v10.25: 사슬 채찍·중력의 틈·대지 강타 초중력·형틀의 사슬 봉인·대차륜)', r'^const TTN = |^class TitanAI|^class TitanRock|^function ttnRiftBlock|^function updateTtnFx|^function drawTtnBoss'),
+ ('만균의 어머니(v11.03: 지하 10층 2지옥 최종 마왕 · 기둥·실 망 · 맥동/역류/낭종/세포 발화/뿌리 채찍 · 2페이즈 케이블·흡입 고리 · 코드 그림 임시)', r'^const MGN = |^class MgnAI|^class MgnPillar|^function mgnWorld|^function drawMgnBoss|^function mgnArt|^function mgnBreak'),
  ('코론존-레기온(v11.01: 지하 45층 최종 마왕 · 빙의/구마 · 포털 리코셰 · 촉수 · 절규 · 환영 왕관 찾기 · 코드 그림 임시)', r'^const CHR = |^class ChoronzonAI|^function chrWorld|^function drawChrBoss|^function chrArt'),
  ('종말의 쌍두천사(v10.61: 보스전 체험 · 부동 석상 · 극성 흡수 · 육비 가위질 · 피눈물 레이저 · 광륜 · 종말의 찬가)', r'^const TWA = |^class TwinAngelAI|^function twaWorld|^function initTwaBoss|^function drawTwaBoss|^function drawTwaFloor'),
  ('각성한 원숭이 마왕(v10.46: 보스전 체험 · 이속 공정 배율 amkK · 대지 파열·휠윈드·마그마 융기·폭주·환영 쇄도 · v10.51 무한 난타 baStrike · v10.52 광폭 질주 frenzyStart)', r'^const AMK = |^class AwakenedMonkeyAI|^function startAmkTrial|^function initAmkBoss|^function drawAmkBoss'),
