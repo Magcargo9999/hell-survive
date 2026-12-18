@@ -561,3 +561,4 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
 - 11.09 도트 확인에 보스방 점검: 마왕 없이 보스방 11곳에 들어가 걸어 다님 · G 걷는 곳(inPoly) 표시·출발점·출구·마왕 자리·좌표 · F 빠르게 걷기 (DOT_ROOMS·dotRoomGo·drawDotRoom, 테스트 room1109.py)
 - 11.10 넓은 화면에서 보스방 옆 빈 공간 — 보스방 그림이 화면보다 좁으면 그만큼 확대(arenaFit·ZM0, 맵·판정은 그대로, 테스트 fit1110.py)
 - 11.11 보스방 화면 맞춤 다시: v11.10 카메라 확대(캐릭터까지 커짐) 삭제 → 맵 가장자리 거울 연장 + 어둠(arenaEdge) · 폴리싱 세션 지침 docs/POLISH_BRIEF.md
+- 11.12 손맛(폴리싱 1묶음): 타격 정지 hitStop(피격 45ms · 정예 40ms · 미니·유니크·임프 60ms, 상한 60ms · 0.4초 쉼 · 실제 루프 feelDt에서만 — G.tick 테스트는 그대로) · 마왕 처치 느린 화면 slowMo(0.85초 ×0.3) · 큰 숫자 numSprBig(치명타·내 피격 22px + 튀어 오름) · 구슬 연속 음높이 orbRate · 레벨업 금빛 고리 · 설정 [화면 효과] SAVE.set.fx · '데미지 숫자' → '피해 숫자' (테스트 feel1112.py)
