@@ -825,7 +825,7 @@ function drawLavaPrev(c, form, route) {
 // 키메라: 3단계(기본 -> 1진화 -> 최종). 원본은 모두 오른쪽을 본다. ax/by: 칸 안에서 몸 중심 x · 발 y. 1진화부터 관통 에어슬래시, 최종 스킬은 천공 강하
 const CHIM_FORMS = [
   // 원본 칸은 거의 다 왼쪽을 본다(flip -1). 프레임마다 방향이 섞여 있어서 anim.fl(1 = 왼쪽, -1 = 오른쪽을 보는 칸)로 맞춘다
-  { src: 'chim1', name: '키메라 (미숙한 개체)', cw: 239, ch: 94, ax: 102, by: 89, ws: 1.0, flip: -1, hitF: 3, sh: 30, pv: [62, 23, 103, 66], rgb: '216,178,120', c1: '#d8b078', c2: '#f4e2b8',
+  { src: 'chim1', name: '키메라 (미숙한 개체)', cw: 308, ch: 180, ax: 121, by: 169, ws: 0.55, flip: -1, hitF: 3, sh: 30, pv: [52, 43, 174, 132], rgb: '216,178,120', c1: '#d8b078', c2: '#f4e2b8',
     anim: { idle: { row: 0, n: 7, fps: 8 }, walk: { row: 1, n: 9, fps: 13 }, attack: { row: 2, n: 8, fps: 14, fl: -1 }, hit: { row: 3, n: 3, fps: 12 }, death: { row: 4, n: 7, fps: 8, fl: -1 } } },
   { src: 'chim0', name: '키메라 (성장체)', cw: 309, ch: 188, ax: 161, by: 178, ws: 0.49, flip: -1, hitF: 2, sh: 34, pv: [49, 2, 217, 178], rgb: '226,190,130', c1: '#e2be82', c2: '#fff0c8',
     anim: { idle: { row: 0, n: 2, fps: 3 }, walk: { row: 1, n: 8, fps: 13 }, attack: { row: 2, n: 5, fps: 9 }, hit: { row: 3, n: 2, fps: 10 }, death: { row: 4, n: 6, fps: 8 } } },
