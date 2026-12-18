@@ -2293,7 +2293,7 @@ function enterArena() {
     if (bset === 'pan') { arena.mush = true; arena.ice = true; arena.pan = true; useIMap('pan'); }   // v10.39 10지옥 판데모니움 보스맵(타일 조합)
     else if (bset === 'tar') { arena.mush = true; arena.ice = true; arena.tar = true; useIMap(P.bossK === 'ttn' ? 'tar' : 'tar2'); }   // v10.25 8지옥 타르타로스 보스맵 (v10.41: 티탄만 보라 맵, 나머지 마왕은 푸른 맵 tar2)
     else if (bset === 'dosan') { arena.mush = true; arena.ice = true; arena.dosan = true; useIMap('dosan'); }   // v9.86 7지옥 보스맵
-    else if (bset === 'fire') { arena.mush = true; arena.ice = true; arena.fire = true; useIMap(true); }   // v9.53 팔열지옥 용암 보스맵(IMAP 지오메트리 재사용)
+    else if (bset === 'fire') { arena.mush = true; arena.ice = true; arena.fire = true; useIMap(true); loadFireDetail(); }   // v9.53 팔열지옥 용암 보스맵(IMAP 지오메트리 재사용)
     else if (bset === 'ice') { arena.mush = true; arena.ice = true; useIMap(false); }   // v9.02 백곰 마왕: 빙결 투기장
     else if (bset === 'gard' && IMG.gmap) { arena.mush = true; arena.gard = true; } else if (bset === 'sea' && IMG.smap) { arena.mush = true; arena.sea = true; loadSeaDetail(); } else if (bset === 'mush' && IMG.mmap) arena.mush = true;   // v6.52: 지하 6~10층은 마왕 4종 모두 버섯 보스맵   // v6.30: 타락천사는 전용 보스맵
     clearField();
@@ -4984,8 +4984,35 @@ const IMAP_PAN = (() => {
     start: J.start, cx: J.cx, cy: J.cy, bx: J.bx, by: J.by, exitY: J.exitY, itemY: J.itemY, skp: J.skp, img: 'pmap' };
 })();
 const useIMap = m => Object.assign(IMAP, m === 'pan' ? IMAP_PAN : m === 'tar2' ? IMAP_TAR2 : m === 'tar' ? IMAP_TAR : m === 'dosan' ? IMAP_DOSAN : m ? IMAP_FIRE : IMAP_ICE);
+let fireDetail = null, fireLoading = false;
+function loadFireDetail() {
+  if (fireDetail || fireLoading) return;
+  fireLoading = true;
+  const paths = [
+    'src/assets/fmap/fmap-upper-l.webp?v=5497431b',
+    'src/assets/fmap/fmap-upper-r.webp?v=88f3638e',
+    'src/assets/fmap/fmap-lower-l.webp?v=d9fd073b',
+    'src/assets/fmap/fmap-lower-r.webp?v=4cb4ed9d',
+  ];
+  Promise.all(paths.map(path => loadImg(path))).then(images => {
+    if (images.every((im, i) => im.width === 1152 && im.height === (i < 2 ? 1536 : 1179))) fireDetail = images;
+  }).catch(() => { /* 원본 팔열지옥 유지 */ }).finally(() => { fireLoading = false; });
+}
 function drawImap(cx, cy) {   // 보이는 조각만 정수 배율(nearest)로 — 그림이 아직 안 왔으면 광장만 옅은 얼음색
   const k = IMAP.s, ox = Math.round(W / 2 - cx), oy = Math.round(H / 2 - cy);
+  // 팔열지옥 중앙 4608px만 고해상도로 표시한다. 초광폭 화면의 양옆은 기존 원화로 채운다.
+  if (IMAP.img === 'fmap' && fireDetail) {
+    const left = ox + 1316, sm = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    const base = IMG.fmap;
+    if (base && (left > 0 || left + 4608 < W)) ctx.drawImage(base, ox, oy, IMAP.w, IMAP.h);
+    for (let i = 0; i < 4; i++) {
+      const im = fireDetail[i], x = left + (i % 2) * 2304, y = oy + (i < 2 ? 0 : 3072);
+      if (x < W && y < H && x + 2304 > 0 && y + im.height * 2 > 0) ctx.drawImage(im, x, y, 2304, im.height * 2);
+    }
+    ctx.imageSmoothingEnabled = sm;
+    return;
+  }
   const im = IMG[IMAP.img]; if (!im) { ctx.fillStyle = IMAP.img === 'fmap' ? '#2a1008' : '#0a1428'; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.beginPath(); IMAP.poly.forEach(([x, y], i) => i ? ctx.lineTo(ox + x, oy + y) : ctx.moveTo(ox + x, oy + y)); ctx.closePath(); ctx.fillStyle = IMAP.img === 'fmap' ? '#5a3a30' : '#9fc4e0'; ctx.fill(); ctx.restore(); return; }
   const sx = Math.max(0, Math.floor(-ox / k)), sy = Math.max(0, Math.floor(-oy / k)), ex = Math.min(IMAP.iw, Math.ceil((W - ox) / k)), ey = Math.min(IMAP.ih, Math.ceil((H - oy) / k));
   if (ex > sx && ey > sy) { const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(im, sx, sy, ex - sx, ey - sy, ox + sx * k, oy + sy * k, (ex - sx) * k, (ey - sy) * k); ctx.imageSmoothingEnabled = sm; }
@@ -16347,6 +16374,7 @@ class BossRushManager {
   enter() {
     const k = this.ord[this.i]; P.bossK = k; this.ph = 'fight'; P.tier = brTierAt(this.i, k); P.fset = rushFset(k); this.ldT = 0; this.t0 = gt;
     this.modifiers = brModsAt(this.i).slice(); this.gey = []; this.gyT = 0; this.cr = null; this.wind = null; this.crHitT = 0; P.o2 = KG.o2Max;
+    if (BR_SET[k] === 'fire') loadFireDetail();
     if (BR_SET[k] === 'sea') warmSea(); try { if (P.fset === 'mush' && IMG.mmap) mmapS(); } catch (_) {}
     skp = []; skSp = []; anOrbs = []; anFx = []; skDeath = null; anDeath = null; shkSp = []; shkFx = []; shkDeath = null; toxFl = []; toxFx = []; toxFog = null; DEBUFF.clearAll(); admFx = []; admBalls = []; admAnc = null; admPull = null; admDeath = null;
     enterArena();
@@ -22013,6 +22041,7 @@ function startGame(char) {
   }
   reset(curChar); markDex(curChar + ':0');
   P.tier = t; P.bossK = pickBossK(t); if (floorSet(t) === 'sea') setTimeout(warmSea, 0);
+  if (floorSet(t) === 'fire') setTimeout(loadFireDetail, 0);
   try { buildGardSpecies(); buildIceSpecies(); buildFireSpecies(); buildDosanSpecies(); buildTarSpecies(); buildPanSpecies(); } catch (_) {}
   P.fset = floorSet(t) === 'pan' && IMG.pfloor && IMG.pprops && PSPECIES.length ? 'pan' : floorSet(t) === 'tar' && IMG.tfloor && IMG.tprops && TSPECIES.length ? 'tar' : floorSet(t) === 'dosan' && IMG.dfloor && IMG.dprops && DSPECIES.length ? 'dosan' : floorSet(t) === 'fire' && IMG.ffloor && IMG.fprops && FSPECIES.length ? 'fire' : floorSet(t) === 'ice' && IMG.ifloor && IMG.iprops && ISPECIES.length ? 'ice' : floorSet(t) === 'gard' && IMG.gfloor && IMG.gprops && MSPECIES.length ? 'gard' : floorSet(t) === 'sea' && IMG.sfloor && IMG.sprops && SSPECIES.length ? 'sea' : floorSet(t) !== 'hell' && IMG.mfloor && IMG.mprops && MSPECIES.length ? 'mush' : 'hell';
   P.fee = t * 25; if (P.fee) { SAVE.shards -= P.fee; saveSave(); banner = { txt: `${floorName(t)} 도전! (참가비 ${P.fee})`, t: 3.5 }; }
