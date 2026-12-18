@@ -681,7 +681,7 @@
   <button id="etcClose" class="sm">닫기</button>
 </div>
 <div class="overlay" id="dotBox">
-  <h2>도트 확인 — 마왕 · 플레이어</h2>
+  <h2>도트 확인 — 마왕 · 보스방 · 플레이어</h2>
   <div class="panel" id="dotList"></div>
   <button id="dotClose" class="sm">닫기</button>
 </div>
@@ -1256,7 +1256,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.08';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.09';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -2299,12 +2299,13 @@ function enterArena() {
     clearField();
     const S0 = arena.mush ? BM().start : an ? AMAP.start : ARENA.start; P.x = S0[0]; P.y = S0[1]; cam.x = P.x; cam.y = P.y - 20; placeAllies();
     P.hp = P.max; P.healBank = P.max * 0.12;   // 마왕전은 체력을 가득 채우고 시작한다
-    spawnBoss(); itemT = 14;
+    if (!dotRoom) spawnBoss(); itemT = 14;   // v11.09 보스방 점검: 마왕 없이
     // v10.79 마왕전 시작 안내: 해 보면 알 수 있는 패턴·수치는 빼고, 모르면 손해 보는 새 규칙(BOSS_RULE)만 한 줄
     let tx = rush && rush.trial ? `${trialNm()} — 마왕전 체험 · 보상 없음` : rush ? `보스 러시 ${rush.round}/${BR_N} — ${BR_NAME[P.bossK]}\n맵 기믹: ${rush.modTxt()}` : sealed ? '출구가 봉인되었다 — 마왕을 쓰러뜨리는 수밖에 없다' : '마왕전 시작!';
     const rule = boss ? bossRule(boss) : '';
     if (rule) tx += '\n' + rule;
     bossInfo = rule; banner = { txt: tx, t: 7, c: sealed ? '#ff8a7a' : '#ffe28a' };
+    if (dotRoom) banner = { txt: dotRoomNm() + ' — 보스방 점검 (마왕 없음)', t: 4, c: '#ffe28a' };
   });
 }
 function exitArena() {
@@ -2867,8 +2868,8 @@ function enterBloodArena() {
     clearField();
     P.x = BMAP.start[0]; P.y = BMAP.start[1]; cam.x = P.x; cam.y = P.y - 20; placeAllies();
     P.hp = P.max; P.healBank = P.max * 0.12;
-    spawnFw(); itemT = 999;
-    banner = { txt: '타락한 혈랑왕이 깨어났다!\n도망칠 곳은 없다 — 쓰러뜨리거나, 쓰러지거나', t: 6, c: '#ff6a7a' };
+    if (!dotRoom) spawnFw(); itemT = 999;
+    banner = dotRoom ? { txt: dotRoomNm() + ' — 보스방 점검 (마왕 없음)', t: 4, c: '#ffe28a' } : { txt: '타락한 혈랑왕이 깨어났다!\n도망칠 곳은 없다 — 쓰러뜨리거나, 쓰러지거나', t: 6, c: '#ff6a7a' };   // v11.09
   });
 }
 function spawnFw() {
@@ -14492,6 +14493,7 @@ function render() {
   drawChrScreen(); drawMgnScreen();   // v11.03 · v11.01 코론존-레기온: 빙의 비네트 · 절규 섬광
   drawHntScreen(wx, wy);   // v10.38 암전의 사냥꾼: 어둠 레이어 + 그 위에 위험 표시(어둠 속에서도 보인다)
   drawQnScreen(wx, wy);   // v8.63 여왕: 매혹의 꽃가루
+  if (dotRoom && dotRoomG) drawDotRoom(wx, wy);   // v11.09 보스방 점검: 걷는 곳 표시
   drawVfScreen(wx, wy);   // v8.70 파리지옥 마왕: 붉은 안개 · 하트 파동
   drawKgScreen(wx, wy);   // v8.80 타락한 어인왕: 심해의 푸른빛
   drawWhScreen(wx, wy);   // v9.80 심해의 시체고래
@@ -22173,7 +22175,7 @@ function dotPlayGo(k, n = 0) {
   P.lvl = [1, 10, 20, 25][form | 0];
   const skOk = (form | 0) >= 2 || ((form | 0) === 1 && (ch === 'twins' || ch === 'octo' || (ch === 'ghost' && route === 'orb')));   // 1진화 스킬은 사용자가 요청한 예외만 (규칙 5)
   if (skOk) try { const uq = uniqueSkills(); if (uq.length && !P.skill) { P.skill = uq[0]; P.skT = 0; } } catch (e) { /* 스킬 없는 형태 */ }
-  P.hp = P.max; dotP = k;
+  P.hp = P.max; dotP = k; dotRoom = null;
   show('startBox', false); show('overBox', false); show('levelBox', false); show('pauseBox', false);
   state = 'play'; dotHud(true);
 }
@@ -22184,29 +22186,29 @@ function dotListRender() {
   const HN = ['1지옥 마왕성', '2지옥 버섯 동굴', '3지옥 악마 식물원', '4지옥 어인섬', '5지옥 팔한지옥', '6지옥 팔열지옥', '7지옥 업경의 심판정', '8지옥 타르타로스', '9지옥 판데모니움'];
   let h = '<div class="broT">마왕을 누르면 바로 보스방으로 들어간다 <small>늑대 Lv.1 · 죽지 않는다 · Esc 목록으로 · K 마왕 체력 −20%</small></div><div class="broG">';
   for (const k of Object.keys(hells).sort((a, b) => a - b)) h += `<div class="broH"><span>${HN[k] || (+k + 1) + '지옥'}</span>` + hells[k].map(q => `<button class="sm broB" data-b="${q[0]}">${q[1]}<i>${q[2] + 1}층</i></button>`).join('') + '</div>';
-  $('dotList').innerHTML = h + '</div>' + dotPlayerHtml();
-  $('dotList').querySelectorAll('.broB').forEach(b => b.onclick = () => b.dataset.p ? dotLiveGo(b.dataset.p, true) : dotLiveGo(b.dataset.b));
+  $('dotList').innerHTML = h + '</div>' + dotRoomHtml() + dotPlayerHtml();
+  $('dotList').querySelectorAll('.broB').forEach(b => b.onclick = () => b.dataset.p ? dotLiveGo(b.dataset.p, true) : b.dataset.r ? dotLiveGo(b.dataset.r, 'room') : dotLiveGo(b.dataset.b));
 }
 function dotLiveGo(k, pl) {
   if (!dotLive) { dotSnap = JSON.stringify(SAVE); saveLock = true; dotLive = true; }
-  show('etcBox', false); if (pl) dotPlayGo(k); else dotGo(k);
+  show('etcBox', false); if (pl === 'room') dotRoomGo(k); else if (pl) dotPlayGo(k); else dotGo(k);
 }
 function dotLiveEnd() {
-  dotLive = false; dotP = null; dotHud(false);
+  dotLive = false; dotP = null; dotRoom = null; dotRoomG = false; dotHud(false);
   if (dotSnap) { try { SAVE = JSON.parse(dotSnap); } catch (e) { /* 무시 */ } dotSnap = null; }
   saveLock = false; try { buildCards(); } catch (e) { /* 무시 */ }
 }
 function dotRender() {
   for (const id of ['diffRow', 'hellRow', 'diffDesc', 'menuRow', 'achBtn', 'chInfo', 'charCards', 'startBtn', 'hint', 'shardTxt']) { const el = $(id); if (el) el.style.display = 'none'; }
-  const h1 = document.querySelector('#startBox h1'); if (h1) h1.textContent = '도트 확인 — 마왕 · 플레이어';
+  const h1 = document.querySelector('#startBox h1'); if (h1) h1.textContent = '도트 확인 — 마왕 · 보스방 · 플레이어';
   const pr = document.querySelector('#startBox > p'); if (pr) pr.style.display = 'none';
   const pn = $('broPanel'); pn.style.display = 'block';
   const hells = {}; for (const q of DOT_LIST()) { const h = hellOf(q[2]); (hells[h] = hells[h] || []).push(q); }
   const HN = ['1지옥 마왕성', '2지옥 버섯 동굴', '3지옥 악마 식물원', '4지옥 어인섬', '5지옥 팔한지옥', '6지옥 팔열지옥', '7지옥 업경의 심판정', '8지옥 타르타로스', '9지옥 판데모니움'];
   let h = '<div class="broT">마왕을 누르면 바로 보스방으로 들어간다 <small>기본 캐릭터(늑대 Lv.1) · 체력 무한 · Esc 목록으로 · K 마왕 체력 −20%</small></div><div class="broG">';
   for (const k of Object.keys(hells).sort((a, b) => a - b)) h += `<div class="broH"><span>${HN[k] || (+k + 1) + '지옥'}</span>` + hells[k].map(q => `<button class="sm broB" data-b="${q[0]}">${q[1]}<i>${q[2] + 1}층</i></button>`).join('') + '</div>';
-  pn.innerHTML = h + '</div>' + dotPlayerHtml();
-  pn.querySelectorAll('.broB').forEach(b => b.onclick = () => b.dataset.p ? dotPlayGo(b.dataset.p) : dotGo(b.dataset.b));
+  pn.innerHTML = h + '</div>' + dotRoomHtml() + dotPlayerHtml();
+  pn.querySelectorAll('.broB').forEach(b => b.onclick = () => b.dataset.p ? dotPlayGo(b.dataset.p) : b.dataset.r ? dotRoomGo(b.dataset.r) : dotGo(b.dataset.b));
 }
 /* v10.83 마왕 그림(나중에 받는 그림)이 다 올 때까지 기다렸다가 들어간다 — 안 그러면 처음 몇 초는 옛 코드 그림(대체 그림)이 보였다 */
 function dotGo(k, n = 0) {
@@ -22216,7 +22218,7 @@ function dotGo(k, n = 0) {
   dotGo0(k);
 }
 function dotGo0(k) {
-  dotP = null;
+  dotP = null; dotRoom = null;
   amkMode = false; chMode = false; rushMode = false; practice = null; SAVE.diff.fw = false;
   curChar = 'wolf'; selChar = 'wolf'; audioInit();
   if (k === 'fw') { SAVE.fw.open = true; SAVE.fw.snap = { char: 'wolf', tier: 9 }; SAVE.shards = 1e8; startFw(); dotHud(true); return; }
@@ -22228,10 +22230,46 @@ function dotGo0(k) {
 }
 function dotHud(on) {
   let d = $('dotHud'); if (!d) { d = document.createElement('div'); d.id = 'dotHud'; d.style.cssText = 'position:fixed;left:12px;bottom:10px;z-index:50;padding:4px 10px;background:rgba(10,4,16,.78);color:#f6efe8;font:13px sans-serif;border:1px solid #8a5a48;pointer-events:none'; document.body.appendChild(d); }
-  d.textContent = dotP ? 'Esc 목록 · Space 스킬 · H 피격 모션 · J 사망 모션' : 'Esc 마왕 목록 · K 마왕 체력 −20%'; d.style.display = on ? 'block' : 'none';
+  d.textContent = dotRoom ? 'Esc 목록 · G 걷는 곳 표시 · F 빠르게 걷기' : dotP ? 'Esc 목록 · Space 스킬 · H 피격 모션 · J 사망 모션' : 'Esc 마왕 목록 · K 마왕 체력 −20%'; d.style.display = on ? 'block' : 'none';
+}
+/* v11.09 보스방 점검: 마왕 없이 그 보스방에 들어가 걸어 다니며 맵을 본다 — 죽지 않음 · G 걷는 곳 표시(못 가는 곳 붉게 · 출발점 초록 · 출구 파랑 · 마왕 나오는 자리 보라) · F 빠르게 걷기(×3) · Esc 목록
+   [그 맵을 쓰는 마왕 키, 이름] — 맵은 층과 마왕 키가 정하므로 본 게임과 같은 enterArena를 그대로 탄다. 새 보스맵을 만들면 여기에 한 줄 */
+const DOT_ROOMS = [['monkey', '1지옥 마왕성 성 안'], ['shk', '2지옥 버섯 동굴'], ['vft', '3지옥 악마 식물원 광장'], ['adm', '4지옥 어인섬'], ['bear', '5지옥 빙결 투기장'], ['cvt', '6지옥 용암 광장'], ['dok', '7지옥 업경의 심판정'],
+  ['ttn', '8지옥 타르타로스 (보라 · 티탄)'], ['hnt', '8·9지옥 타르타로스 (푸른)'], ['twa', '9지옥 지옥 성당'], ['fw', '숨은 마왕 혈랑왕 제단']];
+let dotRoom = null, dotRoomG = false;
+const dotRoomNm = () => { const r = DOT_ROOMS.find(q => q[0] === dotRoom); return r ? r[1] : '보스방'; };
+function dotRoomHtml() {
+  return '<div class="broT">보스방 — 누르면 마왕 없이 그 보스방에 들어간다 <small>죽지 않는다 · G 걷는 곳 표시 · F 빠르게 걷기 · Esc 목록으로</small></div><div class="broG"><div class="broH"><span>보스방</span>'
+    + DOT_ROOMS.map(q => `<button class="sm broB" data-r="${q[0]}">${q[1]}</button>`).join('') + '</div></div>';
+}
+function dotRoomGo(k, n = 0) {
+  const keys = (k === 'fw' ? ['bmap'] : (BR_IMGS[k] || [])).concat(['arena']).filter(q => SRC[q]);
+  if (!imgReady(keys) && n < 160) { if ($('hint')) $('hint').textContent = '보스방 그림 불러오는 중…'; setTimeout(() => dotRoomGo(k, n + 1), 250); return; }
+  if (dotLive) show('dotBox', false);
+  dotP = null; dotRoomG = false;
+  amkMode = false; chMode = false; rushMode = false; practice = null; SAVE.diff.fw = false;
+  curChar = 'wolf'; selChar = 'wolf'; audioInit();
+  if (k === 'fw') { SAVE.fw.open = true; SAVE.fw.snap = { char: 'wolf', tier: 9 }; SAVE.shards = 1e8; dotRoom = k; startFw(); dotHud(true); return; }
+  const t = Math.min(OPEN_TIER, BOSS_FLOOR[k] | 0);
+  reset('wolf'); markDex('wolf:0'); dotRoom = k;
+  P.tier = t; P.bossK = k; P.fset = floorSet(t); P.fee = 0; P.goal = null; P.miniDone = true; P.poisonSpawned = true; P.exitLeft = 0; P.need = 1e12;
+  show('startBox', false); show('overBox', false); show('levelBox', false); show('pauseBox', false);
+  state = 'play'; raiseCastle(); enterArena(); dotHud(true);
+}
+function drawDotRoom(wx, wy) {   // 화면 안을 20px 칸으로 훑어 inPoly(본 게임의 벽 판정) 밖을 붉게 — 그림과 판정이 어긋난 곳을 찾는다
+  if (!arena) return;
+  const ox = wx(0), oy = wy(0), G = 20;
+  ctx.save(); ctx.fillStyle = 'rgba(255,40,40,0.32)';
+  for (let sy = 0; sy < H; sy += G) for (let sx = 0; sx < W; sx += G) if (!inPoly(sx + G / 2 - ox, sy + G / 2 - oy)) ctx.fillRect(sx, sy, G, G);
+  const mark = (x, y, c, t) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(wx(x), wy(y), 9, 0, 6.283); ctx.fill(); ctx.font = '13px ' + FONT; ctx.fillStyle = '#fff'; ctx.fillText(t, wx(x) + 13, wy(y) + 4); };
+  const ex = arenaExit(); if (ex) { ctx.fillStyle = 'rgba(80,150,255,0.35)'; ctx.fillRect(wx(ex.x - ex.half), wy(ex.y), ex.half * 2, ex.y1 - ex.y); }
+  if (arena.k === 'blood') { mark(BMAP.start[0], BMAP.start[1], '#4cdc6a', '출발'); mark(BMAP.cx, BMAP.cy - 70, '#c070ff', '마왕'); }
+  else { const mu = arena.mush, S0 = mu ? BM().start : arena.k === 'angel' ? AMAP.start : ARENA.start; mark(S0[0], S0[1], '#4cdc6a', '출발'); mark(mu ? BM().bx : 657 * AS, mu ? BM().by : 760 * AS, '#c070ff', '마왕'); }
+  ctx.font = '14px ' + FONT; ctx.fillStyle = '#fff'; ctx.fillText(`x ${P.x | 0}  y ${P.y | 0}${inPoly(P.x, P.y) ? '' : '  (벽 밖)'}`, wx(P.x) + 24, wy(P.y) - 60);
+  ctx.restore();
 }
 function dotMenu() {
-  dotP = null;
+  dotP = null; dotRoom = null; dotRoomG = false;
   for (const id of ['overBox', 'levelBox', 'pauseBox', 'evoBox', 'routeBox']) { if ($(id)) show(id, false); }
   dotHud(false); show('startBox', true); state = 'menu'; reset('wolf'); buildCards();
 }
@@ -22239,6 +22277,8 @@ window.addEventListener('keydown', e => {
   if (!DOTC && !dotLive) return;
   if (isOpen('startBox')) return;
   if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (dotLive) { dotMenu(); show('dotBox', true); } else dotMenu(); }
+  else if (dotRoom && state === 'play' && e.code === 'KeyG') { e.stopImmediatePropagation(); dotRoomG = !dotRoomG; }   // v11.09 보스방 점검
+  else if (dotRoom && state === 'play' && e.code === 'KeyF') { e.stopImmediatePropagation(); if (P.dotFast) { P.spd = P.dotFast; P.dotFast = 0; } else { P.dotFast = P.spd; P.spd *= 3; } }
   else if (e.code === 'KeyK' && boss && boss.hp > 0) { e.stopImmediatePropagation(); hurtEnemy(boss, boss.max * 0.2); }
   else if (dotP && state === 'play' && e.code === 'KeyH') { e.stopImmediatePropagation(); P.hitT = 0.4; P.atkTimer = -1; }   // v10.99 피격 모션
   else if (dotP && state === 'play' && e.code === 'KeyJ') { e.stopImmediatePropagation(); state = 'dead'; P.anim = 'death'; P.animT = 0; deadT = 0; P.atkTimer = -1; }   // v10.99 사망 모션 (2.6초 뒤 되살아남)
@@ -23076,6 +23116,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.09', '도트 확인에 보스방 점검 추가 — 마왕 없이 보스방 11곳(마왕성·버섯 동굴·식물원·어인섬·빙결 투기장·용암 광장·업경의 심판정·타르타로스 보라/푸른·지옥 성당·혈랑왕 제단)에 들어가 걸어 다닌다. G = 걷는 곳 표시(못 가는 곳 붉게 · 출발점·출구·마왕 나오는 자리 · 내 좌표) · F = 빠르게 걷기'],
   ['v11.08', '마왕 기술 이펙트를 픽셀 이펙트로 (4차) — 스켈레톤 마왕 첨탑 결계선·참격파·영혼 불기둥·뼈 가시, 종말의 쌍두천사 대리석 팔·금팔찌·칼날 빛·손바닥 강타·튕김·흡수 고리·피눈물 그물 실, 마안 감시안 안광, 타락천사 심판의 빛 · 키메라 시작 형태·어인왕·어인섬과 팔열지옥 보스방 배경 고해상도 그림 반영'],
   ['v11.07', '마왕 기술 이펙트를 픽셀 이펙트로 (3차) — 영원의 온실주 냉기 장판·의식의 꽃 원·최면의 화분(글자 하트 대신 도트 하트)·꽃 피어남·시듦·꽃봉오리 폭발·떨어지는 유리 씨앗·가시 덩굴 채찍, 파리지옥 뱉는 해골·흡혈 핏방울·해골 자폭, 해군 제독 닻 물살·수병 소집 소용돌이·닻 쇠사슬, 티탄 대지 강타 충격파·사슬 채찍·중력 충격'],
   ['v11.06', '마왕 기술 이펙트를 픽셀 이펙트로 — 불구렁이가 지나간 용암 참호(식어 가면 굳은 껍질)·균열 예고·땅속 흙더미·포위 불길 고리·용광로 아가리·용암 덩어리·되돌아온 불티·흡입 바람, 영벌의 화염죄수 열기·머리 용광로·속죄의 고통 오라·달군 쇠사슬·고통의 줄·돌진 불티, 철식 강철이 쇳물 장판·쇳물 자국·흑철 브레스·자력선, 반업수 도산 칼날·업경 빛줄기·응시 고리의 눈, 타락한 어인왕(보스 러시·챌린지 산소존 포함) 산소 간헐천 바닥·물기둥·물거울·물살 탄·파도 고리·물줄기 사슬 · 영벌의 화염죄수 고해상도 본체에 맞춰 머리 용광로 자리를 고침'],
@@ -23528,7 +23569,7 @@ if (MBL) {   // v10.50 모바일: 전체화면 버튼(가로 고정 시도) · �
   let wl = null; const getWl = async () => { try { if (navigator.wakeLock && document.visibilityState === 'visible') wl = await navigator.wakeLock.request('screen'); } catch (_) {} };
   document.addEventListener('visibilitychange', getWl); addEventListener('pointerdown', getWl, { once: true });
 }
-window.__G = { snCrack, pfxAt, pfxLine, pfxFr, grnFloor, grnTop, GRW, GRN, VFW, VF, ADM, TTW, TTN, get admFx() { return admFx; }, get skp() { return skp; }, get skSp() { return skSp; }, get lasers() { return lasers; }, get anFx() { return anFx; }, TWW, TWA, get wallT() { return wallT; }, set wallT(v) { wallT = v; }, get mgn() { return mgn; }, set mgn(v) { mgn = v; }, MGN, MGW, MgnAI, mgnClear, mgnCells, mgnInset, mgnInTri, mgnBreak, mgnPath, mgnNb, mgnGaps, mgnInGap, mgnCables, mgnPods, mgnArm, mgnDmgMul, mgnBuild, get chr() { return chr; }, set chr(v) { chr = v; }, CHR, CHW, ChoronzonAI, chrClear, chrArmAdd, chrSweepAdd, chrProxyHit, chrPortals, chrScreamFail, chrDmgMul, hurtE: hurtEnemy, PRf: PR, nearestEnemy, chrGhosts, chrPossess, chrExorcise, chrScreamStart, chrLegionStart, chrLegionBreak, dotPlayGo, DOTP, dotListRender, dotMenu, dotLiveGo, sfx, bgmTick, sfxState: () => ({ ac: !!AC, st: AC && AC.state, buf: !!sfxBuf, dur: sfxBuf && sfxBuf.duration, bufB: !!sfxBufB, live: sfxLive }), SFXB, audioInit, BR, condItem, openFinal, openRoute, allImgs: () => imgReady(LAZY_IMG), showOver, collectItem, get banner2() { return banner; }, takeCard, UPGRADES, freezeE, cvChainStart, dotGo, dotMenu, pfx, PXL, get pfxs() { return pfxs; }, skImpact, skStart, bossLand, tierEx, eyeTent, toxGas, toxCore, admLand, admCannonBreak, KG, openChoice, get preTint() { return preTint; }, lagLog, HQ, TWA, TWW, TwinAngelAI, twaClear, twBladeAng, twRingInfo, twRingAt, twaBlock, twaDmgMul, twTears, twPurify, get twa() { return twa; }, set twa(v) { twa = v; }, castNova, get enemies() { return enemies; }, startBossTrial, AN3, an3Pick, an3Start, bossDefeated, get anV() { return anV; }, startFishWave, stepFishWave, SKILL_CD, FWAVE, hurtPlayer, die, inPoly, admInFan, AMK, AMW, amkK, amkS, startAmkTrial, get amk() { return amk; }, get rush() { return rush; }, ROUTE_TREE, routesAllSeen, takeCard, MASTER, m5on, freezeE, igniteX, procElem, SLM, SLW, slmMass, slmExPause, slmHit, get slm() { return slm; }, TILE, PAN, PANW, panHot, isPanVent, panClear, IMAP, IMAP_PAN, useIMap, GROUND, PF, PPROP_RECTS, HNT, HNW, HNTF, hntHidden, hntLampOn, hntVis, hntGap, get hnt() { return hnt; }, BOSS_HP, bossExPaused, TRI, TRW, TRIF, spawnTri, triStart, triBreak, triSf, feverTick, chStatsLive, chShardFxStep, openChMenu, enterChallenge, closeRoul, chMiniSpawn, chmOn, chmTile, CHM, CHP_RECTS, shkSpr, get ctx() { return ctx; }, BRO, BOSS_FLOOR, get broQ() { return broQ; }, set broQ(v) { broQ = v; }, BRO_OPT, brTierAt, brModsAt, broRender, TSPECIES, TTN, TTW, TitanAI, TitanRock, ttnClear, ttnExPause, ttnInGap, ttnHeavy, ttnSealApply, ttnSealAtk, get ttn() { return ttn; }, TAR, TARW, isTarSet, tarTile, TF, TPROP_RECTS, IMAP_TAR, updateTarField, STL, STLW, SteelEaterAI, IronChunk, stlClear, stlWipe, stlExPause, stlStack, get stlAI() { return stlAI; }, openDex, BYU, BYUW, BanupAI, byuClear, byuExPause, get byu() { return byu; }, pctMul, pctMelee, PCT_RATE, FISH, KN, castLostHead, get lhead() { return lhead; }, snMouth, snHall, tgArmsAt, tgC, tgCrossOm, tgDashDone, DOK, DOKW, DokkaebiAI, dokClear, dokZoneBox, dokSpinPath, get dok() { return dok; }, gunRoll1, gunHit, updateFish, openSlot, slotResult, slotSpin, WH, WHW, WhaleAI, whClear, whRoom, whLane, whLaneOk, whDexArt, get wh() { return wh; }, hq, hqLow, drawWolf, heatOn, heatArena, arenaRests, arenaRestNearest, openRoutePic, get banner() { return banner; }, isDosanSet, get DSPECIES() { return DSPECIES; }, buildDosanSpecies, BLADE, DF, DPROP_RECTS, dosanTile, imgReady, igniteX, procElem, startFw, spawnFw, spawnUniq, get cam() { return cam; }, TG, TGW, get tg() { return tg; }, tgClear, tgArms, tgCrossAt, tgInSafe, tgCxR, tgPatEnd, tgSafeSpot, tgCam, tgHold, TigerAI, HFUSE_HID, spawnFrw, frwAtk, FRW, spawnLad, lAtk, LAD, LADF, buildCards, rollHeartDrop, heartGain, disHeart, CHARS, inPoly, castSkill, get arena() { return arena; }, FISH, FWAVE, FISHA2, get fwaveQ() { return fwaveQ; }, SN, SNW, get sn() { return snAI; }, snClear, snHall, snEscapeR, pendingConds, rollCards, fishR, shardTotal, calcShards, heartBonus, CV, CVW, HellfirePatch, get cv() { return cvAI; }, cvClear, cvFurnace, pickBossK, get rushQ() { return rushQ; }, get FSPECIES() { return FSPECIES; }, heartMigrate, hRange, IMP, BLD, leadXY, leadDir, HEAT, FF, restNear, restNearest, restAt, updateHeat, isFireSet, fireTile, floorSet, clearGround: () => GROUND.clear(), get TOP_TIER() { return TOP_TIER; }, get OPEN_TIER() { return OPEN_TIER; }, lilArt, drawLilBody, LS, LSW, get ls() { return ls; }, FrostMirror, lsInWedge, lsIce, lsExPause, lsZone, lilDefeated, RD, RDW, RDF, rdOn, get rd() { return rd; }, KarmaBead, FrostMantra, IceLotus, rdAbsorb, rdInGap, rdExPause, rdSilence, rudDefeated, IMP, GoldImp, impOf, trySpawnImp, impDefeated, set impAt(v) { impAt = v; }, LUCK_N, PB, PBW, IMAP, IceWall, Fissure, IceSpear, segDist, FrostMgr, pbOn, pbClear, pbExPause, get pb() { return pb; }, gunMagN, ROLL, get lhead() { return lhead; }, KN, castLostHead, TW, isIceSlip, isIceSet, get ISPECIES() { return ISPECIES; }, ICE_SLIP, ICE_L, OPEN_TIER, TOP_TIER, renderHells, floorSet, pickFloor, iceTile, IF, get lhead() { return lhead; }, KN, isKnight, castLostHead, knightSlash, openGhostRoute, KNIGHT_FORMS, ghostForm, hTitle, relicIcon, heartMake, hOpt, heartBonus, calcShards, GRN, GRW, GRNF, spawnGrn, grnStart, grnPick, chAltarTick, chAltarOpen, chPactStart, chPactEnd, PACTS, chTime, chTime0, chDmgT, CH_HARD, CH, chBossPool, chClearedSets, chMobAvail, chSquad, chJackpot, chGoldKill, openRoul, roulSpin, roulApply, ROUL, get roul() { return roul; }, chReward, chCardPick, cardMax, chLoot, chCoins, chIMapAt, CH_IMAP_K, chBossCall, chEnterBoss, chMiniSpawn, chKill, drawMinimap, get CH_FIELD_NO() { return CH_FIELD_NO; }, set CH_FIELD_NO(v) { CH_FIELD_NO = v; }, bossWorldClear, chBossClean, cardDefs, cardView, ACH, achSync, achClear, openAch, KG, KGW, get kg() { return kg; }, AirGeyser, WaterMirror, MirrorBolt, kgIce, get shards() { return shards; }, set shards(v) { shards = v; }, VF, VFW, get vf() { return vf; }, VfTrap, VfSkull, VfHeart, vfLeech, fuseHearts, rerollHeart, heartBonus, renderFuse, setFu(v) { hFu = v; }, QN, QNW, get qn() { return qn; }, RootBind, SporeSack, QnMush, pickBossK, pctMelee, pctZone, updateDiff, skinG, bhKey, BH_ORDER, heartIcon, relicMaskOn, calcShards, isSlow, isLava, saveSave, svParse, spawnPlant, PL, get GSPECIES() { return GSPECIES; }, get plBalls() { return plBalls; }, synCard, freezeE, availSyn, SYNERGIES, dmName, FD, shkAdd, toxAdd, skSpawnPair, phoenixRevive, mirrorBlock, palPop, updateCutSaws, get shkSp() { return shkSp; }, get toxFl() { return toxFl; }, get zonesRef() { return zones; },
+window.__G = { DOT_ROOMS, dotRoomGo, get dotRoom() { return dotRoom; }, get dotRoomG() { return dotRoomG; }, snCrack, pfxAt, pfxLine, pfxFr, grnFloor, grnTop, GRW, GRN, VFW, VF, ADM, TTW, TTN, get admFx() { return admFx; }, get skp() { return skp; }, get skSp() { return skSp; }, get lasers() { return lasers; }, get anFx() { return anFx; }, TWW, TWA, get wallT() { return wallT; }, set wallT(v) { wallT = v; }, get mgn() { return mgn; }, set mgn(v) { mgn = v; }, MGN, MGW, MgnAI, mgnClear, mgnCells, mgnInset, mgnInTri, mgnBreak, mgnPath, mgnNb, mgnGaps, mgnInGap, mgnCables, mgnPods, mgnArm, mgnDmgMul, mgnBuild, get chr() { return chr; }, set chr(v) { chr = v; }, CHR, CHW, ChoronzonAI, chrClear, chrArmAdd, chrSweepAdd, chrProxyHit, chrPortals, chrScreamFail, chrDmgMul, hurtE: hurtEnemy, PRf: PR, nearestEnemy, chrGhosts, chrPossess, chrExorcise, chrScreamStart, chrLegionStart, chrLegionBreak, dotPlayGo, DOTP, dotListRender, dotMenu, dotLiveGo, sfx, bgmTick, sfxState: () => ({ ac: !!AC, st: AC && AC.state, buf: !!sfxBuf, dur: sfxBuf && sfxBuf.duration, bufB: !!sfxBufB, live: sfxLive }), SFXB, audioInit, BR, condItem, openFinal, openRoute, allImgs: () => imgReady(LAZY_IMG), showOver, collectItem, get banner2() { return banner; }, takeCard, UPGRADES, freezeE, cvChainStart, dotGo, dotMenu, pfx, PXL, get pfxs() { return pfxs; }, skImpact, skStart, bossLand, tierEx, eyeTent, toxGas, toxCore, admLand, admCannonBreak, KG, openChoice, get preTint() { return preTint; }, lagLog, HQ, TWA, TWW, TwinAngelAI, twaClear, twBladeAng, twRingInfo, twRingAt, twaBlock, twaDmgMul, twTears, twPurify, get twa() { return twa; }, set twa(v) { twa = v; }, castNova, get enemies() { return enemies; }, startBossTrial, AN3, an3Pick, an3Start, bossDefeated, get anV() { return anV; }, startFishWave, stepFishWave, SKILL_CD, FWAVE, hurtPlayer, die, inPoly, admInFan, AMK, AMW, amkK, amkS, startAmkTrial, get amk() { return amk; }, get rush() { return rush; }, ROUTE_TREE, routesAllSeen, takeCard, MASTER, m5on, freezeE, igniteX, procElem, SLM, SLW, slmMass, slmExPause, slmHit, get slm() { return slm; }, TILE, PAN, PANW, panHot, isPanVent, panClear, IMAP, IMAP_PAN, useIMap, GROUND, PF, PPROP_RECTS, HNT, HNW, HNTF, hntHidden, hntLampOn, hntVis, hntGap, get hnt() { return hnt; }, BOSS_HP, bossExPaused, TRI, TRW, TRIF, spawnTri, triStart, triBreak, triSf, feverTick, chStatsLive, chShardFxStep, openChMenu, enterChallenge, closeRoul, chMiniSpawn, chmOn, chmTile, CHM, CHP_RECTS, shkSpr, get ctx() { return ctx; }, BRO, BOSS_FLOOR, get broQ() { return broQ; }, set broQ(v) { broQ = v; }, BRO_OPT, brTierAt, brModsAt, broRender, TSPECIES, TTN, TTW, TitanAI, TitanRock, ttnClear, ttnExPause, ttnInGap, ttnHeavy, ttnSealApply, ttnSealAtk, get ttn() { return ttn; }, TAR, TARW, isTarSet, tarTile, TF, TPROP_RECTS, IMAP_TAR, updateTarField, STL, STLW, SteelEaterAI, IronChunk, stlClear, stlWipe, stlExPause, stlStack, get stlAI() { return stlAI; }, openDex, BYU, BYUW, BanupAI, byuClear, byuExPause, get byu() { return byu; }, pctMul, pctMelee, PCT_RATE, FISH, KN, castLostHead, get lhead() { return lhead; }, snMouth, snHall, tgArmsAt, tgC, tgCrossOm, tgDashDone, DOK, DOKW, DokkaebiAI, dokClear, dokZoneBox, dokSpinPath, get dok() { return dok; }, gunRoll1, gunHit, updateFish, openSlot, slotResult, slotSpin, WH, WHW, WhaleAI, whClear, whRoom, whLane, whLaneOk, whDexArt, get wh() { return wh; }, hq, hqLow, drawWolf, heatOn, heatArena, arenaRests, arenaRestNearest, openRoutePic, get banner() { return banner; }, isDosanSet, get DSPECIES() { return DSPECIES; }, buildDosanSpecies, BLADE, DF, DPROP_RECTS, dosanTile, imgReady, igniteX, procElem, startFw, spawnFw, spawnUniq, get cam() { return cam; }, TG, TGW, get tg() { return tg; }, tgClear, tgArms, tgCrossAt, tgInSafe, tgCxR, tgPatEnd, tgSafeSpot, tgCam, tgHold, TigerAI, HFUSE_HID, spawnFrw, frwAtk, FRW, spawnLad, lAtk, LAD, LADF, buildCards, rollHeartDrop, heartGain, disHeart, CHARS, inPoly, castSkill, get arena() { return arena; }, FISH, FWAVE, FISHA2, get fwaveQ() { return fwaveQ; }, SN, SNW, get sn() { return snAI; }, snClear, snHall, snEscapeR, pendingConds, rollCards, fishR, shardTotal, calcShards, heartBonus, CV, CVW, HellfirePatch, get cv() { return cvAI; }, cvClear, cvFurnace, pickBossK, get rushQ() { return rushQ; }, get FSPECIES() { return FSPECIES; }, heartMigrate, hRange, IMP, BLD, leadXY, leadDir, HEAT, FF, restNear, restNearest, restAt, updateHeat, isFireSet, fireTile, floorSet, clearGround: () => GROUND.clear(), get TOP_TIER() { return TOP_TIER; }, get OPEN_TIER() { return OPEN_TIER; }, lilArt, drawLilBody, LS, LSW, get ls() { return ls; }, FrostMirror, lsInWedge, lsIce, lsExPause, lsZone, lilDefeated, RD, RDW, RDF, rdOn, get rd() { return rd; }, KarmaBead, FrostMantra, IceLotus, rdAbsorb, rdInGap, rdExPause, rdSilence, rudDefeated, IMP, GoldImp, impOf, trySpawnImp, impDefeated, set impAt(v) { impAt = v; }, LUCK_N, PB, PBW, IMAP, IceWall, Fissure, IceSpear, segDist, FrostMgr, pbOn, pbClear, pbExPause, get pb() { return pb; }, gunMagN, ROLL, get lhead() { return lhead; }, KN, castLostHead, TW, isIceSlip, isIceSet, get ISPECIES() { return ISPECIES; }, ICE_SLIP, ICE_L, OPEN_TIER, TOP_TIER, renderHells, floorSet, pickFloor, iceTile, IF, get lhead() { return lhead; }, KN, isKnight, castLostHead, knightSlash, openGhostRoute, KNIGHT_FORMS, ghostForm, hTitle, relicIcon, heartMake, hOpt, heartBonus, calcShards, GRN, GRW, GRNF, spawnGrn, grnStart, grnPick, chAltarTick, chAltarOpen, chPactStart, chPactEnd, PACTS, chTime, chTime0, chDmgT, CH_HARD, CH, chBossPool, chClearedSets, chMobAvail, chSquad, chJackpot, chGoldKill, openRoul, roulSpin, roulApply, ROUL, get roul() { return roul; }, chReward, chCardPick, cardMax, chLoot, chCoins, chIMapAt, CH_IMAP_K, chBossCall, chEnterBoss, chMiniSpawn, chKill, drawMinimap, get CH_FIELD_NO() { return CH_FIELD_NO; }, set CH_FIELD_NO(v) { CH_FIELD_NO = v; }, bossWorldClear, chBossClean, cardDefs, cardView, ACH, achSync, achClear, openAch, KG, KGW, get kg() { return kg; }, AirGeyser, WaterMirror, MirrorBolt, kgIce, get shards() { return shards; }, set shards(v) { shards = v; }, VF, VFW, get vf() { return vf; }, VfTrap, VfSkull, VfHeart, vfLeech, fuseHearts, rerollHeart, heartBonus, renderFuse, setFu(v) { hFu = v; }, QN, QNW, get qn() { return qn; }, RootBind, SporeSack, QnMush, pickBossK, pctMelee, pctZone, updateDiff, skinG, bhKey, BH_ORDER, heartIcon, relicMaskOn, calcShards, isSlow, isLava, saveSave, svParse, spawnPlant, PL, get GSPECIES() { return GSPECIES; }, get plBalls() { return plBalls; }, synCard, freezeE, availSyn, SYNERGIES, dmName, FD, shkAdd, toxAdd, skSpawnPair, phoenixRevive, mirrorBlock, palPop, updateCutSaws, get shkSp() { return shkSp; }, get toxFl() { return toxFl; }, get zonesRef() { return zones; },
   bossDefeated, get IMG() { return IMG; },
   get ready() { return !!IMG.floorD; }, get state() { return state; }, get P() { return P; }, get enemies() { return enemies; }, get orbs() { return orbs; },
   get zones() { return zones; }, get ebul() { return ebul; }, get EYE() { return EYE; }, get shards() { return shards; }, get bigQ() { return bigQ; }, get bombQ() { return bombQ; }, get holyQ() { return holyQ; }, get afx() { return afx; }, get dashQ() { return dashQ; }, get beam() { return beam; }, get evo() { return evo; }, get choices() { return choices; },

@@ -22,6 +22,12 @@ async def main():
             st = await pg.evaluate("[__G.state, __G.boss && __G.boss.bk, Math.round(__G.boss.hp/__G.boss.max*100)]"); print(k, st)
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(600)
             print(' 목록 다시 열림', await pg.evaluate("document.getElementById('dotBox').classList.contains('show')"))
+        for k in ['bear', 'fw']:   # v11.09 보스방 점검
+            await pg.click(f'#dotList .broB[data-r="{k}"]')
+            await pg.wait_for_function("__G.state==='play' && !!__G.arena", timeout=60000); await pg.wait_for_timeout(1500)
+            await pg.keyboard.press('KeyG'); await pg.wait_for_timeout(300)
+            await pg.screenshot(path=f'build/chk/dotroom_{k}.png'); print('room', k, await pg.evaluate("[!!__G.boss, __G.dotRoom, __G.dotRoomG]"))
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(600)
         for k in ['fish:2', 'wolf:1:crimson', 'ghost:2k']:   # v10.99 플레이어
             await pg.click(f'#dotList .dpB[data-p="{k}"]')
             await pg.wait_for_function("__G.state==='play'", timeout=60000); await pg.wait_for_timeout(1500)
