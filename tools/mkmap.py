@@ -24,7 +24,7 @@ ANCHORS = [
  ('온실주·파리지옥·제독·티탄 pixelfx(v11.07: PXLT · pfxArc · pfxP)', r'^const PXLT = |^function pfxArc|^function pfxP'),
  ('스켈레톤·쌍두천사·마안·타락천사 pixelfx(v11.08: PXLU)', r'^const PXLU = '),
  ('보스방 점검 (v11.09 도트 확인: DOT_ROOMS·dotRoomGo·drawDotRoom)', r'^const DOT_ROOMS = '),
- ('보스방 맞춤 확대 (v11.10 arenaFit·ZM0)', r'^function arenaFit'),
+ ('보스방 밖 채우기 (v11.11 arenaEdge)', r'^function arenaEdge'),
  ('만균의 어머니(v11.03: 지하 10층 2지옥 최종 마왕 · 기둥·실 망 · 맥동/역류/낭종/세포 발화/뿌리 채찍 · 2페이즈 케이블·흡입 고리 · 코드 그림 임시)', r'^const MGN = |^class MgnAI|^class MgnPillar|^function mgnWorld|^function drawMgnBoss|^function mgnArt|^function mgnBreak'),
  ('코론존-레기온(v11.01: 지하 45층 최종 마왕 · 빙의/구마 · 포털 리코셰 · 촉수 · 절규 · 환영 왕관 찾기 · 코드 그림 임시)', r'^const CHR = |^class ChoronzonAI|^function chrWorld|^function drawChrBoss|^function chrArt'),
  ('종말의 쌍두천사(v10.61: 보스전 체험 · 부동 석상 · 극성 흡수 · 육비 가위질 · 피눈물 레이저 · 광륜 · 종말의 찬가)', r'^const TWA = |^class TwinAngelAI|^function twaWorld|^function initTwaBoss|^function drawTwaBoss|^function drawTwaFloor'),

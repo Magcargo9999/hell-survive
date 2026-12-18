@@ -560,3 +560,4 @@ CLAUDE.md에서 분리. 필요할 때만 `grep -n "키워드" docs/CHANGELOG.md`
   - 확인 스크린샷 `tools/tests/holy1108.py <skel|twa|angel>`(도트 확인 빌드). `twa1061`·`eye1028`·`an3_1057` 오류 없음.
 - 11.09 도트 확인에 보스방 점검: 마왕 없이 보스방 11곳에 들어가 걸어 다님 · G 걷는 곳(inPoly) 표시·출발점·출구·마왕 자리·좌표 · F 빠르게 걷기 (DOT_ROOMS·dotRoomGo·drawDotRoom, 테스트 room1109.py)
 - 11.10 넓은 화면에서 보스방 옆 빈 공간 — 보스방 그림이 화면보다 좁으면 그만큼 확대(arenaFit·ZM0, 맵·판정은 그대로, 테스트 fit1110.py)
+- 11.11 보스방 화면 맞춤 다시: v11.10 카메라 확대(캐릭터까지 커짐) 삭제 → 맵 가장자리 거울 연장 + 어둠(arenaEdge) · 폴리싱 세션 지침 docs/POLISH_BRIEF.md
