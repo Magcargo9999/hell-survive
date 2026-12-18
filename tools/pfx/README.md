@@ -48,3 +48,6 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv
 ## 마왕 기술 이펙트 3차 (v11.07)
 `pfxt.webp`(폭 2048). 영원의 온실주(`hs/gr-*`) · 파리지옥(`hs/vf-*`) · 해군 제독(`hs/ad-*`) · 티탄(`hs/tt-*`), 팔레트 `_gardpal.js`(도트 하트 `heart()` 포함). 사양 `specs_gard.json`, 시트 이름 `pfxt`, 템플릿 `const PXLT = …;`. 호를 따라 늘어놓는 타일은 게임의 `pfxArc`, 한 번짜리 그림을 기존 효과 목록의 진행도로 그릴 땐 `pfxP`.
 
+## 마왕 기술 이펙트 4차 (v11.08)
+`pfxu.webp`. 스켈레톤(`hs/sk-*`) · 타락천사 심판의 빛(`hs/an-judge`) · 쌍두천사(`hs/tw-*`, 흐린 칼날 줄은 `tw-blade` + `opts.dim`, 흡수 고리 핏빛은 `tw-absorb` + `opts.red`) · 마안 안광(`hs/ey-laser`), 팔레트 `_holypal.js`. 사양 `specs_holy.json`, 템플릿 `const PXLU = …;`.
+
