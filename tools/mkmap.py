@@ -27,6 +27,7 @@ ANCHORS = [
  ('보스방 밖 채우기 (v11.11 arenaEdge)', r'^function arenaEdge'),
  ('후처리 (v11.13 지옥별 색감 GRADE · 빛 번짐 drawBloom)', r'^const GRADE = |^function drawBloom'),
  ('안내 글 상자 bnBox (v11.14 — 카드 칩·가장자리 화살표가 비킴)', r'^let bnBox|^function edgeArrow'),
+ ('체력바 잔상 lagBar · 창 연출 fxClass (v11.15)', r'^function lagBar|^function fxClass'),
  ('손맛 (v11.12 타격 정지 hitStop · 느린 화면 slowMo · feelDt · 큰 숫자 numSprBig · orbRate)', r'^const HS = |^function numSprBig|^function orbRate'),
  ('만균의 어머니(v11.03: 지하 10층 2지옥 최종 마왕 · 기둥·실 망 · 맥동/역류/낭종/세포 발화/뿌리 채찍 · 2페이즈 케이블·흡입 고리 · 코드 그림 임시)', r'^const MGN = |^class MgnAI|^class MgnPillar|^function mgnWorld|^function drawMgnBoss|^function mgnArt|^function mgnBreak'),
  ('코론존-레기온(v11.01: 지하 45층 최종 마왕 · 빙의/구마 · 포털 리코셰 · 촉수 · 절규 · 환영 왕관 찾기 · 코드 그림 임시)', r'^const CHR = |^class ChoronzonAI|^function chrWorld|^function drawChrBoss|^function chrArt'),
