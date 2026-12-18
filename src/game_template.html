@@ -2295,7 +2295,7 @@ function enterArena() {
     else if (bset === 'dosan') { arena.mush = true; arena.ice = true; arena.dosan = true; useIMap('dosan'); }   // v9.86 7지옥 보스맵
     else if (bset === 'fire') { arena.mush = true; arena.ice = true; arena.fire = true; useIMap(true); }   // v9.53 팔열지옥 용암 보스맵(IMAP 지오메트리 재사용)
     else if (bset === 'ice') { arena.mush = true; arena.ice = true; useIMap(false); }   // v9.02 백곰 마왕: 빙결 투기장
-    else if (bset === 'gard' && IMG.gmap) { arena.mush = true; arena.gard = true; } else if (bset === 'sea' && IMG.smap) { arena.mush = true; arena.sea = true; } else if (bset === 'mush' && IMG.mmap) arena.mush = true;   // v6.52: 지하 6~10층은 마왕 4종 모두 버섯 보스맵   // v6.30: 타락천사는 전용 보스맵
+    else if (bset === 'gard' && IMG.gmap) { arena.mush = true; arena.gard = true; } else if (bset === 'sea' && IMG.smap) { arena.mush = true; arena.sea = true; loadSeaDetail(); } else if (bset === 'mush' && IMG.mmap) arena.mush = true;   // v6.52: 지하 6~10층은 마왕 4종 모두 버섯 보스맵   // v6.30: 타락천사는 전용 보스맵
     clearField();
     const S0 = arena.mush ? BM().start : an ? AMAP.start : ARENA.start; P.x = S0[0]; P.y = S0[1]; cam.x = P.x; cam.y = P.y - 20; placeAllies();
     P.hp = P.max; P.healBank = P.max * 0.12;   // 마왕전은 체력을 가득 채우고 시작한다
@@ -10134,7 +10134,19 @@ const TP = () => Math.min(P.tier | 0, 5);
 const floorSet = t => (t | 0) >= 40 ? 'pan' : (t | 0) >= 35 ? 'tar' : (t | 0) >= 30 ? 'dosan' : (t | 0) >= 25 ? 'fire' : (t | 0) >= 20 ? 'ice' : (t | 0) >= 15 ? 'sea' : (t | 0) >= 10 ? 'gard' : (t | 0) >= 5 ? 'mush' : 'hell';   // v7.10: 어인섬 · v8.64: 지하 11~15층 = 악마 식물원, 16~20층 = 어인섬
    // v6.52: 지하 6~10층 = 버섯 군락 맵 · 버섯형 악마 · 버섯 보스맵
 /* v7.13 어인섬 첫 장면 끊김 방지: 바닥 타일·소품·잡몹 그림을 한 번씩 미리 그려 GPU에 올려 둔다 */
+function loadSeaDetail() {
+  if (IMG.seaTop && IMG.seaBottom || seaDetailBusy) return;
+  seaDetailBusy = true;
+  Promise.all([loadImg('src/assets/sea/smap-upper.webp?v=9376902c'), loadImg('src/assets/sea/smap-lower.webp?v=e2950512')])
+    .then(([a, b]) => {
+      if (a.width === 1836 && a.height === 1536 && b.width === 1836 && b.height === 801) {
+        IMG.seaTop = a; IMG.seaBottom = b;
+      }
+    }).catch(() => { /* 원본 어인섬 유지 */ }).finally(() => { seaDetailBusy = false; });
+}
+let seaDetailBusy = false;
 function warmSea() {
+  loadSeaDetail();
   try {
     const c = mkCanvas(8, 8), g = c.getContext('2d');
     g.drawImage(IMG.sfloor, 0, 0, 42, 42, 0, 0, 8, 8); g.drawImage(IMG.sprops, 0, 0, 64, 64, 0, 0, 8, 8);
@@ -14151,6 +14163,14 @@ function render() {
       const k = GMAP.s, ox = Math.round(W / 2 - cx), oy = Math.round(H / 2 - cy), sx = Math.max(0, Math.floor(-ox / k)), sy = Math.max(0, Math.floor(-oy / k)), ex = Math.min(GMAP.iw, Math.ceil((W - ox) / k)), ey = Math.min(GMAP.ih, Math.ceil((H - oy) / k));
       if (ex > sx && ey > sy && IMG.gmap) { const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.gmap, sx, sy, ex - sx, ey - sy, ox + sx * k, oy + sy * k, (ex - sx) * k, (ey - sy) * k); ctx.imageSmoothingEnabled = sm; } }
     else if (arena.ice) drawImap(cx, cy);   // v9.02 빙결 투기장 (백곰 마왕)
+    else if (arena.sea && IMG.seaTop && IMG.seaBottom) {
+      // 판정용 SMAP.s는 그대로 두고 두 구역에 같은 카메라 원점을 사용한다.
+      const ox = Math.round(W / 2 - cx), oy = Math.round(H / 2 - cy), sm = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = false;
+      if (oy + 3072 > 0) ctx.drawImage(IMG.seaTop, ox, oy, SMAP.w, 3072);
+      if (oy + 3072 < H) ctx.drawImage(IMG.seaBottom, ox, oy + 3072, SMAP.w, SMAP.h - 3072);
+      ctx.imageSmoothingEnabled = sm;
+    }
     else if (arena.sea) {   // v7.16: 어인섬 보스맵은 원본 그림에서 보이는 조각만 정수 배율(nearest)로 그린다 (6배 확대 캔버스를 만들지 않음)
       const k = SMAP.s, ox = Math.round(W / 2 - cx), oy = Math.round(H / 2 - cy), sx = Math.max(0, Math.floor(-ox / k)), sy = Math.max(0, Math.floor(-oy / k)), ex = Math.min(SMAP.iw, Math.ceil((W - ox) / k)), ey = Math.min(SMAP.ih, Math.ceil((H - oy) / k));
       if (ex > sx && ey > sy && IMG.smap) { const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.smap, sx, sy, ex - sx, ey - sy, ox + sx * k, oy + sy * k, (ex - sx) * k, (ey - sy) * k); ctx.imageSmoothingEnabled = sm; } }
