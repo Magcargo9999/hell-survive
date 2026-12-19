@@ -715,7 +715,7 @@ try { document.fonts && document.fonts.load('bold 16px HSPix'); } catch (_) {}  
 /* ============================================================
  * 0. 기본 설정
  * ============================================================ */
-const SRC = { mgn: '__MGN__', mgnb: '__MGNB__', mgn2: '__MGN2__', mgn2b: '__MGN2B__', mgnp: '__MGNP__', mgnfx: '__MGNFX__', uiic: '__UIICON__', pfx: '__PFX__', pfxb: '__PFXB__', pfxl: '__PFXL__', pfxc: '__PFXC__', pfxf: '__PFXF__', pfxm: '__PFXM__', pfxs: '__PFXS__', pfxt: '__PFXT__', pfxu: '__PFXU__', twa: '__TWA__', twafx: '__TWAFX__', pfloor: '__PFLOOR__', pprops: '__PPROPS__', pmap: '__PMAP__', hnt: '__HNT__', tri: '__TRI__', chsq: '__CHSQ__', chdot: '__CHDOT__', chfloor: '__CHFLOOR__', chprops: '__CHPROPS__', goldr: '__GOLDR__', pmob: '__PMOB__', tmob: '__TMOB__', ttn: '__TTN__', tmap: '__TMAP__', tmap2: '__TMAP2__', slm: '__SLM__', slmfx: '__SLMFX__', amk: '__AMK__', amkfx: '__AMKFX__', an3: '__AN3__', an3fx: '__AN3FX__', tfloor: '__TFLOOR__', tprops: '__TPROPSI__', stl: '__STL__', byu: '__BYU__', dok: '__DOK__', dokfx: '__DOKFX__', whl: '__WHL__', whlfx: '__WHLFX__', frw: '__FRW__', lad: '__LAD__', fmap: '__FMAP__', dmap: '__DMAP__', imap: '__IMAP__', bear: '__BEAR__', bearfx: '__BEARFX__', fish1: '__FISH1__', fish2: '__FISH2__', snk: '__SNK__', tig: '__TIG__', tigfx: '__TIGFX__', cvt: '__CVT__', fmob: '__FMOB__', ffloor: '__FFLOOR__', fprops: '__FPROPS__', dmob: '__DMOB__', dfloor: '__DFLOOR__', dprops: '__DPROPS__', ifloor: '__IFLOOR__', iprops: '__IPROPS__', imob: '__IMOB__', kng: '__KNG__', vft: '__VFT__', qn: '__QN__', gmob: '__GMOB__', gnm: '__GNM__', zom: '__ZOM__', adm: '__ADM__', gfloor: '__GFLOOR__', gprops: '__GPROPS__', gmap: '__GMAP__', tox: '__TOX__', skelF: '__SKELF__', skelFa: '__SKELFA__', sktw: '__SKTW__', mimic: '__MIMIC__', sh: '__SH__', mfloor: '__MFLOOR__', mprops: '__MPROPS__', mmob: '__MMOB__', mmap: '__MMAP__', an2: '__AN2__', shk: '__SHK__', statue: '__STATUE__', sk_gunH: '__SKGUNH__', sk_ghostU: '__SKGHOSTU__', skA_ghostU: '__SKAGHOSTU__', sk_wolfB: '__SKWOLFB__', skA_wolfB: '__SKAWOLFB__', sk_gunE: '__SKGUNE__', heart: '__HEART__', hdok: '__HDOK__', hfuse: '__HFUSE__', hfuse3: '__HFUSE3__', relmask: '__RELMASK__', relkey: '__RELKEY__', relphoenix: '__RELPHOENIX__', relfang: '__RELFANG__', imp: '__IMP__', rud: '__RUD__', rudfx: '__RUDFX__', lil: '__LIL__', lfx: '__LILFX__', hfw: '__HFW__', dk: '__DK__', sk_wolfE: '__SKWOLFE__', sk_lizG: '__SKLIZG__', skA_lizG: '__SKALIZG__', sk_ghostG: '__SKGHOSTG__', sk_twS: '__SKTWS__', skA_twS: '__SKATWS__', skA_ghostG: '__SKAGHOSTG__', skA_gunH: '__SKAGUNH__', skA_gunE: '__SKAGUNE__', skA_wolfE: '__SKAWOLFE__', horse: '__HORSE__', sfloor: '__SFLOOR__', sprops: '__SPROPS__', smob: '__SMOB__', smap: '__SMAP__', mini: '__MINI__', snail: '__SNAIL__', base: '__ATLAS__', pup: '__PUP__', dark: '__DARK__', bug: '__BUG__', floor: '__FLOOR__', props: '__PROPS__', castle: '__CASTLE__', arena: '__ARENA__', boss: '__BOSS__', mobs: '__MOBS__', blood: '__BLOOD__', twin: '__TWIN__', triple: '__TRIPLE__', items: '__ITEMS__', drophb: '__DROPHB__', droppo: '__DROPPO__', blood2: '__BLOOD2__', holy: '__HOLY__', lavasn: '__LAVASN__', lavafx: '__LAVAFX__', venom2: '__VENOM2__', venom3: '__VENOM3__', venomfx: '__VENOMFX__', elf0: '__ELF0__', elf1: '__ELF1__', skel: '__SKEL__', chim0: '__CHIM0__', chim1: '__CHIM1__', chim2: '__CHIM2__', chimfx: '__CHIMFX__', flm1: '__FLM1__', flm2: '__FLM2__', flmfx: '__FLMFX__', drm1: '__DRM1__', drm2: '__DRM2__', drfx: '__DRFX__', arcr: '__ARCR__', arch: '__ARCH__', arfx: '__ARFX__', hlfx: '__HLFX__', slot: '__SLOT__', uniq: '__UNIQ__', eyem: '__EYEM__', relic: '__RELIC__', liz0: '__LIZ0__', liz1: '__LIZ1__', liz2: '__LIZ2__', liz3: '__LIZ3__', gh: '__GH__', grn: '__GRN__', gg: '__GG__', oc: '__OC__', lg: '__LG__', bs: '__BS__', tw0: '__TW0__', tw1: '__TW1__', tw2: '__TW2__', fwb: '__FWB__', fwp: '__FWP__', fwfx: '__FWFX__', bmap: '__BMAP__', skb: '__SKB__', skw: '__SKW__', cm: '__CM__', ab: '__AB__', an: '__AN__', anfx: '__ANFX__', amap: '__AMAP__', gun: '__GUN__', fish: '__FISH__' };
+const SRC = { chrSheet: 'src/assets/chr/chr.webp?v=2aba0496', mgn: '__MGN__', mgnb: '__MGNB__', mgn2: '__MGN2__', mgn2b: '__MGN2B__', mgnp: '__MGNP__', mgnfx: '__MGNFX__', uiic: '__UIICON__', pfx: '__PFX__', pfxb: '__PFXB__', pfxl: '__PFXL__', pfxc: '__PFXC__', pfxf: '__PFXF__', pfxm: '__PFXM__', pfxs: '__PFXS__', pfxt: '__PFXT__', pfxu: '__PFXU__', twa: '__TWA__', twafx: '__TWAFX__', pfloor: '__PFLOOR__', pprops: '__PPROPS__', pmap: '__PMAP__', hnt: '__HNT__', tri: '__TRI__', chsq: '__CHSQ__', chdot: '__CHDOT__', chfloor: '__CHFLOOR__', chprops: '__CHPROPS__', goldr: '__GOLDR__', pmob: '__PMOB__', tmob: '__TMOB__', ttn: '__TTN__', tmap: '__TMAP__', tmap2: '__TMAP2__', slm: '__SLM__', slmfx: '__SLMFX__', amk: '__AMK__', amkfx: '__AMKFX__', an3: '__AN3__', an3fx: '__AN3FX__', tfloor: '__TFLOOR__', tprops: '__TPROPSI__', stl: '__STL__', byu: '__BYU__', dok: '__DOK__', dokfx: '__DOKFX__', whl: '__WHL__', whlfx: '__WHLFX__', frw: '__FRW__', lad: '__LAD__', fmap: '__FMAP__', dmap: '__DMAP__', imap: '__IMAP__', bear: '__BEAR__', bearfx: '__BEARFX__', fish1: '__FISH1__', fish2: '__FISH2__', snk: '__SNK__', tig: '__TIG__', tigfx: '__TIGFX__', cvt: '__CVT__', fmob: '__FMOB__', ffloor: '__FFLOOR__', fprops: '__FPROPS__', dmob: '__DMOB__', dfloor: '__DFLOOR__', dprops: '__DPROPS__', ifloor: '__IFLOOR__', iprops: '__IPROPS__', imob: '__IMOB__', kng: '__KNG__', vft: '__VFT__', qn: '__QN__', gmob: '__GMOB__', gnm: '__GNM__', zom: '__ZOM__', adm: '__ADM__', gfloor: '__GFLOOR__', gprops: '__GPROPS__', gmap: '__GMAP__', tox: '__TOX__', skelF: '__SKELF__', skelFa: '__SKELFA__', sktw: '__SKTW__', mimic: '__MIMIC__', sh: '__SH__', mfloor: '__MFLOOR__', mprops: '__MPROPS__', mmob: '__MMOB__', mmap: '__MMAP__', an2: '__AN2__', shk: '__SHK__', statue: '__STATUE__', sk_gunH: '__SKGUNH__', sk_ghostU: '__SKGHOSTU__', skA_ghostU: '__SKAGHOSTU__', sk_wolfB: '__SKWOLFB__', skA_wolfB: '__SKAWOLFB__', sk_gunE: '__SKGUNE__', heart: '__HEART__', hdok: '__HDOK__', hfuse: '__HFUSE__', hfuse3: '__HFUSE3__', relmask: '__RELMASK__', relkey: '__RELKEY__', relphoenix: '__RELPHOENIX__', relfang: '__RELFANG__', imp: '__IMP__', rud: '__RUD__', rudfx: '__RUDFX__', lil: '__LIL__', lfx: '__LILFX__', hfw: '__HFW__', dk: '__DK__', sk_wolfE: '__SKWOLFE__', sk_lizG: '__SKLIZG__', skA_lizG: '__SKALIZG__', sk_ghostG: '__SKGHOSTG__', sk_twS: '__SKTWS__', skA_twS: '__SKATWS__', skA_ghostG: '__SKAGHOSTG__', skA_gunH: '__SKAGUNH__', skA_gunE: '__SKAGUNE__', skA_wolfE: '__SKAWOLFE__', horse: '__HORSE__', sfloor: '__SFLOOR__', sprops: '__SPROPS__', smob: '__SMOB__', smap: '__SMAP__', mini: '__MINI__', snail: '__SNAIL__', base: '__ATLAS__', pup: '__PUP__', dark: '__DARK__', bug: '__BUG__', floor: '__FLOOR__', props: '__PROPS__', castle: '__CASTLE__', arena: '__ARENA__', boss: '__BOSS__', mobs: '__MOBS__', blood: '__BLOOD__', twin: '__TWIN__', triple: '__TRIPLE__', items: '__ITEMS__', drophb: '__DROPHB__', droppo: '__DROPPO__', blood2: '__BLOOD2__', holy: '__HOLY__', lavasn: '__LAVASN__', lavafx: '__LAVAFX__', venom2: '__VENOM2__', venom3: '__VENOM3__', venomfx: '__VENOMFX__', elf0: '__ELF0__', elf1: '__ELF1__', skel: '__SKEL__', chim0: '__CHIM0__', chim1: '__CHIM1__', chim2: '__CHIM2__', chimfx: '__CHIMFX__', flm1: '__FLM1__', flm2: '__FLM2__', flmfx: '__FLMFX__', drm1: '__DRM1__', drm2: '__DRM2__', drfx: '__DRFX__', arcr: '__ARCR__', arch: '__ARCH__', arfx: '__ARFX__', hlfx: '__HLFX__', slot: '__SLOT__', uniq: '__UNIQ__', eyem: '__EYEM__', relic: '__RELIC__', liz0: '__LIZ0__', liz1: '__LIZ1__', liz2: '__LIZ2__', liz3: '__LIZ3__', gh: '__GH__', grn: '__GRN__', gg: '__GG__', oc: '__OC__', lg: '__LG__', bs: '__BS__', tw0: '__TW0__', tw1: '__TW1__', tw2: '__TW2__', fwb: '__FWB__', fwp: '__FWP__', fwfx: '__FWFX__', bmap: '__BMAP__', skb: '__SKB__', skw: '__SKW__', cm: '__CM__', ab: '__AB__', an: '__AN__', anfx: '__ANFX__', amap: '__AMAP__', gun: '__GUN__', fish: '__FISH__' };
 { const ti = document.getElementById('titleImg'); if (ti) ti.src = '__TITLE__'; }   // v10.53 메인 타이틀 그림
 const SNAIL_RECTS = [[3,218,153,144], [220, 0, 273, 208], [497, 0, 276, 208], [777, 0, 289, 214]];
 const PROP_RECTS = [[0, 0, 38, 48], [40, 0, 22, 49], [64, 0, 34, 48], [100, 0, 26, 44], [128, 0, 29, 44], [159, 0, 56, 44], [217, 0, 64, 59], [283, 0, 42, 44], [327, 0, 20, 48], [349, 0, 62, 62], [413, 0, 47, 64], [462, 0, 44, 56], [0, 66, 33, 62], [35, 66, 36, 56], [73, 66, 28, 57], [103, 66, 19, 29], [124, 66, 20, 46], [146, 66, 18, 28], [166, 66, 18, 23], [186, 66, 19, 31], [207, 66, 21, 31], [230, 66, 22, 30], [254, 66, 21, 18], [277, 66, 20, 19], [299, 66, 32, 50], [333, 66, 32, 49], [367, 66, 40, 46], [409, 66, 39, 46], [450, 66, 33, 45], [0, 130, 37, 45], [39, 130, 19, 29], [60, 130, 18, 29], [80, 130, 17, 18], [99, 130, 20, 19], [121, 130, 20, 20], [143, 130, 58, 60], [203, 130, 31, 54], [236, 130, 30, 54], [268, 130, 30, 54], [300, 130, 47, 53], [349, 130, 28, 53], [379, 130, 31, 53], [412, 130, 43, 41], [457, 130, 44, 40], [0, 192, 36, 11], [38, 192, 25, 16], [65, 192, 48, 11], [115, 192, 76, 57], [193, 192, 43, 49], [238, 192, 21, 21], [261, 192, 35, 45], [298, 192, 50, 38], [350, 192, 67, 77], [419, 192, 53, 57], [0, 271, 45, 79], [47, 271, 53, 24], [102, 271, 32, 36], [136, 271, 59, 53]];
@@ -2225,7 +2225,7 @@ const ARENA = {
 ARENA.w = Math.round(ARENA.w * AS); ARENA.h = Math.round(ARENA.h * AS); ARENA.start = ARENA.start.map(v => v * AS); ARENA.poly = ARENA.poly.map(([x, y]) => [x * AS, y * AS]);
 const EXIT_Y = 1075 * AS, EXIT_HOLD = 1.3, FORCE_T = 9, REGRACE = 90;   // 출구 구역 y, 출구에 머무는 시간, 강제 입장 카운트, 퇴장 후 재입장까지
 /* v6.52 지하 6~10층 보스맵 (버섯 성채): 받은 그림(1448×1086)을 1.5배 · 마왕 전부 여기서 싸운다(v7.20 거대 버섯마귀 포함). 바닥 다각형은 벽 안쪽 · 아래 계단이 출구 · 가운데 기둥 무더기는 장식(충돌 없음) */
-const MMAP = { s: 1.5, iw: 1448, ih: 1086,
+const MMAP = { s: 1.455, iw: 1448, ih: 1086,
   poly: [[445, 128], [598, 128], [602, 165], [655, 168], [662, 150], [788, 150], [796, 168], [846, 165], [852, 128], [1003, 128], [1012, 280], [1095, 300], [1232, 305], [1252, 330], [1252, 695], [1205, 712], [1095, 745], [1030, 800], [1003, 878], [855, 880], [800, 905], [795, 1086],
     [658, 1086], [652, 905], [598, 880], [447, 878], [420, 800], [355, 745], [243, 712], [198, 692], [196, 330], [216, 305], [350, 300], [437, 282]],
   start: [725, 830], cx: 725, cy: 500, bx: 725, by: 450, exitY: 950, itemY: 860, skp: [[330, 520], [1120, 520], [725, 250]] };
@@ -2235,7 +2235,7 @@ const MMAP = { s: 1.5, iw: 1448, ih: 1086,
 const SMAP = { s: 6, iw: 612, ih: 779,   // v7.16: 보스방 3배 → 6배 (가로·세로 2배 = 넓이 4배)
 
   poly: [[268, 165], [332, 165], [336, 235], [372, 242], [430, 262], [478, 300], [492, 345], [470, 388], [420, 415], [338, 428], [338, 770], [262, 770], [262, 428], [182, 415], [132, 388], [110, 345], [124, 300], [172, 262], [230, 242], [264, 235]],
-  start: [300, 600], cx: 300, cy: 330, bx: 300, by: 210, exitY: 700, itemY: 650, skp: [[160, 335], [440, 335], [300, 245]] };
+  start: [300, 560], cx: 300, cy: 330, bx: 300, by: 210, exitY: 700, itemY: 650, skp: [[160, 335], [440, 335], [300, 245]] };
 { const k = SMAP.s; SMAP.w = Math.round(SMAP.iw * k); SMAP.h = Math.round(SMAP.ih * k); SMAP.poly = SMAP.poly.map(([x, y]) => [x * k, y * k]); SMAP.skp = SMAP.skp.map(([x, y]) => [x * k, y * k]);
   for (const f of ['cx', 'cy', 'bx', 'by', 'exitY', 'itemY']) SMAP[f] *= k; SMAP.start = SMAP.start.map(v => v * k); }
 /* v8.30 지하 16~20층 보스맵 (악마 식물원 광장): 받은 예시 보스맵(932×970)을 3배 nearest · 가운데 원형 광장 + 위 계단 + 아래 계단(출발·출구) · 독 연못은 바깥(못 들어감) */
@@ -2305,7 +2305,7 @@ function enterArena() {
     const sealed = P.exitLeft <= 0, an = P.bossK === 'angel';
     arena = an ? { sealed, hold: 0, k: 'angel' } : { sealed, hold: 0 }; if (castle) castle.force = 0;
     const bset = arenaSetOf();   // v9.30: 보스방 맵은 층(지옥)이 정한다 — 마왕이 누구든 같은 맵 (보스 러시만 마왕별 맵)
-    if (bset === 'pan') { arena.mush = true; arena.ice = true; arena.pan = true; useIMap('pan'); }   // v10.39 10지옥 판데모니움 보스맵(타일 조합)
+    if (bset === 'pan') { arena.mush = true; arena.ice = true; arena.pan = true; useIMap('pan'); loadCathedral(); }   // v10.39 10지옥 판데모니움 보스맵(타일 조합)
     else if (bset === 'tar') { arena.mush = true; arena.ice = true; arena.tar = true; useIMap(P.bossK === 'ttn' ? 'tar' : 'tar2'); }   // v10.25 8지옥 타르타로스 보스맵 (v10.41: 티탄만 보라 맵, 나머지 마왕은 푸른 맵 tar2)
     else if (bset === 'dosan') { arena.mush = true; arena.ice = true; arena.dosan = true; useIMap('dosan'); }   // v9.86 7지옥 보스맵
     else if (bset === 'fire') { arena.mush = true; arena.ice = true; arena.fire = true; useIMap(true); loadFireDetail(); }   // v9.53 팔열지옥 용암 보스맵(IMAP 지오메트리 재사용)
@@ -4981,6 +4981,12 @@ const IMAP_DOSAN = (() => {
     poly: [[X0 + c, Y0], [X1 - c, Y0], [X1, Y0 + c], [X1, Y1 - c], [X1 - c, Y1], [cx1, Y1], [cx1, Yb], [cx0, Yb], [cx0, Y1], [X0 + c, Y1], [X0, Y1 - c], [X0, Y0 + c]],
     start: [2090, 3165], cx: 2100, cy: 1727, bx: 2100, by: 1290, exitY: 3565, itemY: 2545, skp: [[1400, 1727], [2800, 1727], [2100, 1167]], img: 'dmap' };
 })();
+{
+  const m = IMAP_DOSAN, ratio = 0.96;
+  for (const key of ['s','w','h','X0','X1','Y0','Y1','c','cx','cy','bx','by','exitY','itemY']) m[key] *= ratio;
+  const scale = xy => xy.map(v => v * ratio);
+  m.start = scale(m.start); m.poly = m.poly.map(scale); m.skp = m.skp.map(scale);
+}
 /* v10.25 8지옥 타르타로스 보스맵(받은 타일셋 안내 시트의 '보스 아레나' 예시 그림 608×777 ×4 nearest, `tools/atlas/tar_build.py`) — 같은 IMAP 지오메트리 재사용 · 광장 팔각형 X 160~2272 · Y 740~2360 · 아래 계단 출구 */
 const IMAP_TAR = (() => {
   const k = 4, X0 = 160, X1 = 2272, Y0 = 740, Y1 = 2360, c = 400, cx0 = 1088, cx1 = 1360, Yb = 2980;
@@ -4999,11 +5005,19 @@ const IMAP_TAR2 = (() => {   // 그림은 리샘플 없이 616×784 원본 픽�
    가운데 룬 광장 팔각형 X 675~2526 · Y 1800~3480 + 위 계단 → 옥좌 단상 · 아래 길·계단 → 아래 단상(시작) → 출구 계단 · 좌우 다리 → 옆 단상 · 대각 다리 4개 → 모서리 단상 · 옆 판석
    걷는 곳 다각형 = 손으로 잡은 바닥 영역의 윤곽(cv2) · 볼록하지 않음. (v10.59의 시트 조합 맵 `pmap2_build.py`는 폐기) */
 const IMAP_PAN = (() => {
-  const k = 3, J = {"iw":1067,"ih":1474,"X0":675,"X1":2526,"Y0":1800,"Y1":3480,"c":540,"cx":1599,"cy":2640,"bx":1599,"by":2100,"start":[1599,4116],"exitY":4356,"itemY":3360,"skp":[[915,2640],[2286,2640],[1599,2160]],"poly":[[885,1005],[885,1308],[1491,1311],[1491,1797],[1212,1800],[1017,1995],[657,1674],[639,1695],[615,1674],[387,1674],[327,1734],[327,1890],[387,1950],[615,1950],[675,1890],[678,1869],[924,2088],[672,2340],[669,2655],[615,2592],[615,2334],[84,2334],[84,2616],[345,2616],[330,2637],[330,2793],[390,2853],[600,2853],[669,2775],[672,2940],[918,3186],[651,3447],[600,3396],[390,3396],[330,3456],[330,3624],[390,3684],[600,3684],[1011,3282],[1212,3480],[1488,3480],[1491,3891],[900,3894],[900,4188],[1104,4191],[1104,4419],[2100,4419],[2100,4191],[2304,4188],[2304,3894],[1719,3894],[1716,3483],[1983,3480],[2184,3279],[2601,3684],[2811,3684],[2871,3624],[2871,3456],[2811,3396],[2601,3396],[2547,3447],[2277,3186],[2523,2940],[2526,2775],[2541,2778],[2541,2793],[2601,2853],[2811,2853],[2871,2793],[2871,2637],[2856,2616],[3117,2616],[3117,2334],[2586,2334],[2586,2592],[2541,2637],[2541,2652],[2526,2655],[2523,2340],[2274,2088],[2523,1866],[2526,1890],[2586,1950],[2814,1950],[2874,1890],[2874,1734],[2814,1674],[2586,1674],[2562,1698],[2541,1674],[2181,1995],[1983,1800],[1716,1797],[1716,1311],[2316,1308],[2316,1005],[1719,1005],[1716,990],[1491,990],[1488,1005]]};
+  const k = 3, J = {"iw":1067,"ih":1474,"X0":675,"X1":2526,"Y0":1800,"Y1":3480,"c":540,"cx":1599,"cy":2640,"bx":1599,"by":2100,"start":[1599,3960],"exitY":4356,"itemY":3360,"skp":[[915,2640],[2286,2640],[1599,2160]],"poly":[[885,1005],[885,1308],[1491,1311],[1491,1797],[1212,1800],[1017,1995],[657,1674],[639,1695],[615,1674],[387,1674],[327,1734],[327,1890],[387,1950],[615,1950],[675,1890],[678,1869],[924,2088],[672,2340],[669,2655],[615,2592],[615,2334],[84,2334],[84,2616],[345,2616],[330,2637],[330,2793],[390,2853],[600,2853],[669,2775],[672,2940],[918,3186],[651,3447],[600,3396],[390,3396],[330,3456],[330,3624],[390,3684],[600,3684],[1011,3282],[1212,3480],[1488,3480],[1491,3891],[900,3894],[900,4188],[1104,4191],[1104,4419],[2100,4419],[2100,4191],[2304,4188],[2304,3894],[1719,3894],[1716,3483],[1983,3480],[2184,3279],[2601,3684],[2811,3684],[2871,3624],[2871,3456],[2811,3396],[2601,3396],[2547,3447],[2277,3186],[2523,2940],[2526,2775],[2541,2778],[2541,2793],[2601,2853],[2811,2853],[2871,2793],[2871,2637],[2856,2616],[3117,2616],[3117,2334],[2586,2334],[2586,2592],[2541,2637],[2541,2652],[2526,2655],[2523,2340],[2274,2088],[2523,1866],[2526,1890],[2586,1950],[2814,1950],[2874,1890],[2874,1734],[2814,1674],[2586,1674],[2562,1698],[2541,1674],[2181,1995],[1983,1800],[1716,1797],[1716,1311],[2316,1308],[2316,1005],[1719,1005],[1716,990],[1491,990],[1488,1005]]};
   return { s: k, iw: J.iw, ih: J.ih, w: J.iw * k, h: J.ih * k, X0: J.X0, X1: J.X1, Y0: J.Y0, Y1: J.Y1, c: J.c, poly: J.poly,
     start: J.start, cx: J.cx, cy: J.cy, bx: J.bx, by: J.by, exitY: J.exitY, itemY: J.itemY, skp: J.skp, img: 'pmap' };
 })();
 const useIMap = m => Object.assign(IMAP, m === 'pan' ? IMAP_PAN : m === 'tar2' ? IMAP_TAR2 : m === 'tar' ? IMAP_TAR : m === 'dosan' ? IMAP_DOSAN : m ? IMAP_FIRE : IMAP_ICE);
+let cathedral = null, cathedralLoading = false;
+function loadCathedral() {
+  if (cathedral || cathedralLoading) return;
+  cathedralLoading = true;
+  Promise.all(['src/assets/pan/cathedral-top.webp?v=c5375aca','src/assets/pan/cathedral-arena.webp?v=8f1933f2'].map(src => loadImg1(src))).then(([top, floor]) => {
+    if (top && floor && top.width === 1601 && floor.width === 1601 && top.height === 704 && floor.height === 1507) cathedral = [top, floor];
+  }).catch(() => {}).finally(() => { cathedralLoading = false; });
+}
 let fireDetail = null, fireLoading = false;
 function loadFireDetail() {
   if (fireDetail || fireLoading) return;
@@ -5020,6 +5034,13 @@ function loadFireDetail() {
 }
 function drawImap(cx, cy) {   // 보이는 조각만 정수 배율(nearest)로 — 그림이 아직 안 왔으면 광장만 옅은 얼음색
   const k = IMAP.s, ox = Math.round(W / 2 - cx), oy = Math.round(H / 2 - cy);
+  if (IMAP.img === 'pmap' && cathedral) {
+    ctx.save(); ctx.imageSmoothingEnabled = false;
+    ctx.beginPath(); ctx.rect(ox, oy, IMAP.w, IMAP.h); ctx.clip();
+    if (oy + 1408 > 0) ctx.drawImage(cathedral[0], ox, oy, 3202, 1408);
+    if (oy + 1408 < H) ctx.drawImage(cathedral[1], ox, oy + 1408, 3202, 3014);
+    ctx.restore(); return;
+  }
   // 팔열지옥 중앙 4608px만 고해상도로 표시한다. 초광폭 화면의 양옆은 기존 원화로 채운다.
   if (IMAP.img === 'fmap' && fireDetail) {
     const left = ox + 1316, sm = ctx.imageSmoothingEnabled;
@@ -20394,7 +20415,7 @@ function twaDexArt(g, w, h, l) { const f = TWAF.idle[0]; if (!IMG.twa) { g.fillS
    v11.04 이동 chrMoveBody: 쉬는 동안·빙의 원혼을 날린 뒤 나와 CHR.mv.d(2페이즈 d2) 거리를 두고 둘레를 돌며 떠다닌다 — 촉수·포털·경직·포효 중엔 멈춘다(예고는 만들 때 자리에 고정)
      환영도 떠다닌다 chrCloneMove: 공격 예고~끝까지는 그 자리에 멈추고(lockT), 자리 섞기 동안은 섞기 길만 따른다 · 서로 sep 이상 떨어진다
    몸통 박치기 없음 · 모든 공격은 예고 뒤 · 예고 시간은 chrK()(= 각성한 원숭이의 amkK 식, 이속이 낮은 판만 늘림, 최소 1)로 곱하고 난이도는 쿨타임(gap)만 줄인다.
-   그림: 받은 도트가 아직 없어 코드 그림(chrArt ×CHR.artK = 높이 약 355). 시트가 오면 CHRF 표 + chrSpr로 바꾸고 chrArt는 그림이 없을 때만 쓴다.
+   그림: chrSpr와 분리형 왕관. 로딩 중에는 기존 chrArt 사용.
    패시브 비명의 공명 CHW.scream: 25초마다 얼굴 하나(kind 'chrp' sub 'face', 자동 조준 우선 e.prio)가 부풀어 1.8초 영창 → 그 안에 최대 체력 5%를 누적하면 얼굴이 깨지고 1.5초 경직(하던 패턴 취소)
      못 끊으면 군단의 절규 = 전장 전체 공포 2.2초(이속 ×0.55 · 기본 공격 봉인 P.sealT · 스킬 불가) — 피해는 없다(규칙 9)
    상태 머신 ChoronzonAI: Intro → Idle ⇄ [PossessCast → PortalRicochet → TentacleSweep] (60% 2페이즈: 빙의 원혼이 스킬 카드를 훔친다 · 간격 ×0.85)
@@ -20727,6 +20748,7 @@ function chrWorld(dt, e) {
   chrPortStep(dt); chrSpearStep(dt); chrSweepStep(dt); chrLegionStep(dt); chrArmStep(dt); chrCrownStep(dt); chrStolenStep(dt); chrPlayerStep(dt);
 }
 function initChrBoss(b) {
+  lazyLoad('chrSheet');
   chrClear(); CHW.death = null; CHW.tip = {}; CHW.on = true;
   const pan = !!(arena && arena.pan);
   CHW.cx = pan ? (IMAP.X0 + IMAP.X1) / 2 : b.x; CHW.cy = pan ? IMAP.cy : b.y + 300; CHW.bx = CHW.cx; CHW.by = pan ? IMAP.Y0 + CHR.byOff : b.y;
@@ -20749,13 +20771,42 @@ function updateChrFx(dt) {
   else if (P && !chrOn()) { P.posT = 0; P.fearT = 0; }
 }
 /* ---- 그리기 (받은 도트가 아직 없어 코드 그림 — 시트가 오면 chrSpr로 교체) ---- */
-function chrSkull(g, x, y, r, open, al) {   // 비명 얼굴 하나
+function chrSkull(g, x, y, r, open, al) {
+  if (IMG.chrSheet) { g.save(); g.globalAlpha *= al; chrIcon(g, 0, x, y, r * 3.1, r * 2.5); g.restore(); return; }   // 비명 얼굴 하나
   g.globalAlpha = al; g.fillStyle = '#e8dde0'; g.beginPath(); g.ellipse(x, y, r, r * 1.1, 0, 0, 6.283); g.fill();
   g.fillStyle = '#3a0c1a'; g.beginPath(); g.ellipse(x - r * 0.38, y - r * 0.2, r * 0.22, r * 0.28, 0, 0, 6.283); g.ellipse(x + r * 0.38, y - r * 0.2, r * 0.22, r * 0.28, 0, 0, 6.283); g.fill();
   g.fillStyle = '#ff2a4a'; g.beginPath(); g.arc(x - r * 0.38, y - r * 0.2, r * 0.09, 0, 6.283); g.arc(x + r * 0.38, y - r * 0.2, r * 0.09, 0, 6.283); g.fill();
   g.fillStyle = '#2a0610'; g.beginPath(); g.ellipse(x, y + r * 0.45, r * 0.3, r * (0.25 + 0.3 * open), 0, 0, 6.283); g.fill(); g.globalAlpha = 1;
 }
-function chrArt(g, x, y, k, al, crown, t) {   // 기준 = 발(연기 바닥) 가운데 · k 배율 · 몸 높이 약 350
+// 코론존 본체 627×627 네 칸. 왕관은 환영 공개 시간과 쟁탈 여부에 따라 별도로 그린다.
+function chrPose(e) {
+  if (e.st === 'Stagger') return 3;
+  if (e.st === 'LegionUnbound') return 2;
+  const t = e.anT || 0;
+  if (e.st === 'PossessCast' || e.st === 'PortalRicochet' || e.st === 'TentacleSweep') {
+    const sweep = e.st === 'TentacleSweep';
+    const warn = (sweep ? CHR.swWarn : e.st === 'PossessCast' ? CHR.ghWarn : CHR.ptWarn) * chr.k;
+    const release = sweep ? CHR.swLR + CHR.swDur : e.st === 'PortalRicochet' ? CHR.ptGap * CHR.ptN : 0.35;
+    if (t < warn * 0.38) return 3;
+    if (t < warn * 0.84) return 1;
+    if (t < warn + release) return 2;
+    if (t < warn + release + 0.21) return 1;
+  }
+  return 0;
+}
+function chrIcon(g, i, x, y, w, h) {
+  g.drawImage(IMG.chrSheet, 160 + 200 * i, 1254, 192, 192, x - w / 2, y - h / 2, w, h);
+}
+function chrSpr(g, x, y, k, al, crown, pose) {
+  const u = 0.71 * k;
+  g.save(); g.globalAlpha *= al; g.imageSmoothingEnabled = true;
+  g.translate(Math.round(x), Math.round(y)); g.scale(u, u);
+  g.drawImage(IMG.chrSheet, (pose % 2) * 627, (pose >> 1) * 627, 627, 627, -313, -596, 627, 627);
+  if (crown) g.drawImage(IMG.chrSheet, 0, 1254, 144, 104, -72, -596, 144, 104);
+  g.restore();
+}
+function chrArt(g, x, y, k, al, crown, t, pose = 0) {
+  if (IMG.chrSheet) return chrSpr(g, x, y, k, al, crown, pose);
   g.save(); g.translate(x, y); g.scale(k, k); g.globalAlpha = al;
   const gd = g.createRadialGradient(0, -40, 10, 0, -40, 230); gd.addColorStop(0, 'rgba(120,10,40,0.55)'); gd.addColorStop(1, 'rgba(60,0,20,0)'); g.fillStyle = gd; g.beginPath(); g.ellipse(0, -40, 230, 70, 0, 0, 6.283); g.fill();
   for (let i = 0; i < 7; i++) { const w = 60 + i * 22, yy = -i * 46, sw = Math.sin(t * 2 + i) * 10; g.fillStyle = `rgba(${40 + i * 6},${4},${20 + i * 4},${0.8 - i * 0.06})`; g.beginPath(); g.ellipse(sw, yy, w, 34, 0, 0, 6.283); g.fill(); }   // 연기 하반신
@@ -20774,7 +20825,7 @@ function drawChrBoss(e, x, y) {
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(x, y + 10, 190, 40, 0, 0, 6.283); ctx.fill();
   if (CHW.legion || CHW.clones.length) { chrArt(ctx, x, y - 20 + bob, CHR.artK, 0.35, false, t);   // 환영 중: 본체는 심연 포털 속에 흐릿하게
     const pu = 0.5 + 0.5 * Math.sin(t * 5); ctx.strokeStyle = `rgba(255,60,110,${0.5 + 0.4 * pu})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(x, y - 20, 170, 56, 0, 0, 6.283); ctx.stroke(); return; }
-  chrArt(ctx, x, y - 20 + bob, CHR.artK * (e.st === 'Stagger' ? 0.96 : 1), 1, !CHW.crown && CHW.kingT <= 0, t);
+  chrArt(ctx, x, y - 20 + bob, CHR.artK * (e.st === 'Stagger' ? 0.96 : 1), 1, !CHW.crown && CHW.kingT <= 0, t, chrPose(e));
   if (e.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${0.22 * e.flash / 0.12})`; ctx.beginPath(); ctx.ellipse(x, y - 200 + bob, 130, 150, 0, 0, 6.283); ctx.fill(); }
   if (CHW.vulnT > 0) { ctx.strokeStyle = `rgba(255,255,255,${0.4 + 0.4 * Math.sin(wallT * 12)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y - 180, 200, 200, 0, 0, 6.283); ctx.stroke(); }
 }
@@ -20782,8 +20833,11 @@ function chrDrawFace(f, x, y) { const S = CHW.scream; if (!S || S.face !== f) re
   ctx.fillStyle = `rgba(255,40,80,${0.25 + 0.2 * Math.sin(wallT * 14)})`; ctx.beginPath(); ctx.arc(x, y - 20, r + 26, 0, 6.283); ctx.fill(); chrSkull(ctx, x, y - 20, r, 1, 1);
   ctx.fillStyle = '#2a0610'; ctx.fillRect(x - 46, y - r - 50, 92, 8); ctx.fillStyle = '#ff5a6a'; ctx.fillRect(x - 46, y - r - 50, 92 * clamp(S.acc / S.need, 0, 1), 8); ctx.fillStyle = '#ffd0d8'; ctx.fillRect(x - 46 + 92 * p - 1, y - r - 54, 2, 16); }
 function chrDrawPort(p, x, y) { const pu = 0.5 + 0.5 * Math.sin(wallT * 7 + p.pi), c = p.over ? '120,120,140' : '190,70,255';
+  if (IMG.chrSheet) chrIcon(ctx, p.over ? 4 : 1, x, y - 30, 116, 106);
+  else {
   ctx.save(); ctx.translate(x, y - 30); ctx.rotate(wallT * (p.over ? 0.5 : 2.5)); for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(${c},${0.9 - i * 0.25})`; ctx.lineWidth = 7 - i * 2; ctx.beginPath(); ctx.ellipse(0, 0, 52 - i * 14, 36 - i * 10, 0, 0.4 + i, 5.6 + i); ctx.stroke(); } ctx.restore();
   ctx.fillStyle = `rgba(${c},${0.25 + 0.2 * pu})`; ctx.beginPath(); ctx.ellipse(x, y - 30, 40, 26, 0, 0, 6.283); ctx.fill();
+  }
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(p.over ? '과부하' : `${p.hits}/${CHR.ptHits}`, x, y - 80); }
 function chrDrawClone(c, x, y) { const L = CHW.legion, show = c.crown && L && L.t < CHR.fin.show;
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(x, y + 6, 90, 22, 0, 0, 6.283); ctx.fill();
@@ -20801,7 +20855,8 @@ function drawChrFloor(wx, wy) {
     else { const u = Math.min(1, (a.t - a.warn) / 0.2), h = 110 * u; ctx.fillStyle = '#0a0408'; ctx.beginPath(); ctx.ellipse(x, y, 30, 14, 0, 0, 6.283); ctx.fill(); ctx.fillRect(x - 14, y - h, 28, h); for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(x - 16 + i * 11, y - h - 14, 5, 18, (i - 1.5) * 0.25, 0, 6.283); ctx.fill(); } } }
   const S = CHW.sigil; if (S) { const x = wx(S.x), y = wy(S.y), h = clamp(S.hold / CHR.sigHold, 0, 1);
     ctx.strokeStyle = `rgba(255,255,255,${0.6 + 0.3 * pu})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, CHR.sigR, CHR.sigR * 0.6, 0, 0, 6.283); ctx.stroke(); ctx.fillStyle = `rgba(230,240,255,${0.12 + 0.08 * pu})`; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y + 26); ctx.moveTo(x - 18, y - 12); ctx.lineTo(x + 18, y - 12); ctx.stroke();
+    if (IMG.chrSheet) chrIcon(ctx, 3, x, y - 4, 64, 64);
+    else { ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y + 26); ctx.moveTo(x - 18, y - 12); ctx.lineTo(x + 18, y - 12); ctx.stroke(); }
     if (h > 0) { ctx.strokeStyle = '#ffe28a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y, CHR.sigR + 6, (CHR.sigR + 6) * 0.6, 0, -Math.PI / 2, -Math.PI / 2 + 6.283 * h); ctx.stroke(); } }
   const Q = CHW.port; if (Q) { const pr = Q.pairs; ctx.save(); ctx.setLineDash([10, 8]); ctx.lineWidth = 3;
     pr.forEach((p, i) => { const ax = wx(p.a[0]), ay = wy(p.a[1]) - 30, bx = wx(p.b[0]), by = wy(p.b[1]) - 30; ctx.strokeStyle = 'rgba(190,70,255,0.45)'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
@@ -20809,7 +20864,8 @@ function drawChrFloor(wx, wy) {
     pr.forEach(p => { const x = wx(p.b[0]), y = wy(p.b[1]) - 30; ctx.save(); ctx.translate(x, y); ctx.rotate(-wallT * 2.5); for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(255,50,100,${0.9 - i * 0.25})`; ctx.lineWidth = 7 - i * 2; ctx.beginPath(); ctx.ellipse(0, 0, 52 - i * 14, 36 - i * 10, 0, 0.4 + i, 5.6 + i); ctx.stroke(); } ctx.restore(); }); }
   for (const f of CHW.faces) { const x = wx(f.x), y = wy(f.y); chrSkull(ctx, x, y - 16 + Math.sin(wallT * 4 + f.x) * 4, 20, 0.6, 0.9); }
   const C = CHW.crown; if (C) { const x = wx(C.x), y = wy(C.y) - 18 + Math.sin(wallT * 5) * 5; ctx.fillStyle = `rgba(255,226,138,${0.2 + 0.2 * pu})`; ctx.beginPath(); ctx.ellipse(x, y + 18, 46, 18, 0, 0, 6.283); ctx.fill();
-    ctx.fillStyle = '#f0e8f0'; ctx.beginPath(); ctx.moveTo(x - 24, y + 8); ctx.lineTo(x - 20, y - 18); ctx.lineTo(x - 10, y - 2); ctx.lineTo(x, y - 26); ctx.lineTo(x + 10, y - 2); ctx.lineTo(x + 20, y - 18); ctx.lineTo(x + 24, y + 8); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ff2a4a'; ctx.beginPath(); ctx.arc(x, y - 4, 4, 0, 6.283); ctx.fill();
+    if (IMG.chrSheet) ctx.drawImage(IMG.chrSheet, 0, 1254, 144, 104, x - 32, y - 28, 64, 46);
+    else { ctx.fillStyle = '#f0e8f0'; ctx.beginPath(); ctx.moveTo(x - 24, y + 8); ctx.lineTo(x - 20, y - 18); ctx.lineTo(x - 10, y - 2); ctx.lineTo(x, y - 26); ctx.lineTo(x + 10, y - 2); ctx.lineTo(x + 20, y - 18); ctx.lineTo(x + 24, y + 8); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ff2a4a'; ctx.beginPath(); ctx.arc(x, y - 4, 4, 0, 6.283); ctx.fill(); }
     ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 13px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(`왕관 ${Math.max(0, CHR.fin.crownFloor - C.t).toFixed(1)}`, x, y - 36); }
   if (CHW.stolen && CHW.stolen.id === 'aura') { const x = wx(CHW.bx), y = wy(CHW.by); ctx.fillStyle = `rgba(255,120,60,${0.12 + 0.08 * pu})`; ctx.beginPath(); ctx.ellipse(x, y, CHR.stAuraR, CHR.stAuraR * 0.6, 0, 0, 6.283); ctx.fill(); }
 }
@@ -20817,7 +20873,10 @@ function drawChrTop(wx, wy) {
   if (!CHW.on && !CHW.death) return;
   for (const g of CHW.ghosts) { const x = wx(g.x), y = wy(g.y) - 24, w = g.t < g.warn; ctx.save(); ctx.globalAlpha = w ? 0.4 + 0.5 * (g.t / g.warn) : 0.95; ctx.globalCompositeOperation = 'lighter';
     const gr = ctx.createRadialGradient(x, y, 2, x, y, 36); gr.addColorStop(0, 'rgba(230,180,255,0.95)'); gr.addColorStop(0.5, 'rgba(160,60,255,0.5)'); gr.addColorStop(1, 'rgba(100,20,200,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, 36, 0, 6.283); ctx.fill();
-    ctx.globalCompositeOperation = 'source-over'; chrSkull(ctx, x, y, 11, 1, 0.9); ctx.restore(); }
+    ctx.globalCompositeOperation = 'source-over';
+    if (IMG.chrSheet) { ctx.translate(x, y); ctx.rotate(g.a); chrIcon(ctx, 2, -19, 0, 64, 64); }
+    else chrSkull(ctx, x, y, 11, 1, 0.9);
+    ctx.restore(); }
   for (const s of CHW.spears) { const x = wx(s.x), y = wy(s.y) - 18; ctx.save(); ctx.globalAlpha = s.warped ? 1 : 0.55; ctx.translate(x, y); ctx.rotate(Math.atan2(s.vy, s.vx)); ctx.fillStyle = '#ff2a4a'; ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(-18, -6); ctx.lineTo(-24, 0); ctx.lineTo(-18, 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(255,120,150,0.5)'; ctx.fillRect(-44, -2, 24, 4); ctx.restore(); }
   for (const b of CHW.stBlades) { const x = wx(CHW.bx + Math.cos(b.a) * CHR.stBladeR), y = wy(CHW.by - 60 + Math.sin(b.a) * CHR.stBladeR * 0.55); ctx.save(); ctx.translate(x, y); ctx.rotate(wallT * 9); ctx.fillStyle = '#d0c0e0'; for (let i = 0; i < 3; i++) { ctx.rotate(2.094); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(30, -7); ctx.lineTo(34, 0); ctx.lineTo(30, 7); ctx.closePath(); ctx.fill(); } ctx.restore(); }
   for (const q of CHW.fx) { const x = wx(q.x), y = wy(q.y), p = q.t / q.life;
@@ -20826,7 +20885,7 @@ function drawChrTop(wx, wy) {
     else if (q.k === 'ring') { ctx.strokeStyle = `rgba(${q.rgb},${1 - p})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, q.r * p, 0, 6.283); ctx.stroke(); }
     else if (q.k === 'warp') { ctx.strokeStyle = `rgba(255,80,120,${1 - p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(x, y - 30, 50 * (0.5 + p), 34 * (0.5 + p), 0, 0, 6.283); ctx.stroke(); }
     else if (q.k === 'bolt') { ctx.save(); ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#d8a0ff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y - 700); ctx.lineTo(x + 18, y - 300); ctx.lineTo(x - 12, y - 150); ctx.lineTo(x, y); ctx.stroke(); ctx.restore(); } }
-  const D = CHW.death; if (D) { const x = wx(D.x), y = wy(D.y), p = clamp(D.t / 4.2, 0, 1); chrArt(ctx, x, y - 20 + p * 120, CHR.artK * (1 - p * 0.3), 1 - p, false, D.t); }
+  const D = CHW.death; if (D) { const x = wx(D.x), y = wy(D.y), p = clamp(D.t / 4.2, 0, 1); chrArt(ctx, x, y - 20 + p * 120, CHR.artK * (1 - p * 0.3), 1 - p, false, D.t, 3); }
 }
 function drawChrScreen() {   // 화면 마지막 층: 빙의 비네트 · 절규 섬광
   if (!P) return; const a = P.posT > 0 ? clamp(P.posT / 1.2, 0, 1) * 0.75 : 0;
@@ -20845,7 +20904,7 @@ function drawChrHud() {   // 화면 위: 빙의 · 소환진 · 절규 · 왕관
   ctx.restore();
 }
 function chrCamUp() { if (!chrOn() || !arena) return 0; const dy = P.y - CHW.by; if (dy <= 0) return 0; return Math.max(0, H / 2 - 150) * clamp((1000 - dy) / 520, 0, 1) * clamp(dy / 200, 0, 1); }   // v11.04: 몸이 나보다 아래로 오면 올리지 않는다   // 거대한 몸이 화면에 들어오게 카메라를 위로 (가까울수록 많이)
-function chrDexArt(g, w, h, l) { chrArt(g, w / 2, h * 0.92, h / 460, 1, true, 1.2); if (l) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#0c0508'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; } }
+function chrDexArt(g, w, h, l) { chrArt(g, w / 2, h * 0.92, Math.min(w / 368, h / 460), 1, true, 1.2); if (l) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#0c0508'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; } }
 /* ---------- v11.03 만균의 어머니 (bk 'mgn' · 지하 10층 전용 2지옥 최종 마왕 — 동굴 전체가 몸인 균사의 어머니) ----------
    전장: 버섯 보스맵 MMAP · 기둥 7개(가운데 1 + 외곽 육각 고리 6, 반지름 MGN.ringR) · 실 12줄(외곽 6 + 바퀴살 6) · 칸 = 실 셋으로 닫힌 삼각형(처음엔 피자 조각 6)
    기둥·낭종 = enemies 의 kind 'mgnp' (sub 'pillar' | 'pod') — 기둥 체력 = 마왕 최대 체력 × pillarHp · 기둥에 준 피해의 pillarXfer 가 마왕에게도(고정 피해, 이것만으로는 쓰러지지 않음)
@@ -22170,6 +22229,7 @@ function startGame(char) {
   reset(curChar); markDex(curChar + ':0');
   P.tier = t; P.bossK = pickBossK(t); if (floorSet(t) === 'sea') setTimeout(warmSea, 0);
   if (floorSet(t) === 'fire') setTimeout(loadFireDetail, 0);
+  if (floorSet(t) === 'pan') setTimeout(loadCathedral, 0);
   try { buildGardSpecies(); buildIceSpecies(); buildFireSpecies(); buildDosanSpecies(); buildTarSpecies(); buildPanSpecies(); } catch (_) {}
   P.fset = floorSet(t) === 'pan' && IMG.pfloor && IMG.pprops && PSPECIES.length ? 'pan' : floorSet(t) === 'tar' && IMG.tfloor && IMG.tprops && TSPECIES.length ? 'tar' : floorSet(t) === 'dosan' && IMG.dfloor && IMG.dprops && DSPECIES.length ? 'dosan' : floorSet(t) === 'fire' && IMG.ffloor && IMG.fprops && FSPECIES.length ? 'fire' : floorSet(t) === 'ice' && IMG.ifloor && IMG.iprops && ISPECIES.length ? 'ice' : floorSet(t) === 'gard' && IMG.gfloor && IMG.gprops && MSPECIES.length ? 'gard' : floorSet(t) === 'sea' && IMG.sfloor && IMG.sprops && SSPECIES.length ? 'sea' : floorSet(t) !== 'hell' && IMG.mfloor && IMG.mprops && MSPECIES.length ? 'mush' : 'hell';
   P.fee = t * 25; if (P.fee) { SAVE.shards -= P.fee; saveSave(); banner = { txt: `${floorName(t)} 도전! (참가비 ${P.fee})`, t: 3.5 }; }
@@ -23740,7 +23800,7 @@ function silhouette(img, color) {
   g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height);
   return c;
 }
-const LAZY_IMG = ['mgn', 'mgnb', 'mgn2', 'mgn2b', 'mgnp', 'mgnfx', 'pfx', 'pfxb', 'pfxl', 'pfxc', 'pfxf', 'pfxm', 'pfxs', 'pfxt', 'pfxu', 'twa', 'twafx', 'pfloor', 'pprops', 'pmap', 'hnt', 'tri', 'chsq', 'chdot', 'chfloor', 'chprops', 'goldr', 'tmob', 'pmob', 'ttn', 'tmap', 'tmap2', 'slm', 'slmfx', 'amk', 'amkfx', 'an3', 'an3fx', 'tfloor', 'tprops', 'stl', 'byu', 'dok', 'dokfx', 'whl', 'whlfx', 'dmob', 'dfloor', 'dprops', 'arena', 'bmap', 'uniq', 'fwb', 'fwfx', 'heart', 'skb', 'tig', 'tigfx', 'frw', 'lad', 'fmap', 'dmap', 'imap', 'bear', 'bearfx', 'fish1', 'fish2', 'snk', 'cvt', 'fmob', 'ffloor', 'fprops', 'rud', 'rudfx', 'lil', 'lfx', 'imp', 'ifloor', 'iprops', 'imob', 'dk', 'kng', 'vft', 'qn', 'gmob', 'gnm', 'zom', 'adm', 'gfloor', 'gprops', 'gmap', 'drophb', 'droppo', 'cm', 'ab', 'grn', 'an', 'anfx', 'amap', 'mmap', 'smap', 'horse', 'an2', 'shk', 'statue', 'sk_gunH', 'sk_gunE', 'sk_wolfB', 'skA_wolfB', 'sk_ghostU', 'skA_ghostU', 'sk_wolfE', 'sk_lizG', 'skA_lizG', 'sk_ghostG', 'skA_ghostG', 'sk_twS', 'skA_twS', 'skA_gunH', 'skA_gunE', 'skA_wolfE', 'sh', 'mimic', 'sktw', 'skelF', 'skelFa', 'tox'];   // 시작하자마자 쓰지 않는 그림은 따로 (시작 화면이 빨리 뜨게): 드랍 아이템 · 챌린지 · 타락천사
+const LAZY_IMG = ['chrSheet', 'mgn', 'mgnb', 'mgn2', 'mgn2b', 'mgnp', 'mgnfx', 'pfx', 'pfxb', 'pfxl', 'pfxc', 'pfxf', 'pfxm', 'pfxs', 'pfxt', 'pfxu', 'twa', 'twafx', 'pfloor', 'pprops', 'pmap', 'hnt', 'tri', 'chsq', 'chdot', 'chfloor', 'chprops', 'goldr', 'tmob', 'pmob', 'ttn', 'tmap', 'tmap2', 'slm', 'slmfx', 'amk', 'amkfx', 'an3', 'an3fx', 'tfloor', 'tprops', 'stl', 'byu', 'dok', 'dokfx', 'whl', 'whlfx', 'dmob', 'dfloor', 'dprops', 'arena', 'bmap', 'uniq', 'fwb', 'fwfx', 'heart', 'skb', 'tig', 'tigfx', 'frw', 'lad', 'fmap', 'dmap', 'imap', 'bear', 'bearfx', 'fish1', 'fish2', 'snk', 'cvt', 'fmob', 'ffloor', 'fprops', 'rud', 'rudfx', 'lil', 'lfx', 'imp', 'ifloor', 'iprops', 'imob', 'dk', 'kng', 'vft', 'qn', 'gmob', 'gnm', 'zom', 'adm', 'gfloor', 'gprops', 'gmap', 'drophb', 'droppo', 'cm', 'ab', 'grn', 'an', 'anfx', 'amap', 'mmap', 'smap', 'horse', 'an2', 'shk', 'statue', 'sk_gunH', 'sk_gunE', 'sk_wolfB', 'skA_wolfB', 'sk_ghostU', 'skA_ghostU', 'sk_wolfE', 'sk_lizG', 'skA_lizG', 'sk_ghostG', 'skA_ghostG', 'sk_twS', 'skA_twS', 'skA_gunH', 'skA_gunE', 'skA_wolfE', 'sh', 'mimic', 'sktw', 'skelF', 'skelFa', 'tox'];   // 시작하자마자 쓰지 않는 그림은 따로 (시작 화면이 빨리 뜨게): 드랍 아이템 · 챌린지 · 타락천사
 const LAZY_BUSY = {}, LAZY_FAIL = {};
 function imgReady(keys) {   // v9.69 나중에 받는 그림이 다 왔는지 — 아직이면 지금 받도록 하고 false
   let ok = true; for (const k of keys) if (!IMG[k]) { ok = false; lazyLoad(k); } return ok;
