@@ -1271,7 +1271,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.18';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.19';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -10336,7 +10336,7 @@ function smashBlow(px, py) {   // 대검 내려찍기: 4번째 공격마다 땅�
 }
 /* ---------- 사슬 악마: 손에 쥔 사슬 끝 창날 (줄이 팽팽해지면 끌려오고, 방향을 틀면 휘둘린다) ---------- */
 // 1진화부터 반대쪽으로 두 번째 사슬(푸른 사슬)이 함께 돈다. 스킬 [사슬 휘두르기] 중에는 시트의 사슬 동작으로 바뀐다
-const TW = { L: [92, 104, 118], rB: [18, 22, 26], cm: [0.36, 0.42, 0.5] };
+const TW = { L: [92, 104, 118], rB: [18, 22, 26], cm: [0.324, 0.378, 0.45], tip: 1.08 };   /* v11.19 창날(끝) 피해 ×1.08 · 사슬 몸통 계수 -10% (예전 0.36/0.42/0.5) */
 const twLen = () => TW.L[P.form] * Math.min(1.8, Math.max(0.8, P.rng / 100)) * (1 + (0.1 + 0.12 * (1 - (P.twSt || 0))) * (P.up.whirl | 0)) * (P.chain4 > 0 ? 2 : 1);   // v5.11: 사슬 해방 중 길이 2배   // v5.02: 원심력 — 멈춰 있으면 사슬이 더 길어진다 (레벨당 +10% → 멈추면 +22%)
 const twTips = () => {   // 두 번째 창날은 몸 반대편 (피해 50%) · 폭군의 사슬 해방 중에는 직각 방향으로 2가닥 더 (총 4가닥)
   const T = P.tw; if (P.form < 1) return [[T.x, T.y, 1, 'twB', 'twC']];
@@ -10378,7 +10378,7 @@ function twinHits() {
     for (const e of enemies) {
       if (e.hp <= 0 || e.invul) continue;
       if (!(e[kB] > gt) && Math.hypot(e.x - tx, e.y - ty) < rB + e.r) {   // 창날 타격
-        e[kB] = gt + cd; { const big = e.kind === 'boss' || e.kind === 'mini' || e.kind === 'uniq', pc = Math.min(dB * 2.5, e.max * (big ? 0.004 : 0.015)); withSrc('twTip', () => hurtEnemy(e, (dB + pc) * mul, ux, uy, kb)); }   /* v7.04: 창날 현재 체력이 아닌 최대 체력 비례 추가 피해 (일반 1.5% · 보스급 0.4% · 상한 창날 피해의 2.5배) */
+        e[kB] = gt + cd; { const big = e.kind === 'boss' || e.kind === 'mini' || e.kind === 'uniq', pc = Math.min(dB * 2.5, e.max * (big ? 0.004 : 0.015)); withSrc('twTip', () => hurtEnemy(e, (dB + pc) * TW.tip * mul, ux, uy, kb)); }   /* v7.04: 창날 현재 체력이 아닌 최대 체력 비례 추가 피해 (일반 1.5% · 보스급 0.4% · 상한 창날 피해의 2.5배) */
         if (P.syn.pendulum && !(P.pendCd > gt)) { P.pendCd = gt + 0.22; pendulumBoom(e); }
         continue;
       }
@@ -23307,6 +23307,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.19', '[사슬 악마] 사슬 끝 창날 피해 +8% · 사슬 몸통 피해 -10%'],
   ['v11.18', '마왕에게 들어가는 지속 피해 상향 — 달팽이의 자국·웅덩이·자국 폭발, 마계 물고기의 물오라, 화염 키메라의 화상은 공격력 피해가 12% → 45% · [불길 오라] 카드 12% → 30% · [맹독 달팽이] 독 자국의 체력비례 피해 +57% · 물오라의 체력비례 문구를 실제 수치로 고침'],
   ['v11.17', '[코론존-레기온] 새 도트 · 지옥 성당 새 그림 · 위아래로 더 가까이 떠서 낮은 화면에서도 몸이 보인다 · 안내 글이 겹치지 않는다 · 혈창 피해 -38%(환영의 혈창도 같은 피해) · [철식 강철이] 붙어 있으면 할퀴기만 되풀이하던 것 수정 · 보스방의 비스듬한 벽에 부딪히면 벽을 따라 미끄러진다 · 소리 조절 막대 도트 모양 · 지옥 소개 문구와 체험 설명 정리'],
   ['v11.16', '설정에서 화면 효과를 끄거나 화면 흔들림 줄이기를 켜면 메뉴 창 등장 연출도 꺼진다(v11.15에서는 꺼지지 않았다)'],
