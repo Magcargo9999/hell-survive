@@ -19,9 +19,20 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
  if(ch==='twins') PRI=['★','무거운 동생','무거운 창날','원심력','달군 사슬','쌍둥이의 호흡','폭군의 사슬','쌍둥이의 분노','악마의 분노','빠른 손놀림','긴 사슬',...PRI];
  if(bk) P.bossK=bk; if(window.__EYE) Object.assign(G.EYE,window.__EYE); if(window.__AN) Object.assign(G.AN,window.__AN);
  if(route==='crimson') PRI=['★','피의 갈증',...PRI]; if(route==='twin') PRI=['★','날렵한 발톱',...PRI]; if(fin==='holy') PRI=['★',(ch==='archer'?'저격 시선':'지옥의 심장'),...PRI];
+ const PLAN=()=>{ const c0=[['claw',5],['speed',3],['ignite',3],['blade',3],['crit',3],['heart',3]]; const K=ch+':'+(P.route||route||''); const T={
+  'wolf:abyss':[['claw',3],['heart',3],['speed',3],['ignite',3],['blade',3]],'wolf:crimson':[['thirst',3],['claw',3],['heart',3],['speed',3]],'wolf:twin':[['speed',3],['claw',3],['heart',3]],
+  'archer:elf':[['range',3],['crit',3],['multi',3],['claw',3],['speed',3]],'archer:skel':[['range',3],['crit',3],['multi',3],['claw',3],['speed',3]],
+  'twins:':[['heavy',3],['claw',3],['speed',3],['knock',3],['whirl',3]],'ghost:orb':[['gmore',3],['claw',3],['crit',3],['speed',3]],'ghost:knight':[['kHead',3],['claw',3],['crit',3],['speed',3],['kRip',3]],
+  'octo:':[['claw',3],['range',3],['speed',3],['crit',3]],'gun:':[['gRico',3],['gSpec',3],['claw',3],['speed',3],['gEmber',3],['gReload',2],['crit',3]],
+  'snail:venom':[['spread',3],['claw',3],['speed',3],['sticky',3],['crit',3]],'snail:lava':[['spread',3],['claw',3],['speed',3],['magma',3],['crit',3]],'snail:bomb':[['claw',3],['speed',3],['crit',3],['range',3]],
+  'chimera:wind':[['airA',3],['airB',3],['airC',3],['claw',3],['speed',3]],'chimera:flame':[['flameA',3],['flameB',3],['claw',3],['speed',3]],'chimera:dream':[['dreamA',3],['dreamB',3],['claw',3],['speed',3]],
+  'lizard:':[['claw',3],['smash',3],['speed',3],['heart',3]],'lizard:guard':[['claw',3],['scale',3],['heart',3],['speed',3]],'fish:':[['claw',3],['speed',3],['range',3]] };
+  return (T[K]||T[ch+':']||[]).concat(c0); };
  function choose(){ const c=G.choices, title=document.getElementById('levelTitle').textContent;
    if(title.indexOf('갈림길')>=0||title.indexOf('최종')>=0){ const want=title.indexOf('최종')>=0?fin:route; let i=c.findIndex(u=>u.key===want&&!u.locked); if(i<0)i=c.findIndex(u=>!u.locked); return i<0?0:i; }
    if(title.indexOf('특수')>=0) return 0;
+   if(window.__HUMAN){ const ok=c.map((u,i)=>i).filter(i=>!c[i].locked); const sy=ok.filter(i=>c[i].cls==='syn'); if(sy.length) return sy[0];   /* HUMAN=1: 조합 재료를 먼저 3장씩 모으고 → 주력 카드 */
+     const pl=PLAN(); let bi=-1,bs=1e9; for(const i of ok){ const id=c[i].id; let k=pl.findIndex(([x,n])=>x===id&&(P.up[id]|0)<n); if(k<0) k=c[i].cls==='finc'?0.5:200+((window.__ORD=['claw','speed','crit','heart','gSpec','shard','blade','ignite','armor','range','thunder','nova','orb']).indexOf(id)+1||60); if(k<bs){bs=k;bi=i;} } return bi<0?(ok[0]||0):bi; }
    if(window.__RANDPICK){ const ok=c.map((u,i)=>i).filter(i=>!c[i].locked); const sy=ok.filter(i=>c[i].cls==='syn'); if(sy.length&&rnd()<0.6) return sy[0]; const nn=ok.filter(i=>c[i].cls!=='syn'); const pool=nn.length?nn:ok; return pool.length?pool[Math.floor(rnd()*pool.length)]:0; }
    let best=0,bp=999; c.forEach((u,i)=>{ const nm=u.name||''; if(window.__BAN&&window.__BAN.some(x=>nm.indexOf(x)>=0)&&c.length>1) return; let p=PRI.findIndex(x=>nm.indexOf(x)>=0); if(p<0)p=PRI.length+(u.eff===true&&!u.def?5:0); if(nm.indexOf('★')>=0&&u.cls==='syn')p=-1; if(p<bp){bp=p;best=i;} }); return best; }
  function pump(){ const x=G.state; if(x==='levelup'){G.pick(choose());return true;} if(x==='evolve'){G.tick(dt);return true;} return false; }
@@ -30,7 +41,7 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
  while(G.state==='levelup'||G.state==='evolve'){ if(!pump())break; }
  const UPS=JSON.parse(JSON.stringify(P.up)), SYN=Object.keys(P.syn).filter(k=>P.syn[k]);
  const rec={cards:UPS,synk:SYN,lvl:P.lvl,dmg:Math.round(P.dmg),cd:+(P.cd/P.aspd).toFixed(2),hp:P.max,rng:Math.round(P.rng),spd:Math.round(P.spd),skill:P.skill,tempo:+(Math.min(1.35,Math.max(1,P.spd0*1.25/P.spd))).toFixed(2),ups:Object.keys(P.up).length,syn:Object.keys(P.syn).filter(k=>P.up[k]).join('/')};
- let casts=0;
+ let casts=0,frN=0,frT=0;
  function botMove(){
    if(G.holyQ){keys.delete('KeyW');keys.delete('KeyA');keys.delete('KeyS');keys.delete('KeyD');return;}
    G.slots.length=0; let vx=0,vy=0,ne=null,nd=1e9,near=0;
@@ -49,7 +60,8 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    if(near<=2){ let bo=null,bd=320; for(const o of G.orbs){const d=Math.hypot(o.x-P.x,o.y-P.y); if(d<bd){bd=d;bo=o;}} if(bo){vx+=(bo.x-P.x)/bd*0.5;vy+=(bo.y-P.y)/bd*0.5;} }
    vx+=(rnd()-0.5)*0.2; vy+=(rnd()-0.5)*0.2;
    if(Math.abs(vx)>0.12) keys.add(vx>0?'KeyD':'KeyA'); if(Math.abs(vy)>0.12) keys.add(vy>0?'KeyS':'KeyW');
-   if(P.skill&&P.skT<=0&&near>=4&&!window.__NOCAST){G.cast();casts++;}
+   if(window.__HUMAN&&P.skill==='roll'&&frN>0){ frT-=dt; if(frT<=0){ G.cast(); frN--; frT=0.45; } }   /* HUMAN: 필드에서도 구르기 3번을 이어 쓴다 */
+   else if(P.skill&&P.skT<=0&&near>=4&&!window.__NOCAST){G.cast();casts++; if(window.__HUMAN&&P.skill==='roll'){frN=2;frT=0.45;} }
  }
  if(!boss){
    G.enemies.length=0; G.setT(gt0); P.hp=P.max; P.inv=0;
@@ -84,7 +96,7 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    for(const q of EB){ if(q._ig===undefined) q._ig=rnd()<(+window.__IGN||0.25); if(q._ig) continue; const dx=P.x-q.x,dy=P.y-q.y,d=Math.hypot(dx,dy); const R0=q.r+75; if(d<R0){ const sp=Math.hypot(q.vx,q.vy)||1,ux=q.vx/sp,uy=q.vy/sp; const along=dx*ux+dy*uy; if(along>-25){ const side=dx*(-uy)+dy*ux, sg=side>=0?1:-1, w=(R0-d)/R0; fx+=-uy*sg*w*2.4; fy+=ux*sg*w*2.4; fx+=dx/(d||1)*w*0.8; fy+=dy/(d||1)*w*0.8; } } }
    if(b.st==='dash'||b.st==='air'||b.st==='rDash'||b.st==='gcharge'||b.st==='pAir'){ const d=Math.hypot(P.x-b.x,P.y-b.y); if(d<b.r+120){fx+=(P.x-b.x)/(d||1);fy+=(P.y-b.y)/(d||1);} }
    return [fx,fy]; }
- const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} if(window.__TANK){P.max=P.hp=1e6;} if(window.__HPF&&G.boss){G.boss.hp=G.boss.max*window.__HPF;}   /* v11.02 HPF: 마왕 체력을 이 비율로 놓고 시작(페이즈별 난이도) */   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
+ let rlN=0,rlT=0,rlG=0,rdT=0,hdT=0,rlU=0; const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} if(window.__TANK){P.max=P.hp=1e6;} if(window.__HPF&&G.boss){G.boss.hp=G.boss.max*window.__HPF;}   /* v11.02 HPF: 마왕 체력을 이 비율로 놓고 시작(페이즈별 난이도) */   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
  while(bt<DUR && G.boss && (G.state==='play'||G.state==='levelup'||G.state==='evolve')){   /* v9.40: 보스전 중 레벨업(영혼 구슬)이 나와도 판이 끝나지 않게 */
    const b=G.boss; if(pump())continue; let TG=b; if(b.shield){ let bd=1e9; for(const q of G.enemies) if(q.kind==='skh'&&q.hp>0){ const dd=Math.hypot(q.x-P.x,q.y-P.y); if(dd<bd){bd=dd;TG=q;} } }
    let dx=TG.x-P.x,dy=TG.y-P.y,d=Math.hypot(dx,dy)||1; if(d<30){ const a=(Math.floor(bt*2)%8)*0.785; dx=-Math.cos(a)*30; dy=-Math.sin(a)*30; d=30; }
@@ -101,13 +113,16 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    else { const ML=(ch==='wolf'||ch==='chimera'||ch==='lizard'); const want=ML?Math.max(70,reach*0.85):250; if(d>want+25){vx=dx/d;vy=dy/d;} else if(!ML&&d<want-60){vx=-dx/d;vy=-dy/d;} else if(ML&&d<want-30){vx=-dx/d*0.3;vy=-dy/d*0.3;} else { vx=-(dy/d)*0.4; vy=(dx/d)*0.4; } }
    { const L0=Math.hypot(vx,vy); if(L0>0.05){ let bs=-9,bx=vx/L0,by=vy/L0; for(let k=0;k<16;k++){ const a=k*Math.PI/8,cx=Math.cos(a),cy=Math.sin(a); const sc=cx*vx/L0+cy*vy/L0; let pen=0; for(const dd of [40,90,150]) if(!G.inPoly(P.x+cx*dd,P.y+cy*dd)) pen+=2.2; const v=sc-pen; if(v>bs){bs=v;bx=cx;by=cy;} } vx=bx; vy=by; } }
    if(Math.abs(vx)>0.3) keys.add(vx>0?'KeyD':'KeyA'); if(Math.abs(vy)>0.3) keys.add(vy>0?'KeyS':'KeyW');
-   if(P.skill&&P.skT<=0&&d<420&&!window.__NOCAST){G.cast();bcasts++;}
+   if(window.__HUMAN&&P.skill==='roll'){ const dg=!!(fx||fy)&&b.tele.some(q=>!q.done&&q.t<0.9)||(fx||fy)&&!b.tele.length; hdT=dg?hdT+dt:0; rlG-=dt; if(P.skT<=0) rdT+=dt;
+     if(rlN>0){ rlT-=dt; if(rlT<=0) rlN=0; else if(rlG<=0&&(hdT>0.05||rlT<0.4+0.4*rlN)){ G.cast(); rlN--; rlG=0.4; rlU++; } }
+     else if(P.skT<=0&&(hdT>0.05||rdT>3)){ G.cast(); bcasts++; rlN=2; rlT=3.8; rlG=0.4; rdT=0; rlU++; } }
+   else if(P.skill&&P.skT<=0&&d<420&&!window.__NOCAST){G.cast();bcasts++;}
    if(god){P.hp=9999;} const hb=P.hp, st0=G.boss?G.boss.st:'-'; G.tick(dt); bt+=dt; if(P.hp<hb&&!(god&&hb-P.hp>5000)){bloss+=hb-P.hp; HL[st0]=(HL[st0]||0)+Math.round(hb-P.hp);}   /* v9.40: GOD에서 레벨업 등으로 체력이 최대치로 잘리는 건 피해로 안 센다 */
    if(G.state==='dead'){deadAt=bt;break;}
    if(G.arena&&G.arena.ice&&G.IMAP){ if(P.y>G.IMAP.start[1])P.y=G.IMAP.start[1]; } else if(G.arena&&G.arena.mush){ } else if(!G.arena||!G.arena.k){ if(P.y>1055)P.y=1055; }   /* v11.02: 팔각 광장(IMAP) 보스방은 출발점 아래(출구)로만 못 나가게 */ else if(G.arena.k==='angel'&&P.y>1740)P.y=1740;
  }
  rec.dm=Object.fromEntries(Object.entries(G.DMETER).map(([k,v])=>[G.dmName?G.dmName(k):k,Math.round(v)])); rec.unk=G.DUNK; rec.dboss=Object.fromEntries(Object.entries(G.DBOSS).map(([k,v])=>[G.dmName(k),Math.round(v)]));
- rec.boss={bdmg:G.boss?Math.round(G.boss.max-G.boss.hp):0,mx:G.boss?Math.round(G.boss.max):0,t:Math.round(bt),dead:G.state==='dead',left:G.boss?Math.round(G.boss.hp):0,loss:Math.round(bloss),hp0:Math.round(hp0),casts:bcasts,hl:HL,st:G.boss?G.boss.st:'-',px:Math.round(P.x),py:Math.round(P.y),ar:G.arena?Object.keys(G.arena).filter(k=>G.arena[k]===true).join(','):'',state:G.state,tier:P.tier};
+ rec.qr=window.__QR; rec.boss={rolls:rlU,bdmg:G.boss?Math.round(G.boss.max-G.boss.hp):0,mx:G.boss?Math.round(G.boss.max):0,t:Math.round(bt),dead:G.state==='dead',left:G.boss?Math.round(G.boss.hp):0,loss:Math.round(bloss),hp0:Math.round(hp0),casts:bcasts,hl:HL,st:G.boss?G.boss.st:'-',px:Math.round(P.x),py:Math.round(P.y),ar:G.arena?Object.keys(G.arena).filter(k=>G.arena[k]===true).join(','):'',state:G.state,tier:P.tier};
  return rec;
 }"""
 SEM=asyncio.Semaphore(int(os.environ.get('PAR','4')))
@@ -121,6 +136,7 @@ async def run(b,cfg):
         if os.environ.get('FW'): await pg.evaluate('()=>{window.__FW=1}')
         if os.environ.get('TWJ'): await pg.evaluate('(j)=>{window.__TW=JSON.parse(j)}',os.environ['TWJ'])
         if os.environ.get('BANJ'): await pg.evaluate('(j)=>{window.__BAN=JSON.parse(j)}',os.environ['BANJ'])
+        if os.environ.get('HUMAN'): await pg.evaluate('()=>{window.__HUMAN=1}')   # v11.18 사람처럼: 조합을 노려 고르고, 총잡이는 위험할 때 3번 다 구른다
         if os.environ.get('RANDPICK'): await pg.evaluate('()=>{window.__RANDPICK=1}')
         if os.environ.get('NOCAST'): await pg.evaluate('()=>{window.__NOCAST=1}')
         if os.environ.get('BIGHP'): await pg.evaluate('()=>{window.__BIGHP=1}')
@@ -158,7 +174,7 @@ async def main():
             r0=rs[0]
             if os.environ.get('UNK'): print('UNK',v,L,json.dumps({'dm':r0.get('dm'),'unk':r0.get('unk'),'dboss':r0.get('dboss')},ensure_ascii=False)); continue
             if mode=='B' and os.environ.get('RAW'):
-                for r in rs: print('RAW',json.dumps({'v':v,'boss':r['boss'],'dmg':r['dmg'],'cards':r['cards'],'syn':r['synk'],'hp':r['hp'],'dm':r.get('dm')},ensure_ascii=False))
+                for r in rs: print('RAW',json.dumps({'v':v,'boss':r['boss'],'dmg':r['dmg'],'cards':r['cards'],'syn':r['synk'],'hp':r['hp'],'qr':r.get('qr'),'dm':r.get('dm')},ensure_ascii=False))
                 continue
             if mode=='B':
                 if os.environ.get('HL'): [print('   ',r['boss']['hl']) for r in rs]
