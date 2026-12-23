@@ -139,7 +139,7 @@
   .gban .gt b { display: block; font-size: clamp(22px, 3vw, 34px); color: #fff3c4; text-shadow: 0 0 12px #ff6ad5, 2px 2px 0 #2a0638; }
   .gban .gt small { display: block; color: #e8d0ff; font-size: 13px; line-height: 1.6; margin-top: 6px; }
   .gban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 2, 16, 0.9) 0%, rgba(10, 2, 16, 0.6) 34%, rgba(10, 2, 16, 0) 46%); pointer-events: none; }
-  .gpity { width: min(560px, 90vw); height: 10px; background: #2a1630; border-radius: 6px; overflow: hidden; border: 1px solid #6a3a8a; }
+  .gpity { width: min(560px, 90vw); margin: 0 auto; height: 10px; background: #2a1630; border-radius: 6px; overflow: hidden; border: 1px solid #6a3a8a; }
   .gpity i { display: block; height: 100%; background: linear-gradient(90deg, #ffc247, #ff6ad5); transition: width 0.4s; }
   #gPityTxt { font-size: 13px; color: #e8c8ff; }
   .gbtns button { min-width: 210px; border-color: #ffc247; background: linear-gradient(180deg, #5a1a7a, #2a0a3a); box-shadow: 0 4px 0 #1a0626; }
@@ -487,7 +487,12 @@
   /* 입력 */
   .dui select, .dui input[type=text], .dui textarea { font-family: inherit; color: #f0e4d0; background: #1c1215; border: 2px solid #8a6e52; border-radius: 0; outline: none; }
   .dui select:focus, .dui input[type=text]:focus, .dui textarea:focus { border-color: #e8b850; }
-  .dui input[type=range] { accent-color: #d6262f; }
+  /* v11.17 소리 막대: 브라우저 기본 모양 대신 금테 홈 + 붉은 채움 + 뼈색 손잡이 */
+  .dui input[type=range] { -webkit-appearance: none; appearance: none; height: 18px; margin: 0; overflow: hidden; cursor: pointer; background: #1c1215; border: 2px solid #8a6e52; border-radius: 0; }
+  .dui input[type=range]:hover, .dui input[type=range]:focus-visible { border-color: #e8b850; outline: none; }
+  .dui input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 10px; height: 14px; background: #f0e4d0; border: 0; border-radius: 0; box-shadow: -400px 0 0 395px #8e1f2b; }
+  .dui input[type=range]::-moz-range-thumb { width: 10px; height: 14px; background: #f0e4d0; border: 0; border-radius: 0; }
+  .dui input[type=range]::-moz-range-progress { height: 14px; background: #8e1f2b; }
   /* v11.14 체크 칸: 브라우저 기본 모양 대신 창과 같은 금테 칸 + 도트 아이콘(ok) */
   .dui input[type=checkbox] { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 26px; height: 26px; margin: 0; cursor: pointer; background: #1c1215; border: 2px solid #8a6e52; border-radius: 0; }
   .dui input[type=checkbox]:hover, .dui input[type=checkbox]:focus-visible { border-color: #e8b850; outline: none; }
@@ -684,10 +689,10 @@
   <h2>기타</h2>
   <div class="panel etclist">
     <div class="etcrow"><div><b>연습장</b><br><small>선택한 캐릭터로 조작·레벨업을 단계별로 연습한다 · 죽지 않고 영혼 조각은 없다</small></div><button class="sm" id="pracBtn">연습 시작</button></div>
-    <div class="etcrow"><div><b>각성한 원숭이 마왕 — 마왕전 체험</b><br><small>선택한 캐릭터로 Lv.25까지 스킬 카드를 직접 고른 뒤 곧바로 마왕과 싸운다 · 층에 넣기 전 미리 보기 · 영혼 조각·보상은 없다</small></div><button class="sm" id="amkBtn">도전</button></div>
-    <div class="etcrow"><div><b>타락천사 (새 도트) — 마왕전 체험</b><br><small>새 도트·새 패턴(창 비·심판의 원진·절망의 날개)과 후반층 난이도로 다시 만든 타락천사 · Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="an3Btn">도전</button></div>
+    <div class="etcrow"><div><b>각성한 원숭이 마왕 — 마왕전 체험</b><br><small>선택한 캐릭터로 Lv.25까지 스킬 카드를 직접 고른 뒤 지하 38층 마왕과 곧바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="amkBtn">도전</button></div>
+    <div class="etcrow"><div><b>타락천사 — 마왕전 체험</b><br><small>지하 43층의 타락천사 · 핏빛 창 비 · 심판의 원진 · 절망의 날개 · Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="an3Btn">도전</button></div>
     <div class="etcrow"><div><b>도트 확인</b><br><small>마왕은 바로 보스방에서, 플레이어는 형태마다 지하 1층 필드에서 새 도트를 본다 · 죽지 않는다 · Esc 목록으로 · K 마왕 체력 −20% · H 피격 · J 사망 모션 · 나오면 진행 기록은 들어가기 전으로 되돌아간다</small></div><button class="sm" id="dotBtn">목록</button></div>
-    <div class="etcrow"><div><b>종말의 쌍두천사 (새 마왕) — 마왕전 체험</b><br><small>움직이지 않는 거대 석상 · 극성 흡수 · 여섯 팔 가위질 · 피눈물 레이저 · 광륜 칼날 · 종말의 찬가 — 9지옥 지옥 성당에서 Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="twaBtn">도전</button></div>
+    <div class="etcrow"><div><b>종말의 쌍두천사 — 마왕전 체험</b><br><small>지하 41층 마왕 · 움직이지 않는 거대 석상 · 극성 흡수 · 여섯 팔 가위질 · 피눈물 레이저 · 광륜 칼날 · 종말의 찬가 — 9지옥 지옥 성당에서 Lv.25까지 스킬 카드를 고른 뒤 바로 싸운다 · 영혼 조각·보상은 없다</small></div><button class="sm" id="twaBtn">도전</button></div>
   </div>
   <button id="etcClose" class="sm">닫기</button>
 </div>
@@ -1214,13 +1219,13 @@ const SKILLS = {
   holyshot: { name: '신성화살', desc: '[성화된 지옥엘프 전용] 스페이스를 누른 채 빛을 모으고 떼면 발사한다 (가장 가까운 적을 자동 조준). 오래 모을수록 화살이 커지고 훨씬 강해지며, 모으는 동안에도 움직일 수 있지만 이동 속도가 느려진다. 풀차지로 명중하면 남은 쿨타임이 절반 줄어든다.', sub: '최대 1.8초 차징 · 무한 관통 · 최대 16배 · 풀차지 명중 시 쿨타임 -50%' },
   rage:   { name: '광란', desc: '[버서커 리자드 전용] 이성을 잃고 5초 동안 공격 속도가 3배로 치솟는다 (이속 +12%). 체력이 낮을수록 광폭 피해가 크게 붙어, 위기일수록 더 위험해진다.', sub: '5초 · 공속 ×3 · 이속 +12% · 붉은 광기' },
   tide:   { name: '물의 주술', desc: '[물의 도마뱀 전사 전용] 누르면 물의 주술로 체력을 즉시 회복한다. 시전하는 짧은 순간 무적이고, 주변 적을 물결로 밀어내며 둔화시킨다.', sub: '체력 22% 즉시 회복 · 0.9초 무적 · 주변 밀쳐냄 + 둔화' },
-  whip:   { name: '사슬 휘두르기', desc: '[사슬 악마 전용] 사슬을 앞으로 길게 내던져 일직선의 적을 꿰뚫은 뒤, 몸 주위로 크게 휘둘러 4번 베고 마지막에 사슬 폭발을 일으킨다. 맞은 적에게는 공격력 비례 피해(내던지기 ×2.5 · 회전 한 번 ×1.5 · 폭발 ×4, 사슬의 폭군은 ×1.15)와 적 최대 체력 비례 피해(일반 몹 0.9% · 마왕·미니보스·유니크 0.18%)를 주고, 닿는 범위 안에서 밀쳐낸다. 최종 진화(사슬의 폭군)에서는 범위와 폭발이 커지고, 쓰고 나서 10초 동안 사슬 길이 2배 · 회전 속도 2배 · 체력 재생이 크게 늘어난다. 쓰는 동안 무적이다.', sub: '일직선 관통 → 회전 4연타 → 사슬 폭발 · 공격력 비례 피해(×2.5 · ×1.5 · ×4) + 최대 체력 비례 피해 · 넉백 · 시전 중 무적' },
+  whip:   { name: '사슬 휘두르기', desc: '[사슬 악마 전용] 사슬을 앞으로 길게 내던져 일직선의 적을 꿰뚫은 뒤, 몸 주위로 크게 휘둘러 4번 베고 마지막에 사슬 폭발을 일으킨다. 맞은 적에게는 공격력 비례 피해(내던지기 ×2.5 · 회전 한 번 ×1.5 · 폭발 ×4, 사슬의 폭군은 ×1.15)와 적 최대 체력 비례 피해(일반 몹 0.9% · 마왕·미니 보스·유니크 0.18%)를 주고, 닿는 범위 안에서 밀쳐낸다. 최종 진화(사슬의 폭군)에서는 범위와 폭발이 커지고, 쓰고 나서 10초 동안 사슬 길이 2배 · 회전 속도 2배 · 체력 재생이 크게 늘어난다. 쓰는 동안 무적이다.', sub: '일직선 관통 → 회전 4연타 → 사슬 폭발 · 공격력 비례 피해(×2.5 · ×1.5 · ×4) + 최대 체력 비례 피해 · 넉백 · 시전 중 무적' },
   bsigil: { name: '혈왕의 진', desc: '[타락한 혈랑 전용] 발밑에 7초 동안 핏빛 진을 펼친다. 진 안의 적은 0.5초마다 피해를 입고 진 가운데로 끌려가며, 내가 진 안에 서 있으면 공속이 크게 오르고 진 안에서 적을 쓰러뜨릴 때마다 체력이 회복된다.', sub: '7초 · 반경 230 · 진 안 공속 +100% · 끌어당김 · 처치 회복' },
-  shell: { name: '반격의 갑주', desc: '[수호의 리자드 전용] 몸을 웅크려 갑주를 두른다. 3초 동안 모든 공격을 튕겨내고(받는 피해 70% 감소), 받은 피해의 2.5배를 공격한 쪽(마왕 우선, 없으면 가까운 적)에게 되돌려준다. 마왕·미니보스·유니크에게는 최대 체력의 30%를 더해 2배로 되돌려준다. 가시 비늘 반격도 그대로 함께 터진다.', sub: '3초 · 받는 피해 -70% · 반사 피해 ×2.5 · 가시 비늘과 중첩' },
+  shell: { name: '반격의 갑주', desc: '[수호의 리자드 전용] 몸을 웅크려 갑주를 두른다. 3초 동안 모든 공격을 튕겨내고(받는 피해 70% 감소), 받은 피해의 2.5배를 공격한 쪽(마왕 우선, 없으면 가까운 적)에게 되돌려준다. 마왕·미니 보스·유니크에게는 최대 체력의 30%를 더해 2배로 되돌려준다. 가시 비늘 반격도 그대로 함께 터진다.', sub: '3초 · 받는 피해 -70% · 반사 피해 ×2.5 · 가시 비늘과 중첩' },
   ele: { name: '코끼리 돌진', desc: '[문어 마법사 전용] 앞에 낡은 냉장고를 소환한다. 문을 부수고 튀어나온 코끼리가 바라보는 방향(움직이는 중이면 그 방향, 위아래·대각선 포함)으로 곧게 돌진해 길 위의 적을 모두 짓밟고 크게 밀어낸다.', sub: '직선 돌진 · 공격력의 520% · 강한 넉백' },
   otent: { name: '문어의 심연', desc: '[심연의 문어 대마법사 전용] 3초 동안 적들의 발밑에서 거대한 문어 다리가 연달아 솟아올라 마구 후려친다. 다리 하나가 두 번씩 때린다.', sub: '문어 다리 14개 · 범위 피해 (공격력의 160% × 2)' },
   gcharge: { name: '차지 샷', desc: '[연보라 총령 전용] 총구에 빛을 모아 거대한 연보라 구슬을 쏜다. 일직선의 모든 적을 꿰뚫고 크게 밀어낸다.', sub: '관통 · 공격력의 550% · 강한 넉백' },
-  lhead: { name: '잃어버린 머리 소환', desc: '[듀라한 전용] 잃어버린 머리를 13초 동안 불러낸다. 머리는 몸과 따로 날아다니며 마왕(없으면 미니 보스 · 가장 가까운 적)를 쫓아가 0.5초마다 보라색 영혼 불꽃을 터뜨린다. 화면 밖(내게서 최대 560)이나 맵 밖으로 나가지 않고, 적에게 맞아도 사라지지 않으며 시간이 다 되면 목으로 돌아온다. 쿨타임은 머리가 목으로 돌아온 뒤부터 흐른다.', sub: '13초 · 쿨타임 28초(머리가 돌아온 뒤부터) · 마왕 우선 추적 · 불꽃 반경 92 · 공격력의 210%' },
+  lhead: { name: '잃어버린 머리 소환', desc: '[듀라한 전용] 잃어버린 머리를 13초 동안 불러낸다. 머리는 몸과 따로 날아다니며 마왕(없으면 미니 보스 · 가장 가까운 적)을 쫓아가 0.5초마다 보라색 영혼 불꽃을 터뜨린다. 화면 밖(내게서 최대 560)이나 맵 밖으로 나가지 않고, 적에게 맞아도 사라지지 않으며 시간이 다 되면 목으로 돌아온다. 쿨타임은 머리가 목으로 돌아온 뒤부터 흐른다.', sub: '13초 · 쿨타임 28초(머리가 돌아온 뒤부터) · 마왕 우선 추적 · 불꽃 반경 92 · 공격력의 210%' },
   gsummon: { name: '수호령 소환', desc: '[수호령의 총령 전용] 수호령 4마리를 불러 12초 동안 몸 주위를 돌게 한다. 수호령은 적의 공격을 한 번 대신 맞아 주고 (최대 체력의 8%까지 막음), 그 자리에서 터지며 주변 적에게 피해를 준다.', sub: '수호령 4마리 · 12초 · 피격 1회 대신 받기 · 폭발 (공격력의 280%)' },
   laser:  { name: '지옥 광선',   desc: '앞쪽으로 긴 광선을 쏘아 훑어버린다.',          sub: '지속 1.5초 · 관통 · 틱 피해' },
   zone:   { name: '업화의 장판', desc: '발밑에 거대한 불길 지대를 깔아 적을 태우고 느리게 만든다.', sub: '7초 유지 · 지속 피해 + 둔화' },
@@ -1266,7 +1271,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.16';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.17';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -9678,6 +9683,18 @@ function drawEyeBoss(e, x, y) {
   ctx.restore();
 }
 let wx0 = x => x, wy0 = y => y;
+/* v11.17 보스방 벽: 가로·세로로 못 가면 벽을 따라 미끄러진다 (예전엔 비스듬한 벽에 방향키 하나로 부딪히면 그 자리에 섰다) */
+function wallSlide(ox, oy) {
+  const dx = P.x - ox, dy = P.y - oy, L = Math.hypot(dx, dy);
+  if (Math.abs(dx) > L * 0.2 && inPoly(P.x, oy)) { P.y = oy; return; }
+  if (Math.abs(dy) > L * 0.2 && inPoly(ox, P.y)) { P.x = ox; return; }
+  if (L > 0.01 && L < 60 && inPoly(ox, oy)) for (const a of WALL_A) for (const g of [a, -a]) {
+    const c = Math.cos(g), n = Math.sin(g), x = ox + (dx * c - dy * n) * c, y = oy + (dx * n + dy * c) * c;
+    if (inPoly(x, y)) { P.x = x; P.y = y; return; }
+  }
+  P.x = ox; P.y = oy;
+}
+const WALL_A = [0.35, 0.6, 0.79, 0.95, 1.15];
 function updateCastle(dt, ox, oy) {
   if (trans) {
     trans.t += dt; P.inv = Math.max(P.inv, 0.5);
@@ -9686,7 +9703,7 @@ function updateCastle(dt, ox, oy) {
   }
   if (banner) { banner.t -= dt / ((boss || arena) ? 2 : 1); if (banner.t <= 0) banner = null; }   // v10.05 보스전 안내는 2배 오래
   if (arena) {
-    if (!inPoly(P.x, P.y)) { if (inPoly(P.x, oy)) P.y = oy; else if (inPoly(ox, P.y)) P.x = ox; else { P.x = ox; P.y = oy; } }
+    if (!inPoly(P.x, P.y)) wallSlide(ox, oy);
     pbWallPush();   // v9.02 얼음 장벽 (AABB)
     snCrackPush(ox, oy);   // v9.46 불구렁이 용암 참호 · 포위 벽 · 똬리
     const EX = arenaExit();
@@ -16471,7 +16488,7 @@ function brModsAt(i) {   // 라운드 i의 맵 기믹
   if (!BRO || BRO_OPT.mods === 'rush') return BR_MODS[Math.min(i, BR_MODS.length - 1)];
   return BRO_OPT.mods === 'all' ? ['o2', 'cross', 'wind'] : [];
 }
-const BR_IMGS = { mgn: ['mmap', 'mgn', 'mgnb', 'mgn2', 'mgn2b', 'mgnp', 'mgnfx', 'pfxm'], chr: ['pmap'], twa: ['twa', 'twafx', 'pmap', 'pfxu'], amk: ['amk', 'amkfx', 'tmap2'], slm: ['slm', 'slmfx'], skel: ['skb', 'pfxu'], angel: ['an', 'anfx', 'amap', 'an2'], shk: ['shk', 'mmap'], tox: ['tox', 'mmap'], vft: ['vft', 'gmap', 'pfxt'], qn: ['qn', 'gmap'], adm: ['adm', 'smap', 'pfxt'], kng: ['kng', 'smap', 'pfxs'], whl: ['whl', 'whlfx', 'smap'], bear: ['bear', 'bearfx', 'imap'], rud: ['rud', 'rudfx', 'imap'], lil: ['lil', 'lfx', 'imap', 'pfxl'], cvt: ['cvt', 'fmap', 'pfxs'], snk: ['snk', 'fmap', 'pfxs'], tig: ['tig', 'tigfx', 'fmap'], dok: ['dok', 'dokfx', 'dmap'], byu: ['byu', 'dmap', 'pfxs'], stl: ['stl', 'dmap', 'pfxs'], ttn: ['ttn', 'tmap', 'pfxt'], hnt: ['hnt', 'tmap2'] };   // 입장 전에 받아 둘 그림
+const BR_IMGS = { mgn: ['mmap', 'mgn', 'mgnb', 'mgn2', 'mgn2b', 'mgnp', 'mgnfx', 'pfxm'], chr: ['chrSheet', 'pmap'], twa: ['twa', 'twafx', 'pmap', 'pfxu'], amk: ['amk', 'amkfx', 'tmap2'], slm: ['slm', 'slmfx'], skel: ['skb', 'pfxu'], angel: ['an', 'anfx', 'amap', 'an2'], shk: ['shk', 'mmap'], tox: ['tox', 'mmap'], vft: ['vft', 'gmap', 'pfxt'], qn: ['qn', 'gmap'], adm: ['adm', 'smap', 'pfxt'], kng: ['kng', 'smap', 'pfxs'], whl: ['whl', 'whlfx', 'smap'], bear: ['bear', 'bearfx', 'imap'], rud: ['rud', 'rudfx', 'imap'], lil: ['lil', 'lfx', 'imap', 'pfxl'], cvt: ['cvt', 'fmap', 'pfxs'], snk: ['snk', 'fmap', 'pfxs'], tig: ['tig', 'tigfx', 'fmap'], dok: ['dok', 'dokfx', 'dmap'], byu: ['byu', 'dmap', 'pfxs'], stl: ['stl', 'dmap', 'pfxs'], ttn: ['ttn', 'tmap', 'pfxt'], hnt: ['hnt', 'tmap2'] };   // 입장 전에 받아 둘 그림
 const arenaSetOf = () => { const b = rush ? P.fset : (FSET_ARENA[P.fset] || P.fset); return (b === 'pan' && !rush && P.bossK !== 'twa' && P.bossK !== 'chr') ? 'tar' : b; };   // v10.71 9지옥 보스방: 종말의 쌍두천사만 지옥 성당 · 나머지 마왕은 8지옥 푸른 보스맵
 const FSET_ARENA = { ice: 'ice', fire: 'fire', dosan: 'dosan', tar: 'tar', pan: 'pan' };   // v10.39 10지옥 판데모니움 보스맵   // v9.71 7지옥은 보스맵이 생길 때까지 용암 보스맵(잠긴 층)   // v9.30 팔한지옥 보스방 = 빙결 투기장 고정 · 팔열지옥은 보스맵이 생길 때까지 마왕성
 const BR_SET = { mgn: 'mush', chr: 'pan', twa: 'pan', amk: 'tar', slm: 'hell', lil: 'ice', rud: 'ice', bear: 'ice', monkey: 'hell', eye: 'hell', skel: 'hell', angel: 'hell', shk: 'mush', tox: 'mush', vft: 'gard', qn: 'gard', adm: 'sea', kng: 'sea', whl: 'sea', cvt: 'fire', snk: 'fire', tig: 'fire', dok: 'dosan', byu: 'dosan', stl: 'dosan', ttn: 'tar', hnt: 'tar' };   // 마왕이 나오는 지옥의 맵
@@ -18697,7 +18714,7 @@ function byuDexArt(g, w, h, l) {   // 도감 그림
 const STL = { hp: 2.0, dm: 1.0, KB: 2, DL: 340, r: 64,   // v10.76 이족 3배 → 2배(흑철룡과 도트 굵기 맞춤) · 맞는 범위도 2/3
   spK: 0.6, spMax: 190, bump: 16,
   stMax: 8, stT: 18, stDm: 0.07, stSz: 0.07, eatK: 0.06, eatMax: 4,
-  clR: 240, clHalf: 0.95, clWarn: 0.6, clDm: 24, clCd: 2.2,
+  clR: 240, clHalf: 0.95, clWarn: 0.6, clDm: 24, clCd: 2.2, clRest: 3.8,
   slCd: 10, slWarn: 1.5, slR: 280, slFront: 130, slDm: 34, plK: 0.55, plT: 5, plDot: 0.012,
   piCd: 24, piHp: 0.05, piT: 14, piPull: 1.0, swpR: 520, swpIn: 200, swpWarn: 1.2, swpDm: 30, swpGap: 3.2, piBoom: 0.05, piStun: 2.5,
   rnCd: 18, rnWarn: 1.1, rnR: 115, rnDm: 26, rnSep: 420, ckHp: 0.0154, ckNear: 230, absT: 12, ckLife: 16,
@@ -18838,7 +18855,8 @@ class SteelEaterAI {
     else if (k === 'spine') { this.cd.spine = STL.spCd * m; this.spineStart(); }
   }
   claw() {   // 기본: 철의 발톱 (가까울 때)
-    const e = this.e, a = Math.atan2(P.y - e.y, P.x - e.x), R = STL.clR * stlSz(); this.cd.claw = STL.clCd * stlM(); this.go('claw', STL.clWarn + 0.35, 'atk'); e.face = Math.cos(a) >= 0 ? 1 : -1;
+    const e = this.e, a = Math.atan2(P.y - e.y, P.x - e.x), R = STL.clR * stlSz(); this.clN = ((this.clN | 0) + 1) % 2; this.cd.claw = this.clN ? STL.clCd * stlM() : STL.clRest;   // v11.17 두 번 할퀴면 쉬어 간다 (붙어 있으면 할퀴기만 되풀이하고 큰 패턴이 안 나오던 것)
+    this.go('claw', STL.clWarn + 0.35, 'atk'); e.face = Math.cos(a) >= 0 ? 1 : -1;
     e.tele.push({ k: 'fan', x: e.x, y: e.y, ang: a, half: STL.clHalf, len: R, r: R, t: 0, dur: STL.clWarn, done: false, rgb: '255,90,40', fire: t => {
       if (!stlOn()) return; if (!pfx('st_claw', t.x + Math.cos(t.ang) * 80, t.y + Math.sin(t.ang) * 55 - 40, 2.8, { ang: t.ang, sp: 0.9 })) STLW.fx.push({ k: 'claw', x: t.x + Math.cos(t.ang) * 120, y: t.y + Math.sin(t.ang) * 80, ang: t.ang, t: 0, life: 0.3 }); sfx('hit', 'stl.claw'); shake = Math.max(shake, 5);
       if (state === 'play' && admInFan(t, P.x, P.y, 10 + PR())) stlHit(STL.clDm); stlPet((x, y, p) => admInFan(t, x, y, p), STL.clDm);
@@ -20415,7 +20433,7 @@ function twaDexArt(g, w, h, l) { const f = TWAF.idle[0]; if (!IMG.twa) { g.fillS
    v11.04 이동 chrMoveBody: 쉬는 동안·빙의 원혼을 날린 뒤 나와 CHR.mv.d(2페이즈 d2) 거리를 두고 둘레를 돌며 떠다닌다 — 촉수·포털·경직·포효 중엔 멈춘다(예고는 만들 때 자리에 고정)
      환영도 떠다닌다 chrCloneMove: 공격 예고~끝까지는 그 자리에 멈추고(lockT), 자리 섞기 동안은 섞기 길만 따른다 · 서로 sep 이상 떨어진다
    몸통 박치기 없음 · 모든 공격은 예고 뒤 · 예고 시간은 chrK()(= 각성한 원숭이의 amkK 식, 이속이 낮은 판만 늘림, 최소 1)로 곱하고 난이도는 쿨타임(gap)만 줄인다.
-   그림: chrSpr와 분리형 왕관. 로딩 중에는 기존 chrArt 사용.
+   그림: 받은 도트 시트 chrSheet(chrSpr + 분리형 왕관). 로딩 중에는 기존 chrArt 사용.
    패시브 비명의 공명 CHW.scream: 25초마다 얼굴 하나(kind 'chrp' sub 'face', 자동 조준 우선 e.prio)가 부풀어 1.8초 영창 → 그 안에 최대 체력 5%를 누적하면 얼굴이 깨지고 1.5초 경직(하던 패턴 취소)
      못 끊으면 군단의 절규 = 전장 전체 공포 2.2초(이속 ×0.55 · 기본 공격 봉인 P.sealT · 스킬 불가) — 피해는 없다(규칙 9)
    상태 머신 ChoronzonAI: Intro → Idle ⇄ [PossessCast → PortalRicochet → TentacleSweep] (60% 2페이즈: 빙의 원혼이 스킬 카드를 훔친다 · 간격 ×0.85)
@@ -20434,15 +20452,15 @@ function twaDexArt(g, w, h, l) { const f = TWAF.idle[0]; if (!IMG.twa) { g.fillS
      먹이의 역전: 붕괴한 환영 3체가 얼굴(CHW.faces)을 남긴다 — 먹을 때마다 공격력 +4% · 피격 범위 +3(PR) · 몸집 +4%(최대 6)
    규칙 9 chrExPause = 늘 true(tierEx 안 씀). 도감 boss30 · 업적 k_chr · 보스 러시 BR_SET.chr 'pan'. 심장 없음. 테스트 tools/tests/chr1101.py */
 const CHR = { hp: 1.9, dm: 1.6, tier: 9, lv: 25, r: 120, byOff: 520, artK: 0.85, kW: 1.0, gap: 1.0, tempo2: 0.75, ph2: 0.6, introD: 1150,
-  mv: { sp: 105, sp2: 135, spL: 60, d: 520, d2: 450, orbit: 0.55, flip: [4, 7], edge: 130 },   // v11.04 본체 이동
+  mv: { sp: 105, sp2: 135, spL: 60, d: 520, d2: 450, vy: 0.58, orbit: 0.55, flip: [4, 7], edge: 130 },   // v11.04 본체 이동
   scCd: 25, scDur: 1.8, scNeed: 0.05, scStun: 1.5, fearT: 2.2, fearSp: 0.55,
   ghN: 3, ghSp: 0.78, ghLife: 4, ghR: 18, ghTurn: 2.4, ghWarn: 0.9,
   posT: 6, posDot: 0.02, posAng: 35 * Math.PI / 180, glance: 0.4, glanceK: 0.3,
   sigR: 70, sigD0: 280, sigD1: 450, sigHold: 1.0, sigPct: 0.05, exoMax: 4, vulnT: 2.5, vulnK: 1.3,
   stBladeN: 3, stBladeR: 300, stBladeDm: 14, stAuraR: 320, stAuraDm: 9, stBoltW: 0.8, stBoltR: 72, stBoltDm: 22, stBoltGap: 1.3,
-  ptWarn: 1.2, ptN: 5, ptGap: 0.16, ptSp: 520, ptR: 14, ptDm: 26, ptHits: 3, ptSpread: 6 * Math.PI / 180, ptSplit: 25 * Math.PI / 180, ptBand: 60,
+  ptWarn: 1.2, ptN: 5, ptGap: 0.16, ptSp: 520, ptR: 14, ptDm: 16, ptHits: 3, ptSpread: 6 * Math.PI / 180, ptSplit: 25 * Math.PI / 180, ptBand: 60,
   swWarn: 1.0, swR0: 200, swR1: 560, swHalf: 1.25, swDur: 0.45, swDm: 30, swLR: 0.35,
-  fin: { ph: 0.3, roar: 1.5, show: 1.0, shuffle: 1.6, need: 0.06, stag: 2.5, stagK: 1.4, rest: 9, clR: 60, clSw0: 110, clSw1: 300, clHalf: 1.05, clGap: 0.3, clRest: 0.65, clSpP: 0.85, clDm: 29, clSpW: 0.9, clSpDm: 31, clSp: 120, clD0: 360, clD1: 640, clSep: 220,
+  fin: { ph: 0.3, roar: 1.5, show: 1.0, shuffle: 1.6, need: 0.06, stag: 2.5, stagK: 1.4, rest: 9, clR: 60, clSw0: 110, clSw1: 300, clHalf: 1.05, clGap: 0.3, clRest: 0.65, clSpP: 0.85, clDm: 29, clSpW: 0.9, clSpDm: 16, clSp: 120, clD0: 360, clD1: 640, clSep: 220,
     armWarn: 0.9, armR: 60, armGap: 1.0, armRoot: 0.8, armDm: 14, armSig: 120, armMax: 12, armNear: [160, 320], armGap2: 2.4, armMax2: 5,
     crownFloor: 4, king: 5, kingGap: 0.5, kingDm: 0.006, bossK: 2, bossKT: 10, eatDmg: 0.04, eatPad: 3, eatMax: 6, eatR: 34 } };
 const CHW = { bx: 0, by: 0, cx: 0, cy: 0, on: false, ghosts: [], spears: [], arms: [], fx: [], tele: [], faces: [], ports: [], clones: [], death: null, tip: {},
@@ -20707,11 +20725,12 @@ class ChoronzonAI {
   }
 }
 function chrFree(x, y, m) { return inPoly(x, y) && inPoly(x - m, y) && inPoly(x + m, y) && inPoly(x, y - m * 0.6) && inPoly(x, y + m * 0.6); }   // 넓은 바닥 위인지 (계단·통로로 안 들어가게)
-function chrDrift(o, dt, sp, D, orbit, m) {   // 나와 D 거리를 두고 둘레를 돈다 (o.x/o.y, o.od = 도는 방향)
-  const dx = o.x - P.x, dy = o.y - P.y, d = Math.max(1, Math.hypot(dx, dy)), ux = dx / d, uy = dy / d, rad = clamp((D - d) / (D * 0.4), -1, 1);
+function chrDrift(o, dt, sp, D, orbit, m, vk = 1) {   // vk: 세로 거리 비율 — 위아래로는 더 가까이 떠서 낮은 화면에서도 몸이 보인다 (v11.17)
+    // 나와 D 거리를 두고 둘레를 돈다 (o.x/o.y, o.od = 도는 방향)
+  const dx = o.x - P.x, dy = (o.y - P.y) / vk, d = Math.max(1, Math.hypot(dx, dy)), ux = dx / d, uy = dy / d, rad = clamp((D - d) / (D * 0.4), -1, 1);
   if (!o.od) o.od = rand() < 0.5 ? 1 : -1;
   let vx = ux * rad - uy * orbit * o.od, vy = uy * rad + ux * orbit * o.od; const n = Math.hypot(vx, vy); if (n < 0.05) return; vx = vx / n * sp * Math.min(1, n); vy = vy / n * sp * Math.min(1, n);
-  const nx = o.x + vx * dt, ny = o.y + vy * dt;
+  const nx = o.x + vx * dt, ny = o.y + vy * vk * dt;
   if (chrFree(nx, ny, m)) { o.x = nx; o.y = ny; return; }
   o.od = -o.od; const cx = o.x + (CHW.cx - o.x) * 0.02, cy = o.y + (CHW.cy - o.y) * 0.02; if (chrFree(cx, cy, m * 0.5) || !chrFree(o.x, o.y, m * 0.5)) { o.x = cx; o.y = cy; }   // 벽에 막히면 도는 방향을 바꾸고 가운데 쪽으로
 }
@@ -20720,7 +20739,7 @@ function chrMoveBody(e, dt) {   // v11.04 본체가 떠다닌다 — 예고가 �
   if (!chr || !chr.seen || !CHR_MOVE_ST.includes(e.st) || e.st === 'Intro') return;
   const M = CHR.mv, L = !!CHW.legion, sp = L ? M.spL : (e.ph >= 2 ? M.sp2 : M.sp), D = e.ph >= 2 ? M.d2 : M.d;
   if ((CHW.mvT = (CHW.mvT || 0) - dt) <= 0) { CHW.mvT = M.flip[0] + rand() * (M.flip[1] - M.flip[0]); CHW.mvO = { x: 0, y: 0, od: -((CHW.mvO && CHW.mvO.od) || 1) }; }
-  const o = CHW.mvO || (CHW.mvO = { od: 1 }); o.x = CHW.bx; o.y = CHW.by; chrDrift(o, dt, sp, D, M.orbit, M.edge); CHW.bx = o.x; CHW.by = o.y;
+  const o = CHW.mvO || (CHW.mvO = { od: 1 }); o.x = CHW.bx; o.y = CHW.by; chrDrift(o, dt, sp, D, M.orbit, M.edge, M.vy); CHW.bx = o.x; CHW.by = o.y;
   const S = CHW.scream; if (S && S.face) { S.face.x = CHW.bx + S.ox * CHR.artK; S.face.y = CHW.by + S.oy * CHR.artK; }   // 부푼 얼굴은 몸을 따라간다
 }
 function chrCloneMove(dt) {   // v11.04 환영도 떠다닌다 (공격 중·자리 섞기 중엔 멈춤)
@@ -20893,7 +20912,7 @@ function drawChrScreen() {   // 화면 마지막 층: 빙의 비네트 · 절규
   if (CHW.screenT > 0) { ctx.fillStyle = `rgba(255,30,70,${0.25 * Math.min(1, CHW.screenT)})`; ctx.fillRect(0, 0, W, H); }
 }
 function drawChrHud() {   // 화면 위: 빙의 · 소환진 · 절규 · 왕관 · 구마 횟수
-  const y = 112; ctx.save(); ctx.textAlign = 'center'; ctx.font = 'bold 14px ' + FONT; const L = [];
+  const y = bnBox ? bnBox.y1 + 22 : 112; ctx.save(); ctx.textAlign = 'center'; ctx.font = 'bold 14px ' + FONT; const L = [];   // v11.17 안내 글이 떠 있으면 그 아래로
   if (CHW.scream) L.push([`군단의 절규 영창 ${Math.max(0, CHW.scream.dur - CHW.scream.t).toFixed(1)}초 — 부푼 얼굴을 깨라`, '#ff8a9a']);
   if (P.posT > 0) L.push([`빙의 ${P.posT.toFixed(1)}초 — 소환진에 1초 머물면 정화`, '#d8a0ff']);
   if (CHW.legion) L.push([CHW.legion.t < CHR.fin.show ? '왕관을 쓴 환영을 기억하라!' : `왕관 개체를 찾아라  ${Math.round(clamp(CHW.legion.acc / CHW.legion.need, 0, 1) * 100)}%`, '#ffd9a0']);
@@ -20903,7 +20922,7 @@ function drawChrHud() {   // 화면 위: 빙의 · 소환진 · 절규 · 왕관
   L.forEach(([t, c], i) => { ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(W / 2 - 230, y - 16 + i * 24, 460, 22); ctx.fillStyle = c; ctx.fillText(t, W / 2, y + i * 24); });
   ctx.restore();
 }
-function chrCamUp() { if (!chrOn() || !arena) return 0; const dy = P.y - CHW.by; if (dy <= 0) return 0; return Math.max(0, H / 2 - 150) * clamp((1000 - dy) / 520, 0, 1) * clamp(dy / 200, 0, 1); }   // v11.04: 몸이 나보다 아래로 오면 올리지 않는다   // 거대한 몸이 화면에 들어오게 카메라를 위로 (가까울수록 많이)
+function chrCamUp() { if (!chrOn() || !arena) return 0; const dy = P.y - CHW.by; if (dy <= 0) return 0; return clamp(dy + 460 - H / 2, 0, Math.max(0, H / 2 - 110)) * clamp((1000 - dy) / 520, 0, 1) * clamp(dy / 200, 0, 1); }   // v11.17: 머리가 화면 위에 걸리지 않을 만큼만 올린다   // v11.04: 몸이 나보다 아래로 오면 올리지 않는다   // 거대한 몸이 화면에 들어오게 카메라를 위로 (가까울수록 많이)
 function chrDexArt(g, w, h, l) { chrArt(g, w / 2, h * 0.92, Math.min(w / 368, h / 460), 1, true, 1.2); if (l) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#0c0508'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; } }
 /* ---------- v11.03 만균의 어머니 (bk 'mgn' · 지하 10층 전용 2지옥 최종 마왕 — 동굴 전체가 몸인 균사의 어머니) ----------
    전장: 버섯 보스맵 MMAP · 기둥 7개(가운데 1 + 외곽 육각 고리 6, 반지름 MGN.ringR) · 실 12줄(외곽 6 + 바퀴살 6) · 칸 = 실 셋으로 닫힌 삼각형(처음엔 피자 조각 6)
@@ -22485,7 +22504,7 @@ function broRender() {
   on('broTier', v => BRO_OPT.tier = v === 'rush' || v === 'own' ? v : +v); on('broMods', v => BRO_OPT.mods = v); on('broLv', v => BRO_OPT.lv = +v); on('broMid', v => BRO_OPT.mid = +v);
 }
 /* v8.61 지옥 고르기: 5층씩 묶어 1지옥(지하 1~5층) · 2지옥(6~10층) … — 지옥을 누르면 그 지옥에서 갈 수 있는 가장 깊은 층, 층 버튼으로 바로 고른다 */
-const HELL_SUB = { hell: '제1지옥 · 마왕들이 처음 떨어지는 무너진 성', mush: '제2지옥 · 썩은 포자가 뒤덮은 동굴', gard: '제3지옥 · 피를 머금고 자라는 악마의 정원', sea: '제4지옥 · 가라앉은 마물들의 섬', ice: '제5지옥 · 불경 속 여덟 겹 얼음 지옥', fire: '제6지옥 · 불경 속 여덟 겹 불의 지옥', dosan: '제7지옥 · 칼날 산과 죄를 비추는 거울의 법정', tar: '제8지옥 · 그리스 신화 밑바닥의 감옥', pan: '제9지옥 · 모든 악마가 모이는 수도' };   // v10.71 세계관: 여러 세계의 지옥이 무너져 겹친 아홉 개의 지옥 (v10.66엔 열 개)
+const HELL_SUB = { hell: '제1지옥 · 마왕들이 처음 떨어지는 무너진 성', mush: '제2지옥 · 썩은 포자가 뒤덮은 동굴', gard: '제3지옥 · 피를 머금고 자라는 악마의 정원', sea: '제4지옥 · 가라앉은 마물들의 섬', ice: '제5지옥 · 숨결마저 얼어붙는 여덟 겹 얼음 지옥', fire: '제6지옥 · 뼈까지 태우는 여덟 겹 불의 지옥', dosan: '제7지옥 · 칼날 산과 죄를 비추는 거울의 법정', tar: '제8지옥 · 신들이 버린 자를 가둔 밑바닥의 감옥', pan: '제9지옥 · 모든 악마가 모이는 수도' };   // v10.71 세계관: 여러 세계의 지옥이 무너져 겹친 아홉 개의 지옥 (v10.66엔 열 개)
 const HELL_N = 5, HELL_SET = { hell: '마왕성', mush: '버섯 동굴', sea: '어인섬', gard: '악마 식물원', ice: '팔한지옥', fire: '팔열지옥', dosan: '업경의 심판정', tar: '타르타로스', pan: '판데모니움' };
 const hellOf = t => Math.floor((t | 0) / HELL_N);
 function pickFloor(n) {   // 층 고르기 (참가비 확인) → 성공하면 true
@@ -23284,6 +23303,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.17', '[코론존-레기온] 새 도트 · 지옥 성당 새 그림 · 위아래로 더 가까이 떠서 낮은 화면에서도 몸이 보인다 · 안내 글이 겹치지 않는다 · 혈창 피해 -38%(환영의 혈창도 같은 피해) · [철식 강철이] 붙어 있으면 할퀴기만 되풀이하던 것 수정 · 보스방의 비스듬한 벽에 부딪히면 벽을 따라 미끄러진다 · 소리 조절 막대 도트 모양 · 지옥 소개 문구와 체험 설명 정리'],
   ['v11.16', '설정에서 화면 효과를 끄거나 화면 흔들림 줄이기를 켜면 메뉴 창 등장 연출도 꺼진다(v11.15에서는 꺼지지 않았다)'],
   ['v11.15', '체력바 잔상 — 체력이 깎이면 깎인 만큼이 잠깐 밝게 남았다가 줄어든다(내 체력 · 마왕 · 미니 보스, 표시만 바뀌고 수치는 그대로) · 메뉴 창(설정·상점·도감·심장·일시정지·결과 등)이 같은 방식으로 짧게 떠오른다(전투 중 레벨업·진화 선택 창은 바로 뜬다) · 둘 다 설정의 화면 효과를 끄면 예전 그대로'],
   ['v11.14', '화면 정돈 — 설정 창의 체크 칸과 조절 막대가 다른 창과 같은 도트 칸·붉은 색이 되었다 · 화면 위에 안내 글이 떠 있는 동안 왼쪽 위 스킬 카드 목록이 글 밑으로 들어가지 않고, 화면 가장자리 화살표도 글 아래로 비켜 선다 · 팔열지옥에서 새 스킬 안내가 열기 게이지를 가리지 않는다 · 탐욕의 제단 안내 글의 느낌표를 뺐다(느낌표는 위험 경고에만)'],
@@ -23426,7 +23446,7 @@ const PATCH = [
   ['v9.46', '새 마왕 [불구렁이] (지하 28층 · 29층에서 자주) — 몸통 마디까지 판정이 있는 거대 용암 뱀 · 땅속을 헤엄쳐 용암 참호(벽)로 구역을 쪼갠 뒤 내 자리로 돌출 · 바닥 구슬을 삼킨 만큼 화구 토사 · 투사체를 되돌리는 원형 용암 벽(머리에 붙어 5번 때리면 파훼) · 체력 30%부터 마왕의 방을 감싸는 종말의 똬리'],
   ['v9.45', '진화 조건이 있는 캐릭터(늑대·달팽이·키메라·리자드·궁수)는 왼쪽 체력바 바로 아래에 조건과 진행도(✔/✖)가 항상 보임 — 획득 카드 칩은 그 아래로 내려가 겹치지 않음'],
   ['v9.44', '새 캐릭터 [마계 물고기] 기본 로직(잠금 · 개발 중) — 기본 공격 없이 통통 튀며 몸 둘레 물오라로만 싸움 · 오라 크기는 진화 형태별 · [넓은 오라]/[물의 힘]/[빠른 물결] 카드'],
-  ['v9.43', '잡몹 체력 -25% · 잡몹 젠 속도 +40% (정예·마왕·미니보스·네임드는 그대로, 정예 수도 유지) — 후반에도 시원하게 쓸어 담도록'],
+  ['v9.43', '잡몹 체력 -25% · 잡몹 젠 속도 +40% (정예·마왕·미니 보스·네임드는 그대로, 정예 수도 유지) — 후반에도 시원하게 쓸어 담도록'],
   ['v9.42', '마우스 우클릭 차단 · 심장 [영혼 조각 획득 +%]가 판이 끝날 때 받는 조각 전체에 적용(100%면 2배) · 낮은 등급 조각 옵션 하향(레어 3~6 · 에픽 7~11 · 유니크 11~17, 레전더리 15~25 그대로)'],
   ['v9.41', '시작 화면 정리 — [시작하기]만 크게 · 영혼 상점(강화·캐릭터 탭) · 수집(마왕 심장·도감·스킨 가챠 탭) · 기타(연습장) · 설정은 오른쪽 위 · 캐릭터 카드를 한 번 더 누르면 진화 루트 그림 · 조작법은 지하 1~3층 첫 5초만 · 설정 [고급] 접기 · 긴 설명은 ? 도움말 · 빙결·점화 설명 축약 · 글자 크기·색·폰트 통일'],
   ['v9.40', '지하 26층 마왕 [영벌의 화염죄수] 추가(26층 100% · 27층 70%) — 지나간 자리의 지옥불(화상 중첩) · 형벌의 쇠사슬(도넛 안전 지대) · 용광로의 저주(5초 동안 구슬이 불탐) · 속죄의 고통(붉은 오라 중 때리면 고통 반사) · 체력 30% 족쇄 해방(예고선 광폭 돌진)'],
@@ -23565,7 +23585,7 @@ function bindSaveIO() {
 function fmt(v, d = 0) { return Number(v).toFixed(d); }
 function pauseStats() {
   const sk = P.skill ? skillName(P.skill) : '없음', syn = SYNERGIES.filter(x => P.syn[x.id]).map(x => { const a = altOf(x); return a ? a[0] : x.name; }).join(', ') || '없음';
-  const rows = [['공격력', fmt(P.dmg)], ['공속', `초당 ${fmt(1 / atkCdBase(), 2)}회`], ['이동 속도', fmt(P.spd)], ['최대 체력', `${Math.ceil(P.hp)} / ${P.max}`],
+  const rows = [['공격력', fmt(P.dmg)], ['공격 속도', `초당 ${fmt(1 / atkCdBase(), 2)}회`], ['이동 속도', fmt(P.spd)], ['최대 체력', `${Math.ceil(P.hp)} / ${P.max}`],
     ['공격 범위', fmt(P.rng)], ['넉백', Math.round(P.knock * 100) + '%'], ['흡수 범위', fmt(P.pickup)], ['스킬', sk], ['동료', (allies.length ? allies.map(a => (a.kind === 'bug' ? '이공벌레' : '마물') + ' Lv' + a.lv) : []).concat(P.pet ? ['원숭이 전사'] : []).join(', ') || '없음'],
     ['★조합', syn], ['카드 삭제권', P.banish + '장'], ['이번 판 영혼 조각', '+' + shardTotal()]];
   let h = rows.map(r => `<div class="setrow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');

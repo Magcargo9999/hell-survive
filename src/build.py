@@ -5,7 +5,7 @@
       --mobile 을 붙이면 📱 모바일 전용 빌드(v10.50): build/hell_survive_mobile.html (넓은 시야 · 터치 조작 · 모든 층·캐릭터 열림 · 영혼 조각 무한)
       --dotcheck 를 붙이면 도트 확인용 빌드(v10.76): build/hell_survive_dotcheck.html (마왕 목록 → 바로 마왕전 · 체력 무한)
       --bossrush 를 붙이면 ⚔ 보스 러시 전용 빌드(v10.27): build/hell_survive_bossrush.html · --split 과 함께면 bossrush.html"""
-import base64, hashlib, os, sys
+import re, base64, hashlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ASSETS = {
     '__ATLAS__': 'opt/atlas.webp',
@@ -176,7 +176,16 @@ ASSETS = {
     '__CHBTNR__': 'ui/chbtnr.png',
     '__TITLE__': 'title/title.webp',
     '__PFX__': 'pfx/pfx.webp', '__PFXB__': 'pfx/pfxb.webp', '__PFXL__': 'pfx/pfxl.webp', '__PFXC__': 'pfx/pfxc.webp', '__PFXF__': 'pfx/pfxf.webp', '__PFXM__': 'pfx/pfxm.webp', '__PFXS__': 'pfx/pfxs.webp', '__PFXT__': 'pfx/pfxt.webp', '__PFXU__': 'pfx/pfxu.webp', '__FONT_GAL__': 'font/Galmuri11-Bold.woff2', '__SFXPK__': 'sfx/sfx.ogg', '__SFXPKB__': 'sfx/sfxb.ogg', '__TWA__': 'twa/twa.webp', '__TWAFX__': 'twa/twafx.webp', '__AMK__': 'amk/amk.webp', '__AMKFX__': 'amk/amkfx.webp', '__AN3__': 'an3/an3.webp', '__AN3FX__': 'an3/an3fx.webp',
-    '__SKTW__': 'sk/sktower.webp'
+    '__SKTW__': 'sk/sktower.webp',
+    '__CHRSHEET__': 'chr/chr.webp',
+    '__CATHTOP__': 'pan/cathedral-top.webp',
+    '__CATHARENA__': 'pan/cathedral-arena.webp',
+    '__FMAPUL__': 'fmap/fmap-upper-l.webp',
+    '__FMAPUR__': 'fmap/fmap-upper-r.webp',
+    '__FMAPLL__': 'fmap/fmap-lower-l.webp',
+    '__FMAPLR__': 'fmap/fmap-lower-r.webp',
+    '__SMAPU__': 'sea/smap-upper.webp',
+    '__SMAPL__': 'sea/smap-lower.webp',
 }
 def b64(p): return ('data:font/woff2' if p.endswith('.woff2') else 'data:audio/ogg' if p.endswith('.ogg') else 'data:image/' + ('webp' if p.endswith('.webp') else 'png')) + ';base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', p), 'rb').read()).decode()
 DEMO = '--demo' in sys.argv or '--demo-min' in sys.argv   # v10.78 웹 데모: --split + --release를 포함, 결과는 demo/ 폴더 + build/hell survive demo v.N.NN.zip
@@ -186,15 +195,16 @@ if DEMO: sys.argv += ['--split', '--release']
 SPLIT = '--split' in sys.argv; DOTC = '--dotcheck' in sys.argv; BRO = '--bossrush' in sys.argv; MOBILE = '--mobile' in sys.argv; args = [a for a in sys.argv[1:] if not a.startswith('--')]
 DEMO_DROP = set('''PFXF PFXL GFLOOR GPROPS GMAP GMOB GNM SFLOOR SPROPS SMOB SMAP IFLOOR IPROPS IMOB FMOB FFLOOR FPROPS DMOB DFLOOR DPROPS FMAP DMAP IMAP
   TMOB PMOB TTN HNT PFLOOR PPROPS PMAP TMAP TMAP2 TFLOOR TPROPSI BYU DOK DOKFX KNG VFT QN ADM ZOM IMP CVT SNK TIG TIGFX WHL WHLFX RUD RUDFX FRW LAD
-  BEAR BEARFX LIL LILFX STL TWA TWAFX AMK AMKFX AN3 AN3FX GRN HDOK'''.split()) if DEMO and '--demo-all' not in sys.argv else set()
+  BEAR BEARFX LIL LILFX STL TWA TWAFX AMK AMKFX AN3 AN3FX GRN HDOK CHRSHEET CATHTOP CATHARENA FMAPUL FMAPUR FMAPLL FMAPLR SMAPU SMAPL'''.split()) if DEMO and '--demo-all' not in sys.argv else set()
 BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
 def url(p):   # 분리 배포: 내용 해시를 붙여 그림이 바뀌면 브라우저 캐시도 자동으로 새로 받는다
     h = hashlib.md5(open(os.path.join(HERE, 'assets', p), 'rb').read()).hexdigest()[:8]
     return 'src/assets/' + p + '?v=' + h
 s = open(os.path.join(HERE, 'game_template.html'), encoding='utf8').read()
-for k, p in ASSETS.items():
-    assert s.count("'" + k + "'") == 1, k
-    s = s.replace("'" + k + "'", "'" + (BLANK if k.strip('_') in DEMO_DROP else url(p) if SPLIT else b64(p)) + "'")
+for k in ASSETS: assert s.count("'" + k + "'") == 1, k
+def put_assets(s):   # v11.17 한 번에 바꾼다 — 그림마다 200MB 문자열을 통째로 다시 쓰느라 단일 파일 빌드가 몇 분씩 걸렸다
+    return re.sub(r"'(__[A-Z0-9_]+__)'", lambda m: "'" + (BLANK if m[1].strip('_') in DEMO_DROP else url(ASSETS[m[1]]) if SPLIT else b64(ASSETS[m[1]])) + "'" if m[1] in ASSETS else m[0], s)
+if DEMO: s = put_assets(s)
 if '--release' in sys.argv:   # v10.66 출시 빌드: 개발 흔적(패치노트·쿠폰·마왕전 체험) 숨김
     assert s.count('const REL = false;') == 1
     s = s.replace('const REL = false;', 'const REL = true;')
@@ -215,5 +225,6 @@ if DEMO:   # v10.78 웹 데모: 플래그 · 범위(지하 10층) · 정식판 �
     sys.exit(0)
 out = os.path.join(ROOT, 'dotcheck.html' if DOTC else 'mobile.html' if MOBILE else 'bossrush.html' if BRO else 'index.html') if SPLIT else (args[0] if args else os.path.join(ROOT, 'build', 'hell_survive_dotcheck.html' if DOTC else 'hell_survive_mobile.html' if MOBILE else 'hell_survive_bossrush.html' if BRO else 'hell_survive.html'))
 os.makedirs(os.path.dirname(out), exist_ok=True)
+s = put_assets(s); assert not [k for k in ASSETS if "'" + k + "'" in s]
 open(out, 'w', encoding='utf8').write(s)
 print(out, len(s) // 1024, 'KB', '(분리)' if SPLIT else '(단일 파일)')
