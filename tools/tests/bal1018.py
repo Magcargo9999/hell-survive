@@ -23,8 +23,8 @@ async def main():
           G.lhead.back('x');for(let i=0;i<90;i++){P.inv=9;P.hp=P.max;G.tick(1/30)}
           o.after=P.skT<a&&!G.lhead;o.dbg=[P.skT,!!G.lhead];return o}""")
         r = {**o, **o2}; print(r, pg.errs[:3])
-        ok = (r['lock'] is False and r['open'] is True and r['twins']==[True,0.9] and r['lizard1']==[True,1.15] and r['lizard0'][0] is False
-              and r['chimDream']==[True,1.15] and r['chimFlame']==[True,1] and r['snail'][1]==1.08 and r['fish']==[0.0078,15.6]
+        ok = (r['lock'] is False and r['open'] is True and r['twins']==[True,0.9] and r['lizard1'][0] is False and r['lizard0'][0] is False
+              and r['chimDream']==[True,1.15] and r['chimFlame']==[True,1] and r['snail'][1]==1.7 and r['fish']==[0.0078,15.6]
               and r['kn'] and r['frozen'] and r['after'] and r['lh']==[13,2.1])
         print('OK' if ok else 'FAIL'); await b.close()
 asyncio.run(main())

@@ -22,7 +22,7 @@ def patch(s, here, demo_url):
     s = R(s, "n > OPEN_TIER ? '아직 준비 중인 층'", "n > OPEN_TIER ? '정식판에서 열린다'")
     s = R(s, "b.innerHTML = `${a > m ? ic('lock') : ''}${h + 1}지옥`;", "b.innerHTML = `${a > m ? ic('lock') : ''}${h + 1}지옥${a > OPEN_TIER ? '<small class=\"dfull\">정식판</small>' : ''}`;")
     s = R(s, "b.dataset.tip = `${HELL_SET[floorSet(a)] || ''} · 지하 ${a + 1}~${z + 1}층` + (a > m", "b.dataset.tip = a > OPEN_TIER ? '정식판에서 열린다' : `${HELL_SET[floorSet(a)] || ''} · 지하 ${a + 1}~${z + 1}층` + (a > m")
-    s = R(s, "'마왕을 쓰러뜨리면 다음 층이 열린다'", '`마왕을 쓰러뜨리면 다음 층이 열린다 (데모는 ${floorName(OPEN_TIER)}까지)`')
+    s = R(s, "· 참가비 ${25 * t}` : '';", "· 참가비 ${25 * t}` : `데모는 ${floorName(OPEN_TIER)}까지 열린다`;")
     # 2) 보스 러시: 늘 잠김 (예전 처치 기록이 있어도)
     s = R(s, 'const rushReady = () => BRO || MBL ||', 'const rushReady = () => false && (BRO || MBL ||')
     s = R(s, '(SAVE.dex.kills.boss16 | 0) > 0 || (SAVE.dex.kills.boss19 | 0) > 0;', '(SAVE.dex.kills.boss16 | 0) > 0 || (SAVE.dex.kills.boss19 | 0) > 0);')

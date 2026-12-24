@@ -17,5 +17,7 @@ async def main():
           G.gunHit(s,{x:50,y:0,r:10,hp:5,max:5}); G.gunHit(s,{x:90,y:0,r:10,hp:5,max:5});
           return {rico:ids.includes('gRico'),mag:ids.includes('gMag'),synMag:syn.includes('gEmberMag'),rate:R/N,dmg:s.dmg,n:G.gunMagN()}}""")
         print(r, errs)
+        # v11.21: 서리탄 25% + 맴도는 서리 6%p씩 3장 = 43% · 튕겨도 피해는 그대로
+        print('OK' if abs(r['rate']-0.43)<0.04 and r['dmg']==100 and r['n']==6 and not errs else 'FAIL')
         await b.close()
 asyncio.run(main())

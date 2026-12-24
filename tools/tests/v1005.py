@@ -13,9 +13,9 @@ async def main():
           G.SAVE.shards=1e6; const c0=G.heartCost(h); h.ll=[true,false,false]; const c1=G.heartCost(h); h.ll=[true,true,false]; const c2=G.heartCost(h);
           o.cost=[c0,c1,c2]; let kept=0; for(let i=0;i<30;i++){h.ll=[true,false,false]; const st=h.st,v=h.v; G.rerollHeart(901); if(h.st===st&&h.v===v)kept++;} o.kept=kept;
           const one={id:902,g:'rare',b:'tox',st:'atk',v:2}; o.one=G.heartCost(one);
-          o.syn=G.SYNERGIES.find(x=>x.id==='gCryo')&&G.SYNERGIES.find(x=>x.id==='gCryo').need;
+          o.syn=G.SYNERGIES.find(x=>x.id==='gCryo')||null;   // v11.21 패시브로 흡수
           return o}""")
         print(r)
-        ok = r['wave']==2340 and r['roll']==3 and r['cost']==[500,1000,2000] and r['kept']==30 and r['one']==500 and r['syn']==['gRico','gSpec']
+        ok = r['wave']==2340 and r['roll']==3 and r['cost']==[500,1000,2000] and r['kept']==30 and r['one']==500 and r['syn'] is None
         print('OK' if ok else 'FAIL'); print('오류:', pg.errs); await b.close()
 asyncio.run(main())

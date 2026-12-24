@@ -51,3 +51,6 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv
 ## 마왕 기술 이펙트 4차 (v11.08)
 `pfxu.webp`. 스켈레톤(`hs/sk-*`) · 타락천사 심판의 빛(`hs/an-judge`) · 쌍두천사(`hs/tw-*`, 흐린 칼날 줄은 `tw-blade` + `opts.dim`, 흡수 고리 핏빛은 `tw-absorb` + `opts.red`) · 마안 안광(`hs/ey-laser`), 팔레트 `_holypal.js`. 사양 `specs_holy.json`, 템플릿 `const PXLU = …;`.
 
+
+## v11.21 핵심 패시브 시트
+`pfxp.webp`(폭 2048). 초승달 `co-cres`(붉은 달·참격·물결) · 이빨 `co-bite` · 급소 `co-weak` · 터짐 `co-pop`(금·붉음·보라) · 내려치기 `co-slam` · 웅덩이 `co-pool`(먹물·물) · 서리 폭발 `co-frost` · 강베기 `co-swing` · 땅 가르기 `co-split` · 물기둥 `co-gush` · 창날 `co-tip`, 팔레트 `_corepal.js`. 사양 `specs_core.json`, 템플릿 `const PXLP = …;`. 굽기 `NOFADE=1 python3 pack.py … pfxp 2048`.

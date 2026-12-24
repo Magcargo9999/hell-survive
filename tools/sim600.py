@@ -2,7 +2,7 @@ import asyncio,sys,json,os,statistics as st
 from playwright.async_api import async_playwright
 URL=os.environ.get('SIMURL','file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'build','hell_survive.html'))
 JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
- const G=__G; if(G.setDbg)G.setDbg(true); G.SAVE.holyBlood=true; Object.assign(G.SAVE.chars,{wolf:true,snail:true,archer:true,chimera:true,lizard:true,twins:true,ghost:true,octo:true,gun:true,fish:true}); G.SAVE.diff.max=Math.max(5,tier||0); G.SAVE.shards=Math.max(G.SAVE.shards,99999); G.SAVE.diff.sel=tier||0; G.startGame(ch);   /* v6.30: 해금·참가비가 없으면 startGame이 0단계로 낮춰서 tier 인자가 무시되던 것 수정 */ let P=G.P; const keys=G.keys; if(window.__TW&&ch==='lizard'){ P.dmg*=window.__TW.dmg||1; P.cd*=window.__TW.cd||1; P.armor*=window.__TW.armor||1; P.spd*=window.__TW.spd||1; P.spd0=P.spd; P.max=Math.round(P.max*(window.__TW.hp||1)); P.hp=P.max; } const dt=1/30; P.uniqSeen={belia:true,celia:true};
+ const G=__G; if(G.setDbg)G.setDbg(true); G.SAVE.holyBlood=true; if(G.SAVE.fw){G.SAVE.fw.open=true;G.SAVE.fw.cleared=true;} Object.assign(G.SAVE.chars,{wolf:true,snail:true,archer:true,chimera:true,lizard:true,twins:true,ghost:true,octo:true,gun:true,fish:true}); G.SAVE.diff.max=Math.max(5,tier||0); G.SAVE.shards=Math.max(G.SAVE.shards,99999); G.SAVE.diff.sel=tier||0; G.startGame(ch);   /* v6.30: 해금·참가비가 없으면 startGame이 0단계로 낮춰서 tier 인자가 무시되던 것 수정 */ let P=G.P; const keys=G.keys; if(window.__TW&&ch==='lizard'){ P.dmg*=window.__TW.dmg||1; P.cd*=window.__TW.cd||1; P.armor*=window.__TW.armor||1; P.spd*=window.__TW.spd||1; P.spd0=P.spd; P.max=Math.round(P.max*(window.__TW.hp||1)); P.hp=P.max; } const dt=1/30; P.uniqSeen={belia:true,celia:true};
  let s=seed*7919+13; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
  const PROF={
   std:['★','날카로운 발톱','날렵한 발톱','지옥의 심장','피의 갈증','끈적한 독','번지는 독','다발 사격','관통 화살','질주','넓은 발톱','카이팅 사격','지옥 낙뢰','회전 칼날','충격파','불길 오라','단단한 피부','영혼 자석','배움의 눈','급소 노리기','저격 시선','지옥불 구슬','뼈 투사체','밀치기'],
@@ -20,13 +20,13 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
  if(bk) P.bossK=bk; if(window.__EYE) Object.assign(G.EYE,window.__EYE); if(window.__AN) Object.assign(G.AN,window.__AN);
  if(route==='crimson') PRI=['★','피의 갈증',...PRI]; if(route==='twin') PRI=['★','날렵한 발톱',...PRI]; if(fin==='holy') PRI=['★',(ch==='archer'?'저격 시선':'지옥의 심장'),...PRI];
  const PLAN=()=>{ const c0=[['claw',5],['speed',3],['ignite',3],['blade',3],['crit',3],['heart',3]]; const K=ch+':'+(P.route||route||''); const T={
-  'wolf:abyss':[['claw',3],['heart',3],['speed',3],['ignite',3],['blade',3]],'wolf:crimson':[['thirst',3],['claw',3],['heart',3],['speed',3]],'wolf:twin':[['speed',3],['claw',3],['heart',3]],
+  'wolf:abyss':[['speed',3],['pack',3],['claw',3],['heart',3]],'wolf:crimson':fin==='holy'?[['thirst',1],['heart',3],['longNight',3],['claw',3],['speed',3]]:fin==='fallen'?[['thirst',1],['claw',3],['blackBlood',3],['speed',3],['heart',3]]:[['thirst',3],['overflow',3],['claw',3],['speed',3],['heart',3]],'wolf:twin':[['speed',3],['maws',3],['claw',3],['heart',3]],
   'archer:elf':[['range',3],['crit',3],['multi',3],['claw',3],['speed',3]],'archer:skel':[['range',3],['crit',3],['multi',3],['claw',3],['speed',3]],
-  'twins:':[['heavy',3],['claw',3],['speed',3],['knock',3],['whirl',3]],'ghost:orb':[['gmore',3],['claw',3],['crit',3],['speed',3]],'ghost:knight':[['kHead',3],['claw',3],['crit',3],['speed',3],['kRip',3]],
-  'octo:':[['claw',3],['range',3],['speed',3],['crit',3]],'gun:':[['gRico',3],['gSpec',3],['claw',3],['speed',3],['gEmber',3],['gReload',2],['crit',3]],
+  'twins:':[['heavy',3],['claw',3],['knock',3],['edge',3],['yank',3],['speed',3],['whirl',3]],'ghost:orb':[['gmore',3],['claw',3],['crit',3],['speed',3]],'ghost:knight':[['kHead',3],['claw',3],['crit',3],['speed',3],['kRip',3]],
+  'octo:':[['claw',3],['range',3],['deepRoot',3],['sprout',3],['inkPool',3],['uproot',3],['speed',3],['crit',3]],'gun:':[['gRico',3],['gBarrel',2],['gSort',1],['gSpec',3],['claw',3],['speed',3],['gEmber',3],['gReload',2],['crit',3]],
   'snail:venom':[['spread',3],['claw',3],['speed',3],['sticky',3],['crit',3]],'snail:lava':[['spread',3],['claw',3],['speed',3],['magma',3],['crit',3]],'snail:bomb':[['claw',3],['speed',3],['crit',3],['range',3]],
   'chimera:wind':[['airA',3],['airB',3],['airC',3],['claw',3],['speed',3]],'chimera:flame':[['flameA',3],['flameB',3],['claw',3],['speed',3]],'chimera:dream':[['dreamA',3],['dreamB',3],['claw',3],['speed',3]],
-  'lizard:':[['claw',3],['smash',3],['speed',3],['heart',3]],'lizard:guard':[['claw',3],['scale',3],['heart',3],['speed',3]],'fish:':[['claw',3],['speed',3],['range',3]] };
+  'lizard:':[['smash',3],['claw',3],['hotBlood',3],['wideWater',3],['speed',3],['heart',3]],'lizard:sword':[['smash',3],['claw',3],['hotBlood',3],['wideWater',3],['speed',3],['heart',3]],'lizard:guard':[['rooted',3],['armor',3],['claw',3],['cleave',3],['scale',3],['heart',3],['speed',3]],'fish:':[['claw',3],['speed',3],['range',3]] };
   return (T[K]||T[ch+':']||[]).concat(c0); };
  function choose(){ const c=G.choices, title=document.getElementById('levelTitle').textContent;
    if(title.indexOf('갈림길')>=0||title.indexOf('최종')>=0){ const want=title.indexOf('최종')>=0?fin:route; let i=c.findIndex(u=>u.key===want&&!u.locked); if(i<0)i=c.findIndex(u=>!u.locked); return i<0?0:i; }
@@ -37,7 +37,7 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    let best=0,bp=999; c.forEach((u,i)=>{ const nm=u.name||''; if(window.__BAN&&window.__BAN.some(x=>nm.indexOf(x)>=0)&&c.length>1) return; let p=PRI.findIndex(x=>nm.indexOf(x)>=0); if(p<0)p=PRI.length+(u.eff===true&&!u.def?5:0); if(nm.indexOf('★')>=0&&u.cls==='syn')p=-1; if(p<bp){bp=p;best=i;} }); return best; }
  function pump(){ const x=G.state; if(x==='levelup'){G.pick(choose());return true;} if(x==='evolve'){G.tick(dt);return true;} return false; }
  let guard=0;
- while(P.lvl<L && guard++<30000){ if(pump())continue; if(G.state==='play'){ if(P.lvl>=8){ if(route==='lava')P.lavaT=Math.max(P.lavaT,5); if(route==='skel')P.poisoned=true; if(route==='dream')P.bugF0=true; if(fin==='rage')P.low10=true; if(fin==='holy'&&ch==='archer'){P.up.range=Math.max(1,P.up.range||0);P.potions=Math.max(6,P.potions||0);} } P.hp=P.max; P.inv=9; G.addExp(P.need); G.tick(dt);} else break; }
+ while(P.lvl<L && guard++<30000){ if(pump())continue; if(G.state==='play'){ if(P.lvl>=8){ if(route==='lava')P.lavaT=Math.max(P.lavaT,5); if(route==='skel')P.poisoned=true; if(route==='dream')P.bugF0=true; if(fin==='rage')P.low10=true; if(fin==='holy'&&ch==='archer'){P.up.range=Math.max(1,P.up.range||0);P.potions=Math.max(8,P.potions||0);} if(fin==='holy'&&ch==='wolf')P.up.heart=Math.max(2,P.up.heart||0); if(route==='crimson')P.up.thirst=Math.max(1,P.up.thirst||0); if(route==='twin')P.up.speed=Math.max(2,P.up.speed||0); if(route==='guard')P.taken10=Math.max(P.taken10||0,9999); } P.hp=P.max; P.inv=9; G.addExp(P.need); G.tick(dt);} else break; }
  while(G.state==='levelup'||G.state==='evolve'){ if(!pump())break; }
  const UPS=JSON.parse(JSON.stringify(P.up)), SYN=Object.keys(P.syn).filter(k=>P.syn[k]);
  const rec={cards:UPS,synk:SYN,lvl:P.lvl,dmg:Math.round(P.dmg),cd:+(P.cd/P.aspd).toFixed(2),hp:P.max,rng:Math.round(P.rng),spd:Math.round(P.spd),skill:P.skill,tempo:+(Math.min(1.35,Math.max(1,P.spd0*1.25/P.spd))).toFixed(2),ups:Object.keys(P.up).length,syn:Object.keys(P.syn).filter(k=>P.up[k]).join('/')};
@@ -96,7 +96,7 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    for(const q of EB){ if(q._ig===undefined) q._ig=rnd()<(+window.__IGN||0.25); if(q._ig) continue; const dx=P.x-q.x,dy=P.y-q.y,d=Math.hypot(dx,dy); const R0=q.r+75; if(d<R0){ const sp=Math.hypot(q.vx,q.vy)||1,ux=q.vx/sp,uy=q.vy/sp; const along=dx*ux+dy*uy; if(along>-25){ const side=dx*(-uy)+dy*ux, sg=side>=0?1:-1, w=(R0-d)/R0; fx+=-uy*sg*w*2.4; fy+=ux*sg*w*2.4; fx+=dx/(d||1)*w*0.8; fy+=dy/(d||1)*w*0.8; } } }
    if(b.st==='dash'||b.st==='air'||b.st==='rDash'||b.st==='gcharge'||b.st==='pAir'){ const d=Math.hypot(P.x-b.x,P.y-b.y); if(d<b.r+120){fx+=(P.x-b.x)/(d||1);fy+=(P.y-b.y)/(d||1);} }
    return [fx,fy]; }
- let rlN=0,rlT=0,rlG=0,rdT=0,hdT=0,rlU=0; const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} if(window.__TANK){P.max=P.hp=1e6;} if(window.__HPF&&G.boss){G.boss.hp=G.boss.max*window.__HPF;}   /* v11.02 HPF: 마왕 체력을 이 비율로 놓고 시작(페이즈별 난이도) */   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
+ let rlN=0,rlT=0,rlG=0,rdT=0,hdT=0,rlU=0; const HL={}; const hp0=P.hp; let bcasts=0, deadAt=null; const SMART0=false; const DUR=window.__DUR||(god?400:300); if(window.__BIGHP&&G.boss){G.boss.hp=G.boss.max=1e7;} if(window.__NOEX&&G.boss){G.boss.ex=[];} const TKH=window.__TANK&&route==='guard'; if(window.__TANK&&!TKH){P.max=P.hp=1e6;} if(window.__HPF&&G.boss){G.boss.hp=G.boss.max*window.__HPF;}   /* v11.02 HPF: 마왕 체력을 이 비율로 놓고 시작(페이즈별 난이도) */   // TANK: 죽지 않게 체력만 크게 (받은 피해를 그대로 잰다)
  while(bt<DUR && G.boss && (G.state==='play'||G.state==='levelup'||G.state==='evolve')){   /* v9.40: 보스전 중 레벨업(영혼 구슬)이 나와도 판이 끝나지 않게 */
    const b=G.boss; if(pump())continue; let TG=b; if(b.shield){ let bd=1e9; for(const q of G.enemies) if(q.kind==='skh'&&q.hp>0){ const dd=Math.hypot(q.x-P.x,q.y-P.y); if(dd<bd){bd=dd;TG=q;} } }
    let dx=TG.x-P.x,dy=TG.y-P.y,d=Math.hypot(dx,dy)||1; if(d<30){ const a=(Math.floor(bt*2)%8)*0.785; dx=-Math.cos(a)*30; dy=-Math.sin(a)*30; d=30; }
@@ -111,13 +111,19 @@ JS="""([ch,route,fin,prof,L,gt0,win,boss,seed,tier,god,bk])=>{
    else if(danger && !SMART0){ const safe=(st==='combo'||st==='tailWind')?((ch==='wolf'||ch==='chimera'||ch==='lizard')?Math.max(reach-10,238):262):270; if(d<safe){vx=-dx/d;vy=-dy/d;} else { vx=-(dy/d)*0.6; vy=(dx/d)*0.6; } }
    else if(ch==='twins'){ const want=Math.max(95,G.twLen?G.twLen()*0.85+TG.r*0.4:120); if(d>want+30){vx=dx/d;vy=dy/d;} else if(d<want-30){vx=-dx/d;vy=-dy/d;} else { vx=-(dy/d); vy=(dx/d); } }
    else { const ML=(ch==='wolf'||ch==='chimera'||ch==='lizard'); const want=ML?Math.max(70,reach*0.85):250; if(d>want+25){vx=dx/d;vy=dy/d;} else if(!ML&&d<want-60){vx=-dx/d;vy=-dy/d;} else if(ML&&d<want-30){vx=-dx/d*0.3;vy=-dy/d*0.3;} else { vx=-(dy/d)*0.4; vy=(dx/d)*0.4; } }
+   if(window.__HUMAN&&!fx&&!fy&&!danger&&!wo&&P.core&&P.cs){ const C=P.core;   /* v11.21: 급소 쪽으로 돌기 · 꽂고 물러나기 · 버티기 · 물가 위 */
+     const go=(x,y,r)=>{ const a=x-P.x,c=y-P.y,q=Math.hypot(a,c); if(q>r){vx=a/q;vy=c/q;} else {vx=0;vy=0;} };
+     if(C==='weak'&&TG.wk&&TG.wk.length){ const a=TG.wk[0], R=TG.r+230; go(TG.x+Math.cos(a)*R,TG.y+Math.sin(a)*R,26); }
+     else if(C==='quill'){ const n=(TG.qn||[]).length, w=(window.__QO=n>=6?1:n===0?0:(window.__QO||0))?345:250; if(d<w-15){vx=-dx/d;vy=-dy/d;} else if(d>w+15){vx=dx/d;vy=dy/d;} }
+     else if(C==='brace'&&d<reach*0.95){ vx=0; vy=0; }
+     else if(C==='pool'&&P.cs.p&&P.cs.p.length&&d<reach*1.3){ let z0=null,zd=1e9; for(const z of P.cs.p){ const q=Math.hypot(z.x-P.x,z.y-P.y); if(q<zd&&Math.hypot(z.x-TG.x,z.y-TG.y)<reach){zd=q;z0=z;} } if(z0) go(z0.x,z0.y,20); } }
    { const L0=Math.hypot(vx,vy); if(L0>0.05){ let bs=-9,bx=vx/L0,by=vy/L0; for(let k=0;k<16;k++){ const a=k*Math.PI/8,cx=Math.cos(a),cy=Math.sin(a); const sc=cx*vx/L0+cy*vy/L0; let pen=0; for(const dd of [40,90,150]) if(!G.inPoly(P.x+cx*dd,P.y+cy*dd)) pen+=2.2; const v=sc-pen; if(v>bs){bs=v;bx=cx;by=cy;} } vx=bx; vy=by; } }
    if(Math.abs(vx)>0.3) keys.add(vx>0?'KeyD':'KeyA'); if(Math.abs(vy)>0.3) keys.add(vy>0?'KeyS':'KeyW');
    if(window.__HUMAN&&P.skill==='roll'){ const dg=!!(fx||fy)&&b.tele.some(q=>!q.done&&q.t<0.9)||(fx||fy)&&!b.tele.length; hdT=dg?hdT+dt:0; rlG-=dt; if(P.skT<=0) rdT+=dt;
      if(rlN>0){ rlT-=dt; if(rlT<=0) rlN=0; else if(rlG<=0&&(hdT>0.05||rlT<0.4+0.4*rlN)){ G.cast(); rlN--; rlG=0.4; rlU++; } }
      else if(P.skT<=0&&(hdT>0.05||rdT>3)){ G.cast(); bcasts++; rlN=2; rlT=3.8; rlG=0.4; rdT=0; rlU++; } }
    else if(P.skill&&P.skT<=0&&d<420&&!window.__NOCAST){G.cast();bcasts++;}
-   if(god){P.hp=9999;} const hb=P.hp, st0=G.boss?G.boss.st:'-'; G.tick(dt); bt+=dt; if(P.hp<hb&&!(god&&hb-P.hp>5000)){bloss+=hb-P.hp; HL[st0]=(HL[st0]||0)+Math.round(hb-P.hp);}   /* v9.40: GOD에서 레벨업 등으로 체력이 최대치로 잘리는 건 피해로 안 센다 */
+   if(god){P.hp=9999;} if(TKH){P.hp=P.max;} const hb=P.hp, st0=G.boss?G.boss.st:'-'; G.tick(dt); bt+=dt; if(P.hp<hb&&!(god&&hb-P.hp>5000)){bloss+=hb-P.hp; HL[st0]=(HL[st0]||0)+Math.round(hb-P.hp);}   /* v9.40: GOD에서 레벨업 등으로 체력이 최대치로 잘리는 건 피해로 안 센다 */
    if(G.state==='dead'){deadAt=bt;break;}
    if(G.arena&&G.arena.ice&&G.IMAP){ if(P.y>G.IMAP.start[1])P.y=G.IMAP.start[1]; } else if(G.arena&&G.arena.mush){ } else if(!G.arena||!G.arena.k){ if(P.y>1055)P.y=1055; }   /* v11.02: 팔각 광장(IMAP) 보스방은 출발점 아래(출구)로만 못 나가게 */ else if(G.arena.k==='angel'&&P.y>1740)P.y=1740;
  }
