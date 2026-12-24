@@ -38,7 +38,7 @@ async def main():
         ok = (all(result["normal"]) and not result["hiddenNormal"]
               and all(result["free"]) and result["hiddenRush"]
               and not result["hiddenLocked"] and all(not x["locked"] for x in result["wolf"])
-              and "조건 없이" in result["hint"] and not page.errs)
+              and "모든 길을" in result["hint"] and not page.errs)
         print(json.dumps(result,ensure_ascii=False))
         print("errs",page.errs[:5])
         await browser.close()
