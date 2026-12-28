@@ -53,7 +53,7 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv
 
 
 ## v11.21 핵심 패시브 시트
-`pfxp.webp`(폭 4096, v11.23에 전부 다시 그림 — 화면 1배). 도구 `_hq.js`(입체 명암·기운·결), 그림 `co-shade`·`co-blood`·`co-bow`·`co-deep`·`co-gun`·`co-liz`, 늑대 뼈대 `_shadewolf.js`. 목록은 `core_list.json`.
+`pfxp.webp`(폭 4096, v11.23에 전부 다시 그림 — 화면 1배). 도구 `_hq.js`(입체 명암·기운·결), 그림 `co-shade`·`co-blood`·`co-bow`·`co-deep`·`co-gun`·`co-liz`, 늑대 뼈대 `_shadewolf.js`. 목록은 `core_list.json`. **v11.24부터 터짐·참격·불길은 굵은 도트 도구 `_px.js`(한 점 = 화면 2px, 8색 고정)로 그린 `co-px.js`를 쓴다** — 목록 6번째 값 2 = 굵은 도트. 한 번에 굽기: `bash tools/pfx/core_bake.sh`.
 ```bash
 python3 tools/pfx/core_spec.py                       # core_list.json → specs_core.json
 python3 tools/pfx/core_prev.py tools/pfx/specs_core.json /tmp/prev.png 3 coshrun,cobite   # 미리보기 (배율, 이름들)
