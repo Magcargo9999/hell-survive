@@ -53,4 +53,11 @@ cd ~/ext/hsfx && node export.mjs <저장소>/tools/pfx/specs_lava.json /tmp/rawv
 
 
 ## v11.21 핵심 패시브 시트
-`pfxp.webp`(폭 2048). 초승달 `co-cres`(붉은 달·참격·물결) · 이빨 `co-bite` · 급소 `co-weak` · 터짐 `co-pop`(금·붉음·보라) · 내려치기 `co-slam` · 웅덩이 `co-pool`(먹물·물) · 서리 폭발 `co-frost` · 강베기 `co-swing` · 땅 가르기 `co-split` · 물기둥 `co-gush` · 창날 `co-tip`, 팔레트 `_corepal.js`. 사양 `specs_core.json`, 템플릿 `const PXLP = …;`. 굽기 `NOFADE=1 python3 pack.py … pfxp 2048`.
+`pfxp.webp`(폭 4096, v11.23에 전부 다시 그림 — 화면 1배). 도구 `_hq.js`(입체 명암·기운·결), 그림 `co-shade`·`co-blood`·`co-bow`·`co-deep`·`co-gun`·`co-liz`, 늑대 뼈대 `_shadewolf.js`. 목록은 `core_list.json`.
+```bash
+python3 tools/pfx/core_spec.py                       # core_list.json → specs_core.json
+python3 tools/pfx/core_prev.py tools/pfx/specs_core.json /tmp/prev.png 3 coshrun,cobite   # 미리보기 (배율, 이름들)
+cp tools/pfx/hs/*.js ~/ext/pixelfx/src/fx/hs/ && cp tools/pfx/{export.mjs,pack.py} ~/ext/hsfx/ && cd ~/ext/hsfx
+node export.mjs <저장소>/tools/pfx/specs_core.json /tmp/rawp && SORT=1 NOFADE=1 python3 pack.py <저장소>/src/assets/pfx /tmp/rawp pfxp 4096   # 1분쯤 · 시험 중엔 METHOD=2
+```
+그리고 `pfxp.json`을 템플릿 `const PXLP =` 줄에 붙인다.

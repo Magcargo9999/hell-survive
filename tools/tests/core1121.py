@@ -37,4 +37,4 @@ async def main():
             print('OK ' if ok else 'BAD', f[0], '| 조합', r['syn'], '| own', r['own'], '\n    ', o['mx'], o['state'], {n.split('|')[0]: v for n, v in o['dm'].items()}, und, pg.errs[:3]); pg.errs.clear()
         await b.close()
     print('문제', bad)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

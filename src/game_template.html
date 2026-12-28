@@ -1002,7 +1002,7 @@ function gunLoad() {
 function gunMuzzle() { const D = FD(); return [P.x + P.face * 34 * D.ws * 1.2, P.y - 50 * D.ws]; }
 function gunFire(k, ang, src) {   // 탄 한 발 발사
   const A = GUN_AMMO[k], [ox, oy] = gunMuzzle(), sp = GUN.sp, bl = P.bluff ? 1 + (P.up.gBluff | 0) : 1, dm0 = P.dmg * A.dm * gunSpec(k) * bl;   // v11.21 허세: 공포탄 다음 탄이 2~3배
-  P.bluff = k === 'B' && P.up.gBluff > 0; if (bl > 1) floatNum(P.x, P.y - 96, '허세!', '#d0a0ff');
+  P.bluff = k === 'B' && P.up.gBluff > 0; if (bl > 1) { floatNum(P.x, P.y - 96, '허세!', '#d0a0ff'); pfx('cobluff', ox, oy, 1, { ang }); }
   shards.push({ src, x: ox, y: oy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: gunRange() / sp, pierce: k === 'F' ? 99 : k === 'R' ? 1 + A.bounce + (P.up.gRico | 0) : 1, hit: new Set(), dmg: dm0, gun: k, kb: k === 'F' ? 260 : 150, sz: bl > 1 ? 1.4 : 1, eb: 0 });
   gunFx.push({ k: 'muz', x: ox, y: oy, t: 0, life: 0.1, rgb: A.rgb, ang });
 }
@@ -1277,7 +1277,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.22';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.23';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -10454,9 +10454,11 @@ function drawTwin(wx, wy) {   // 손에서 뻗은 사슬 + 끝의 창날 (1진�
   tips.forEach(([tx, ty], idx) => {
     const bx = wx(tx), by = wy(ty) - 18 * ws, dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, n = Math.max(3, Math.floor(L / 8)), an = Math.atan2(dy, dx), [col, rgb] = cols[idx];
     ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(bx, wy(ty) - 2, 10 * ws, 4, 0, 0, 6.283); ctx.fill();
-    if (P.form >= 1 || T.spd > 420) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(${rgb},${P.form >= 1 ? 0.3 : 0.16})`; ctx.lineWidth = 7 + 3 * (P.up.chainUp | 0); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; }
-    for (let i = 0; i <= n; i++) { const t = i / n, x = ax + dx * t, y = ay + dy * t, odd = i % 2; ctx.fillStyle = odd ? '#2a2028' : col; ctx.beginPath(); ctx.ellipse(x, y, odd ? 2.5 : 4, odd ? 2 : 2.6, an + (odd ? 1.57 : 0), 0, 6.283); ctx.fill(); }
+    const cn = P.form === 0 ? 0 : idx % 2 ? 2 : 1, px1 = !!(PXL.cochain && IMG.pfxp);   // v11.23 픽셀 FX 사슬: 0 무쇠 · 1 붉은 · 2 푸른
+    if (!px1 && (P.form >= 1 || T.spd > 420)) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(${rgb},${P.form >= 1 ? 0.3 : 0.16})`; ctx.lineWidth = 7 + 3 * (P.up.chainUp | 0); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; }
+    if (px1) pfxLine('cochain', ax, ay, bx, by, ws > 0.9 ? 1 : 0.85, 1, 0, cn); else for (let i = 0; i <= n; i++) { const t = i / n, x = ax + dx * t, y = ay + dy * t, odd = i % 2; ctx.fillStyle = odd ? '#2a2028' : col; ctx.beginPath(); ctx.ellipse(x, y, odd ? 2.5 : 4, odd ? 2 : 2.6, an + (odd ? 1.57 : 0), 0, 6.283); ctx.fill(); }
     if (T.spd > 380) { ctx.globalAlpha = 0.22; ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgb(${rgb})`; for (let j = 1; j <= 2; j++) { const s = idx ? -1 : 1, px = bx - s * (T.vx - P.vx) * 0.018 * j, py = by - s * (T.vy - P.vy) * 0.018 * j; ctx.beginPath(); ctx.arc(px, py, 7 * ws, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    if (px1) { pfxFr('cospear', cn, bx, by, (0.8 + 0.12 * P.form) * Math.max(0.85, ws), an, 1); return; }
     ctx.save(); ctx.translate(Math.round(bx), Math.round(by)); ctx.rotate(an); const sz = (9 + 2 * P.form) * ws;   // 창날 (바깥쪽을 향한다)
     if (P.form >= 1) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(${rgb},0.35)`; ctx.beginPath(); ctx.arc(sz * 0.4, 0, sz * 1.3, 0, 6.283); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
     ctx.fillStyle = '#1a1418'; ctx.beginPath(); ctx.moveTo(sz * 2.1, 0); ctx.lineTo(-sz * 0.2, -sz * 0.95); ctx.lineTo(sz * 0.3, 0); ctx.lineTo(-sz * 0.2, sz * 0.95); ctx.closePath(); ctx.fill();
@@ -10572,27 +10574,27 @@ const CORES = {
       if (S.th || lost < 1) return; const e = coreFoe(); if (!e) return;
       const t = CO.thiefT + (P.syn.vamp ? 1.5 : 0), big = pctTarget(e);
       S.th = { e, big, t, max: t, got: 0, need: P.dmg * CO.thiefNeed, amt: Math.min(lost * (CO.thiefK + 0.02 * (P.up.thirst | 0)), P.max * CO.thiefCap) };
-      if (!big) e.thief = true; floatNum(e.x, e.y - e.r * 2 - 22, '피 도둑!', '#ff5a6a');
+      if (!big) e.thief = true; floatNum(e.x, e.y - e.r * 2 - 22, '피 도둑!', '#ff5a6a'); coBlood(P.x, P.y - 26, () => [e.x, e.y - e.r], 0.26, 0);
     },
     hit(e, dmg, S) { const q = S.th; if (q && q.big && q.e === e) { q.got += dmg; if (q.got >= q.need) thiefBack(S); } },
     kill(e, S) { if (S.th && S.th.e === e) thiefBack(S); },
     gauge(S) { const q = S.th; return q ? [q.big ? Math.min(1, q.got / q.need) : q.t / q.max, q.t.toFixed(1), true] : [0, '', false]; },
-    floor(wx, wy, S) { const q = S.th; if (!q) return; const e = q.e, r = e.r + 14 + 3 * Math.sin(wallT * 9); ctx.save(); ctx.fillStyle = 'rgba(255,30,60,0.28)'; ctx.beginPath(); ctx.ellipse(wx(e.x), wy(e.y), r, r * 0.5, 0, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#ff3a54'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(wx(e.x), wy(e.y), r, r * 0.5, 0, -1.571, -1.571 + 6.283 * q.t / q.max); ctx.stroke(); ctx.restore(); },
-    top(wx, wy, S) { const q = S.th; if (!q) return; const e = q.e, y = wy(e.y) - Math.min(170, e.r * 2 + 34) + Math.sin(wallT * 7) * 3; drawIc('drop', wx(e.x), y, 2);
+    floor(wx, wy, S) { const q = S.th; if (!q) return; const e = q.e, r = e.r + 14 + 3 * Math.sin(wallT * 9); if (pfxAt('comark', wx(e.x), wy(e.y), Math.max(0.6, (e.r + 16) / 54), 1)) return; ctx.save(); ctx.fillStyle = 'rgba(255,30,60,0.28)'; ctx.beginPath(); ctx.ellipse(wx(e.x), wy(e.y), r, r * 0.5, 0, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#ff3a54'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(wx(e.x), wy(e.y), r, r * 0.5, 0, -1.571, -1.571 + 6.283 * q.t / q.max); ctx.stroke(); ctx.restore(); },
+    top(wx, wy, S) { if (P.veil > 0) pfxAt('coveil', wx(P.x), wy(P.y) - 38, 1, Math.min(1, 0.45 + P.veil / P.max * 5)); const q = S.th; if (!q) return; const e = q.e, y = wy(e.y) - Math.min(170, e.r * 2 + 34) + Math.sin(wallT * 7) * 3; if (!pfxAt('codrop', wx(e.x), y, 1, 1)) drawIc('drop', wx(e.x), y, 2);
       if (q.big) { ctx.fillStyle = '#1a0608'; ctx.fillRect(wx(e.x) - 32, y + 20, 64, 8); ctx.fillStyle = '#ff3a54'; ctx.fillRect(wx(e.x) - 30, y + 22, 60 * Math.min(1, q.got / q.need), 4); } } },
   shades: { name: '뒤따르는 그림자', ic: 'shade', rgb: '120,90,220', brief: '달리면 그림자 늑대가 따라붙는다', desc: '500 달릴 때마다 하나 · 최대 3<br>할퀴면 함께 달려들어 공격력의 80%로 문다',
     step(dt, S) {
       const mx = CO.shMax + (P.up.pack | 0); S.n = S.n || 0; S.tr = S.tr || [];
       if (P.moving) { S.run = (S.run || 0) + Math.hypot(P.vx, P.vy) * dt; const L = S.tr[0]; if (!L || Math.hypot(L[0] - P.x, L[1] - P.y) > 9) { S.tr.unshift([P.x, P.y, P.face]); if (S.tr.length > 60) S.tr.length = 60; } }
-      if (S.run >= CO.shRun) { S.run -= CO.shRun; if (S.n < mx) { S.n = Math.min(mx, S.n + (P.syn.packs ? 2 : 1)); addRing(P.x, P.y - 10, 6, 44, 0.3, '120,90,220', 4); } else S.run = 0; }
+      if (S.run >= CO.shRun) { S.run -= CO.shRun; if (S.n < mx) { S.at = S.at || []; while (S.at.length < S.n) S.at.push(-9); S.n = Math.min(mx, S.n + (P.syn.packs ? 2 : 1)); while (S.at.length < S.n) S.at.push(gt); } else S.run = 0; }
     },
     swung(hi, n, hits, S) {
       if (hi || !S.n) return; const t = coreFront(); if (!t) return;
       for (let i = 0; i < S.n; i++) { const p = coreTrail(S, i); coFx.push({ k: 'shade', x0: p[0], y0: p[1], e: t, x1: t.x, y1: t.y, t: -i * 0.06, life: 0.2, dm: P.dmg * CO.shDm }); }
-      S.n = 0;
+      S.n = 0; S.at = [];
     },
     gauge(S) { return [(S.run || 0) / CO.shRun, `${S.n | 0}/${CO.shMax + (P.up.pack | 0)}`, S.n > 0]; },
-    ents(list, S) { for (let i = 0; i < (S.n | 0); i++) { const p = coreTrail(S, i); list.push({ y: p[1] - 1, co: (wx, wy) => coreShade(wx(p[0]), wy(p[1]), p[2], 0.9, i) }); } } },
+    ents(list, S) { for (let i = 0; i < (S.n | 0); i++) { const p = coreTrail(S, i); list.push({ y: p[1] - 1, co: (wx, wy) => coreShade(wx(p[0]), wy(p[1]), p[2], 0.94, i, S.at && S.at[i] !== undefined ? gt - S.at[i] : 9) }); } } },
   heads: { name: '나눠 무는 머리', ic: 'fang', rgb: '230,90,140', brief: '머리마다 다른 적을 문다', desc: '적이 하나거나 마왕이 가까우면 모두 한곳을 문다<br>한곳을 물 때는 네 번째마다 함께 찢어 공격력의 200%',
     swing(hi, n, S) {
       if (hi === 0) {
@@ -10606,7 +10608,7 @@ const CORES = {
     swung(hi, n, hits, S) {
       if (hi !== n - 1 || !S.tear) return; const t = S.tg[0]; S.tear = false; if (!t || t.hp <= 0) return;
       const dx = t.x - P.x, dy = t.y - P.y, d = Math.hypot(dx, dy) || 1; if (d > P.rng * 1.8 + 60 + t.r) return;
-      if (!pfx('cobite', t.x, t.y - t.r, 2.4 + Math.min(1.4, t.r / 60))) burst(t.x, t.y - t.r, 16, ['#ff2a44', '#ffb0c0'], 260, 0.4);
+      if (!pfx('cobite', t.x, t.y - t.r, 1 + Math.min(0.5, Math.max(0, t.r - 40) / 120))) burst(t.x, t.y - t.r, 16, ['#ff2a44', '#ffb0c0'], 260, 0.4);
       withSrc('co:heads', () => hurtEnemy(t, P.dmg * CO.tearDm * (1 + 0.15 * Math.max(0, (P.up.maws | 0) - 1)), dx / d, dy / d, 200)); shake = Math.max(shake, 6);
       if (t.hp <= 0 && P.syn.meal && !cerbQ) { cerbQ = { t: 0, n: 0, used: [] }; floatNum(P.x, P.y - 100, '세 갈래 식사!', '#ff9ab8'); }
     },
@@ -10615,21 +10617,22 @@ const CORES = {
     step(dt, S) {
       if (S.on > 0) { S.on -= dt; if (S.on <= 0) { S.on = 0; S.cd = CO.moonCd - this.dur(); } return; }
       if (S.cd === undefined) S.cd = 8; S.cd -= dt;
-      if (S.cd <= 0) { S.on = this.dur(); floatNum(P.x, P.y - 100, '핏빛 달!', '#ff6a6a'); addRing(P.x, P.y - 30, 14, 190, 0.5, '255,60,70', 8); sfx('skill', 'sk.bsigil'); }
+      if (S.cd <= 0) { S.on = this.dur(); floatNum(P.x, P.y - 100, '핏빛 달!', '#ff6a6a'); if (!pfx('comoonup', P.x, P.y - 4, 1, { fol: () => [P.x, P.y - 4] })) addRing(P.x, P.y - 30, 14, 190, 0.5, '255,60,70', 8); sfx('skill', 'sk.bsigil'); }
     },
     dur() { return CO.moonOn + (P.up.longNight | 0); },
-    swung(hi, n, hits, S) { if (S.on > 0) coreWave({ x: P.x + P.ax * 30, y: P.y - 20 + P.ay * 30, ux: P.ax, uy: P.ay, L: P.rng * 2.1, w: P.rng * 0.42, dm: P.dmg * (FD().hm || 1) * CO.moonDm, src: 'co:moon', spr: 'comoon', s: P.rng / 58, sp: 760 }); },
+    swung(hi, n, hits, S) { if (S.on > 0) coreWave({ x: P.x + P.ax * 30, y: P.y - 20 + P.ay * 30, ux: P.ax, uy: P.ay, L: P.rng * 2.1, w: P.rng * 0.42, dm: P.dmg * (FD().hm || 1) * CO.moonDm, src: 'co:moon', spr: 'comoon', s: P.rng / 104, sp: 760 }); },
     waveHit(q, e) { if (P.syn.grail && P.skT > 0) P.skT = Math.max(0, P.skT - 0.2); },
     gauge(S) { return S.on > 0 ? [S.on / this.dur(), S.on.toFixed(1), true] : [1 - (S.cd === undefined ? 1 : S.cd / CO.moonCd), Math.ceil(Math.max(0, S.cd || 0)) + '', false]; },
-    top(wx, wy, S) { if (S.on > 0) { const a = Math.min(1, S.on * 2); ctx.save(); ctx.globalAlpha = a * 0.95; drawIc('moon', wx(P.x), (P.hpTop || wy(P.y) - 110) - 44, 3); ctx.restore(); } } },
+    top(wx, wy, S) { if (S.on > 0) { const a = Math.min(1, S.on * 2), up = clamp((this.dur() - S.on) / 0.6, 0, 1); if (pfxAt('cobmoon', wx(P.x), (P.hpTop || wy(P.y) - 110) - 62 + (1 - up) * (1 - up) * 70, 1, a * Math.min(1, up * 1.6))) return; ctx.save(); ctx.globalAlpha = a * 0.95; drawIc('moon', wx(P.x), (P.hpTop || wy(P.y) - 110) - 44, 3); ctx.restore(); } } },
   tribute: { name: '왕의 공물', ic: 'crown', rgb: '255,40,60', brief: '피를 바쳐 핏빛 참격을 날린다', desc: '적이 가까우면 4초마다 체력 1%를 바친다<br>참격은 공격력의 120% · 마왕과 미니 보스에게는 300%<br>체력이 30% 아래면 바치지 않는다',
     step(dt, S) {
       const sig = P.syn.throne && inSig(P.x, P.y); S.t = Math.min(S.t === undefined ? 2 : S.t, sig ? CO.triSig : CO.triCd) - dt; if (S.t > 0) return; S.t = 0;
       if (P.stunT > 0 || P.silT > 0 || (!sig && P.hp <= P.max * CO.triHp)) return; const t = nearestEnemy(460); if (!t) return;
       S.t = sig ? CO.triSig : CO.triCd; if (!sig) P.hp -= P.max * 0.01;
       const dx = t.x - P.x, dy = t.y - P.y, d = Math.hypot(dx, dy) || 1, k = 1 + 0.2 * (P.up.blackBlood | 0);
-      coreWave({ x: P.x + dx / d * 40, y: P.y - 24 + dy / d * 30, ux: dx / d, uy: dy / d, L: 440, w: 62 * k, dm: P.dmg * CO.triDm * k, bm: CO.triBm, src: 'co:tribute', spr: 'coslash', s: 2 * k, sp: 820, kb: 260 }); sfx('', 'sk.whiphit');
+      coreWave({ x: P.x + dx / d * 40, y: P.y - 24 + dy / d * 30, ux: dx / d, uy: dy / d, L: 440, w: 62 * k, dm: P.dmg * CO.triDm * k, bm: CO.triBm, src: 'co:tribute', spr: 'coslash', s: 1.1 * k, sp: 820, kb: 260 }); S.of = gt; sfx('', 'sk.whiphit');
     },
+    floor(wx, wy, S) { const q = (gt - (S.of === undefined ? -9 : S.of)) / 0.5; if (q < 1) pfxP('cotithe', q, wx(P.x), wy(P.y) + 4, 1, 1); },
     gauge(S) { return [1 - clamp((S.t || 0) / CO.triCd, 0, 1), P.hp <= P.max * CO.triHp ? '×' : '', P.hp > P.max * CO.triHp]; } },
   weak: { name: '드러난 급소', ic: 'target', rgb: '255,210,90', brief: '빛나는 급소를 쏘면 터진다', desc: '마왕 · 미니 보스 · 유니크 · 정예에게 7초마다 생긴다<br>빛나는 쪽에서 쏘면 공격력의 1000% · 멀수록 최대 +60%',
     step(dt, S) {
@@ -10643,18 +10646,18 @@ const CORES = {
       if (!(s.arrow || s.holy) || s.auto || !e.wk || !e.wk.length || e.hp <= 0) return;
       const a = Math.atan2(-s.vy, -s.vx), i = e.wk.findIndex(q => Math.abs(angDiff(q, a)) < CO.wkHalf); if (i < 0) return;
       const q = e.wk.splice(i, 1)[0], d = Math.hypot(e.x - P.x, e.y - P.y), k = 1 + clamp((d - 150) / 400, 0, 0.6), x = e.x + Math.cos(q) * (e.r + 16), y = e.y - e.r + Math.sin(q) * (e.r + 16);
-      if (!pfx('copop', x, y, 2.6)) { addRing(x, y, 8, 90, 0.35, '255,210,90', 8); burst(x, y, 20, ['#ffd25a', '#ffffff', '#ff5a3a'], 300, 0.5); }
+      if (!pfx('copop', x, y, 0.85)) { addRing(x, y, 8, 90, 0.35, '255,210,90', 8); burst(x, y, 20, ['#ffd25a', '#ffffff', '#ff5a3a'], 300, 0.5); }
       sfx('boom', 'pc.crit'); shake = Math.max(shake, 5); floatNum(x, y - 24, '급소!', '#ffe08a', null, 1);
       withSrc('co:weak', () => hurtEnemy(e, P.dmg * CO.wkDm * k, -Math.cos(q), -Math.sin(q), 160));
       if (P.up.sigRain) { S.rain = S.rain || []; if (S.rain.length < 5) S.rain.push({ x: e.x, y: e.y, t: 2, k: 0.15 }); }
-      S.pop = (S.pop || []).filter(t => gt - t < 3); S.pop.push(gt); if (P.syn.huntEnd && S.pop.length >= 2) { S.pop = []; S.crit = gt + 5; floatNum(P.x, P.y - 100, '사냥의 끝!', '#ffd25a'); addRing(P.x, P.y - 24, 10, 150, 0.4, '255,210,90', 8); }
+      S.pop = (S.pop || []).filter(t => gt - t < 3); S.pop.push(gt); if (P.syn.huntEnd && S.pop.length >= 2) { S.pop = []; S.crit = gt + 5; floatNum(P.x, P.y - 100, '사냥의 끝!', '#ffd25a'); if (!pfx('cohunt', P.x, P.y - 44, 1, { fol: () => [P.x, P.y - 44] })) addRing(P.x, P.y - 24, 10, 150, 0.4, '255,210,90', 8); }
     },
     gauge(S) { let m = 0; for (const e of enemies) if (e.hp > 0 && e.wk && e.wk.length) m++; return S.crit > gt ? [(S.crit - gt) / 5, (S.crit - gt).toFixed(1), true] : [m ? 1 : 0, m ? m + '' : '', m > 0]; },
-    floor(wx, wy, S) { if (S.rain) for (const z of S.rain) { ctx.strokeStyle = 'rgba(255,210,90,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), 110, 66, 0, 0, 6.283); ctx.stroke(); } },
+    floor(wx, wy, S) { if (S.rain) for (const z of S.rain) { if (pfxAt('coraincirc', wx(z.x), wy(z.y), 1, Math.min(1, z.t * 3, (2 - z.t) * 6) * 0.9)) continue; ctx.strokeStyle = 'rgba(255,210,90,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), 110, 66, 0, 0, 6.283); ctx.stroke(); } },
     top(wx, wy, S) {
       for (const e of enemies) if (e.hp > 0 && e.wk) for (const q of e.wk) { const x = wx(e.x + Math.cos(q) * (e.r + 16)), y = wy(e.y - e.r + Math.sin(q) * (e.r + 16)), p = 0.5 + 0.5 * Math.sin(wallT * 7);
-        ctx.save(); ctx.globalAlpha = 0.25 + 0.2 * p; ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, 58, q - 0.42, q + 0.42); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; if (!pfxAt('coweak', x, y, 2)) drawIc('target', x, y, 2); ctx.restore(); }
-      if (S.rain) for (const z of S.rain) for (let i = 0; i < 9; i++) { const u = (wallT * 2.6 + i * 0.37) % 1, a = i * 2.4 + Math.floor(wallT * 2.6 + i * 0.37), x = wx(z.x + Math.cos(a) * 92 * ((i % 3 + 1) / 3)), y = wy(z.y + Math.sin(a) * 54 * ((i % 3 + 1) / 3)) - (1 - u) * 190; ctx.fillStyle = '#ffe9b0'; ctx.fillRect(Math.round(x) - 1, Math.round(y) - 22, 3, 22); ctx.fillStyle = '#ff6a4a'; ctx.fillRect(Math.round(x) - 3, Math.round(y) - 26, 7, 5); } } },
+        if (pfxAt('cobeam', x, y, 1, 0.85, wallT, undefined, q)) { pfxAt('coweak', x, y, 1); continue; } ctx.save(); ctx.globalAlpha = 0.25 + 0.2 * p; ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, 58, q - 0.42, q + 0.42); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; if (!pfxAt('coweak', x, y, 2)) drawIc('target', x, y, 2); ctx.restore(); }
+      if (S.rain) for (const z of S.rain) for (let i = 0; i < 11; i++) { const c = (wallT * 1.9 + i * 0.371), u = c % 1, n = Math.floor(c), a = (i * 2.4 + n * 1.7) % 6.283, d = 0.25 + ((i * 37 + n * 53) % 71) / 71 * 0.72, x = wx(z.x + Math.cos(a) * 100 * d), y = wy(z.y + Math.sin(a) * 60 * d); if (u < 0.45 ? pfxAt('corain', x, y - (0.45 - u) / 0.45 * 300, 1, Math.min(1, u * 6, z.t * 6)) : pfxP('corainhit', (u - 0.45) / 0.55, x, y, 1, Math.min(1, z.t * 4))) continue; ctx.fillStyle = '#ffe9b0'; ctx.fillRect(Math.round(x) - 1, Math.round(y) - 22 - (1 - u) * 190, 3, 22); } } },
   quill: { name: '꽂고 물러나 뽑는다', ic: 'arrow', rgb: '255,90,110', brief: '화살을 꽂고 물러나 뽑는다', desc: '거리 300 안에서 맞힌 화살이 몸에 꽂힌다 · 최대 8<br>거리를 300 넘게 벌리면 한꺼번에 뽑혀 하나마다 공격력의 70%',
     shot(s, e, S) { if (!s.arrow || s.auto || s.qp || e.hp <= 0 || Math.hypot(e.x - P.x, e.y - P.y) > CO.quR) return; e.qn = e.qn || []; if (e.qn.length < quMax()) { e.qn.push(Math.atan2(-s.vy, -s.vx) + (rand() - 0.5) * 0.7); (S.q = S.q || new Set()).add(e); } },
     step(dt, S) {
@@ -10663,7 +10666,7 @@ const CORES = {
         if (e.hp <= 0 || !e.qn || !e.qn.length) { S.q.delete(e); continue; } S.top = Math.max(S.top, e.qn.length);
         const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; if (d <= CO.quR) continue;
         const n = e.qn.length; e.qn = []; S.q.delete(e); if (d > 1100) continue;
-        if (!pfx('copull', e.x, e.y - e.r, 1.6 + 0.12 * n)) burst(e.x, e.y - e.r, 8 + n * 2, ['#ff3a54', '#ffd0d8'], 280, 0.45);
+        if (!pfx('copull', e.x, e.y - e.r, n >= 8 ? 1 : 0.62 + 0.045 * n)) burst(e.x, e.y - e.r, 8 + n * 2, ['#ff3a54', '#ffd0d8'], 280, 0.45);
         withSrc('co:quill', () => hurtEnemy(e, P.dmg * CO.quDm * n, -dx / d, -dy / d, 60)); shake = Math.max(shake, Math.min(7, 2 + n * 0.6)); sfx('', 'pc.crit');
         if (P.up.drawn) S.fast = 2;
         if (P.syn.meteorArr) { const T = enemies.filter(o => o !== e && o.hp > 0 && !o.invul && Math.hypot(o.x - e.x, o.y - e.y) < 420).slice(0, n);
@@ -10673,42 +10676,44 @@ const CORES = {
     },
     spd(S) { return S.fast > 0 ? 1.07 + 0.03 * (P.up.drawn | 0) : 1; },
     gauge(S) { const m = quMax(), n = S.q && S.q.size ? S.top | 0 : 0; return [n / m, `${n}/${m}`, n >= m]; },
-    top(wx, wy, S) { if (S.q) for (const e of S.q) if (e.hp > 0 && e.qn) for (const a of e.qn) { const x = wx(e.x), y = wy(e.y - e.r), r = Math.min(e.r * 0.55, 60); ctx.save(); ctx.translate(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * 0.8)); ctx.rotate(a); ctx.fillStyle = '#d9bc90'; ctx.fillRect(0, -1, 20, 3); ctx.fillStyle = '#ff4a5e'; ctx.fillRect(15, -4, 9, 9); ctx.fillStyle = '#ffd0d8'; ctx.fillRect(18, -1, 6, 3); ctx.restore(); } } },
+    top(wx, wy, S) { if (S.q) for (const e of S.q) if (e.hp > 0 && e.qn && e.qn.length) { const k = Math.min(1, Math.hypot(e.x - P.x, e.y - P.y) / CO.quR); pfxLine('cothread', wx(e.x), wy(e.y - e.r), wx(P.x), wy(P.y - 34), 1, 0.25 + 0.65 * k * k, wallT); }   // v11.23 멀어질수록 진해지는 핏실 = 뽑힐 거리
+      if (S.q) for (const e of S.q) if (e.hp > 0 && e.qn) for (const a of e.qn) { const x = wx(e.x), y = wy(e.y - e.r), r = Math.min(e.r * 0.55, 60); if (pfxAt('coquill', x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8, 1, 1, wallT + a, undefined, a)) continue; ctx.save(); ctx.translate(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * 0.8)); ctx.rotate(a); ctx.fillStyle = '#d9bc90'; ctx.fillRect(0, -1, 20, 3); ctx.fillStyle = '#ff4a5e'; ctx.fillRect(15, -4, 9, 9); ctx.fillStyle = '#ffd0d8'; ctx.fillRect(18, -1, 6, 3); ctx.restore(); } } },
   boomer: { name: '돌아오는 화살', ic: 'back', rgb: '150,60,200', brief: '화살이 돌아오며 또 꿰뚫는다', desc: '기본 화살이 끝까지 날아갔다가 나에게 돌아온다<br>갈 때 맞은 적은 돌아올 때 1.5배로 아프다',
-    turn(s) { if (s.back || !s.skel || !s.arrow || s.sk || s.auto || s.ric) return; s.back = true; s.first = s.hit; s.hit = new Set(); s.life = 2.4; s.pierce = 999; s.sz = (s.sz || 1) * (1 + 0.15 * (P.up.heavyCurse | 0)); s.ox = undefined; this.fly(s); },
+    turn(s) { if (s.back || !s.skel || !s.arrow || s.sk || s.auto || s.ric) return; s.back = true; s.first = s.hit; s.hit = new Set(); s.life = 2.4; s.pierce = 999; s.sz = (s.sz || 1) * (1 + 0.15 * (P.up.heavyCurse | 0)); s.ox = undefined; if (!(P.cs.tn > gt)) { P.cs.tn = gt + 0.05; pfx('coturn', s.x, s.y, 1); } this.fly(s); },
     fly(s) { const dx = P.x - s.x, dy = P.y - 34 - s.y, d = Math.hypot(dx, dy) || 1; s.vx = dx / d * 900; s.vy = dy / d * 900;
-      if (d < 30) { s.life = 0; s.done = true; if (P.syn.curseBack && s.first && !(P.cs.cb > gt)) { P.cs.cb = gt + 0.35; if (!pfx('cocurse', P.x + P.face * 40, P.y - 20, 2.2)) addRing(P.x + P.face * 40, P.y - 20, 10, 130, 0.35, '150,60,200', 9);
+      if (d < 30) { s.life = 0; s.done = true; if (P.syn.curseBack && s.first && !(P.cs.cb > gt)) { P.cs.cb = gt + 0.35; if (!pfx('cocurse', P.x + P.face * 40, P.y - 20, 1)) addRing(P.x + P.face * 40, P.y - 20, 10, 130, 0.35, '150,60,200', 9);
         withSrc('curseBack', () => { for (const e of enemies) if (e.hp > 0) { const ex = e.x - P.x, ey = e.y - P.y, ed = Math.hypot(ex, ey) || 1; if (ed < 150 + e.r) hurtEnemy(e, P.dmg * 0.6 * (e.kind === 'boss' ? 0.4 : 1), ex / ed, ey / ed, 300); } }); } } },
+    top(wx, wy) { for (const s of shards) if (s.back && s.life > 0) pfxAt('coback', wx(s.x), wy(s.y), 1, 0.92, wallT + s.life, undefined, Math.atan2(s.vy, s.vx)); },
     gauge() { let n = 0; for (const s of shards) if (s.back) n++; return [n ? 1 : 0, '', n > 0]; } },
   limbs: { name: '심연의 다리', ic: 'tent', rgb: '190,110,255', brief: '땅에 문어 다리를 심는다', desc: '6초마다 근처에 다리가 솟아 20초 머문다 · 최대 3 (진화하면 5)<br>마력탄이 맞으면 가까운 다리가 함께 내려쳐 공격력의 150% · 둘레는 60%<br>같은 적에게 겹치면 100 · 50 · 25%로 준다<br>스킬 카드를 세 장 고를 때마다 최대 수 +1 (8까지)',
     step(dt, S) {
       S.L = S.L || []; S.t = (S.t === undefined ? 1 : S.t) - dt; const mx = limbMax();
       if (S.t <= 0) { S.t = CO.lbCd * Math.pow(0.85, P.up.sprout | 0); const t = nearestEnemy(420), a = rand() * 6.283, d = t ? 60 + rand() * 50 : 120 + rand() * 60, x = (t ? t.x : P.x) + Math.cos(a) * d, y = (t ? t.y : P.y) + Math.sin(a) * d * 0.7;
-        if (S.L.length >= mx) S.L.shift(); const ok = !arena || inPoly(x, y); S.L.push({ x: ok ? x : P.x, y: ok ? y : P.y + 10, t: 0, life: CO.lbLife + 4 * (P.up.deepRoot | 0), s: 9 }); addRing(x, y, 6, 52, 0.3, '190,110,255', 5); }
+        if (S.L.length >= mx) S.L.shift(); const ok = !arena || inPoly(x, y); S.L.push({ x: ok ? x : P.x, y: ok ? y : P.y + 10, t: 0, life: CO.lbLife + 4 * (P.up.deepRoot | 0), s: 9 }); const l = S.L[S.L.length - 1]; if (!pfx('colimbup', l.x, l.y, 1)) addRing(x, y, 6, 52, 0.3, '190,110,255', 5); }
       for (const l of S.L) { l.t += dt; l.s += dt; } S.L = S.L.filter(l => l.t < l.life);
       if (S.ink) { for (const z of S.ink) z.t -= dt; S.ink = S.ink.filter(z => z.t > 0); }
       if (S.q) { for (const q of S.q) { q.t -= dt; if (q.t <= 0) limbSlam(q, S); } S.q = S.q.filter(q => q.t > 0); }
     },
     shot(s, e, S) { if (!s.obolt || !S.L) return; const R = CO.lbReach * (1 + 0.18 * (P.up.deepRoot | 0)); let i = 0;
       for (const l of S.L) if (l.s > 0.55 && l.t > 0.35 && Math.hypot(l.x - e.x, l.y - e.y) < R + e.r) { l.s = 0; l.f = e.x < l.x ? -1 : 1; (S.q = S.q || []).push({ x: e.x, y: e.y, t: 0.16 + 0.05 * i++, l, e }); } },
-    cast(S) { if (!P.up.uproot || !S.L || !S.L.length) return; const n = S.L.length; S.L.forEach((l, i) => { const a = i / n * 6.283 + 0.4; l.x = P.x + Math.cos(a) * 120; l.y = P.y + Math.sin(a) * 84; l.s = 0; l.t = Math.min(l.t, 4); (S.q = S.q || []).push({ x: l.x, y: l.y, t: 0.3, l, k: 0.3 + 0.3 * (P.up.uproot | 0) });
+    cast(S) { if (!P.up.uproot || !S.L || !S.L.length) return; const n = S.L.length; S.L.forEach((l, i) => { const a = i / n * 6.283 + 0.4; l.x = P.x + Math.cos(a) * 120; l.y = P.y + Math.sin(a) * 84; l.s = 0; l.t = Math.min(l.t, 4); pfx('colimbup', l.x, l.y, 1); (S.q = S.q || []).push({ x: l.x, y: l.y, t: 0.3, l, k: 0.3 + 0.3 * (P.up.uproot | 0) });
       if (P.syn.blackSea) coreInk(S, l.x, l.y, 120, 6); }); floatNum(P.x, P.y - 100, '뿌리 옮기기!', '#d8b0ff'); },
     dmg(S) { if (!S.ink) return 1; for (const z of S.ink) if (Math.hypot((P.x - z.x), (P.y - z.y) * 1.4) < z.r) return 1.25; return 1; },
     gauge(S) { const n = S.L ? S.L.length : 0, m = limbMax(); return [1 - clamp((S.t || 0) / (CO.lbCd * Math.pow(0.85, P.up.sprout | 0)), 0, 1), `${n}/${m}`, n >= m]; },
-    floor(wx, wy, S) { if (S.ink) for (const z of S.ink) if (!pfxAt('coink', wx(z.x), wy(z.y), z.r / 46, Math.min(1, z.t * 1.5) * 0.6, wallT + Math.abs(z.x) % 7)) { ctx.fillStyle = `rgba(10,4,20,${0.6 * Math.min(1, z.t)})`; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), z.r, z.r * 0.7, 0, 0, 6.283); ctx.fill(); } },
+    floor(wx, wy, S) { if (S.ink) for (const z of S.ink) if (!pfxAt('coink', wx(z.x), wy(z.y), z.r / 80, Math.min(1, z.t * 1.5) * 0.9, wallT + Math.abs(z.x) % 7)) { ctx.fillStyle = `rgba(10,4,20,${0.6 * Math.min(1, z.t)})`; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), z.r, z.r * 0.7, 0, 0, 6.283); ctx.fill(); } },
     ents(list, S) { if (S.L) for (const l of S.L) list.push({ y: l.y, co: (wx, wy) => drawLimb(l, wx(l.x), wy(l.y)) }); } },
   frost: { name: '서리와 불씨', ic: 'snow', rgb: '120,200,255', brief: '얼려 두고 불씨로 터뜨린다', desc: '서리탄: 맞히면 서리 +1 · 최대 5 · 8초 · 한 번 튕긴다<br>불씨탄: 서리를 모두 터뜨린다<br>서리 하나마다 최대 체력의 0.35% + 공격력의 60%<br>둘레의 다른 적은 공격력의 90%',
     shot(s, e, S) {
       if (!s.gun) return; if (e.cryoT < gt) e.cryoN = 0; const mx = CO.frMax + 2 * (P.up.gBarrel | 0);
-      if (s.gun === 'R' && e.hp > 0) { e.cryoN = Math.min(mx, (e.cryoN | 0) + 1); e.cryoT = gt + CO.frLife; if (!(e.cryoFt > gt)) { e.cryoFt = gt + 0.3; floatNum(e.x, e.y - e.r - 24, '' + e.cryoN, '#bfefff', 'snow'); } }
+      if (s.gun === 'R' && e.hp > 0) { e.cryoN = Math.min(mx, (e.cryoN | 0) + 1); e.cryoT = gt + CO.frLife; if (!(e.cryoFt > gt)) { e.cryoFt = gt + 0.3; pfx('cofhit', e.x, e.y - e.r, 1); floatNum(e.x, e.y - e.r - 24, '' + e.cryoN, '#bfefff', 'snow'); } }
       else if (s.gun === 'F' && (e.cryoN | 0) > 0) {
         const n = e.cryoN, R = CO.frR + 8 * n, x = e.x, y = e.y - e.r; e.cryoN = 0; e.cryoT = 0;
-        if (!pfx('cofrost', x, y, R / 52)) { addRing(x, y, 8, R, 0.35, '200,230,255', 7); burst(x, y, 10 + 3 * n, ['#9fe0ff', '#ffffff', '#ff8a2a'], 240, 0.5); } sfx('boom', 'sk.cryo'); floatNum(x, y - 30, '서리 ×' + n, '#ffffff', 'snow'); shake = Math.max(shake, 3 + n * 0.5);
+        if (!pfx('cofrost', x, y, R / 118)) { addRing(x, y, 8, R, 0.35, '200,230,255', 7); burst(x, y, 10 + 3 * n, ['#9fe0ff', '#ffffff', '#ff8a2a'], 240, 0.5); } sfx('boom', 'sk.cryo'); floatNum(x, y - 30, '서리 ×' + n, '#ffffff', 'snow'); shake = Math.max(shake, 3 + n * 0.5);
         withSrc('co:frost', () => { if (e.hp > 0) hurtEnemy(e, Math.min(e.max * CO.frPct * n, P.dmg * PCT_CAP * n) + P.dmg * 0.6 * n, 0, 0, 0, 'pct'); for (const o of enemies) { if (o.hp <= 0) continue; const dx = o.x - e.x, dy = o.y - e.y, d = Math.hypot(dx, dy) || 1; if (o !== e && d < R + o.r) hurtEnemy(o, P.dmg * CO.frDm * n, dx / d, dy / d, 60); } });
       }
     },
     gauge() { let m = 0; for (const e of enemies) if (e.hp > 0 && e.cryoT > gt) m = Math.max(m, e.cryoN | 0); const mx = CO.frMax + 2 * (P.up.gBarrel | 0); return [m / mx, m ? `${m}/${mx}` : '', m >= mx]; },
-    top(wx, wy) { for (const e of enemies) if (e.hp > 0 && e.cryoT > gt && e.cryoN > 0) { const n = e.cryoN, r = Math.min(70, e.r + 6); for (let i = 0; i < n; i++) { const a = wallT * 1.6 + i / n * 6.283, x = Math.round(wx(e.x) + Math.cos(a) * r), y = Math.round(wy(e.y) - e.r + Math.sin(a) * r * 0.45); ctx.fillStyle = '#1a3a6a'; ctx.fillRect(x - 5, y - 5, 10, 10); ctx.fillStyle = '#8ad8ff'; ctx.fillRect(x - 3, y - 3, 6, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 3, y - 3, 3, 3); } } } },
+    top(wx, wy) { for (const e of enemies) if (e.hp > 0 && e.cryoT > gt && e.cryoN > 0) { const n = e.cryoN, r = Math.min(70, e.r + 6); for (let i = 0; i < n; i++) { const a = wallT * 1.6 + i / n * 6.283, x = Math.round(wx(e.x) + Math.cos(a) * r), y = Math.round(wy(e.y) - e.r + Math.sin(a) * r * 0.45); if (pfxAt('cocry', x, y, 1, 1, wallT + i * 0.23)) continue; ctx.fillStyle = '#1a3a6a'; ctx.fillRect(x - 5, y - 5, 10, 10); ctx.fillStyle = '#8ad8ff'; ctx.fillRect(x - 3, y - 3, 6, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 3, y - 3, 3, 3); } } } },
   fuse: { name: '이어진 도화선', ic: 'bomb', rgb: '255,140,50', brief: '걸은 길에 폭탄이 놓인다', desc: '걷는 동안 1초마다 작은 폭탄 하나 · 최대 12<br>네 번째 큰 폭탄을 던지면 뒤에서부터 차례로 터진다<br>하나마다 공격력의 55%',
     step(dt, S) {
       S.b = S.b || []; if (P.moving) { S.t = (S.t || 0) + dt; if (S.t >= 1) { S.t -= 1; if (S.b.length >= CO.fuN) S.b.shift(); S.b.push({ x: P.x, y: P.y, t: 0 }); } }
@@ -10716,37 +10721,40 @@ const CORES = {
       if (S.go) { S.gt -= dt; while (S.go && S.gt <= 0) { const b = S.b.shift(); if (!b) { S.go = false; break; } S.gt += 0.07; fuseBoom(b); } }
     },
     gauge(S) { const n = S.b ? S.b.length : 0; return [n / CO.fuN, n + '', n >= 6]; },
-    floor(wx, wy, S) { if (!S.b || !S.b.length) return; ctx.save(); ctx.strokeStyle = S.go ? 'rgba(255,190,80,0.95)' : 'rgba(255,150,60,0.4)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath(); S.b.forEach((b, i) => { if (i) ctx.lineTo(wx(b.x), wy(b.y)); else ctx.moveTo(wx(b.x), wy(b.y)); }); if (!S.go) ctx.lineTo(wx(P.x), wy(P.y)); ctx.stroke(); ctx.restore();
+    floor(wx, wy, S) { if (!S.b || !S.b.length) return; const B = S.b.concat(S.go ? [] : [{ x: P.x, y: P.y }]); if (IMG.pfxp) { for (let i = 1; i < B.length; i++) { const a = B[i - 1], b = B[i]; pfxLine('cofuse', wx(a.x), wy(a.y), wx(b.x), wy(b.y), 1, 1); if (S.go && i < 4) pfxLine('cofuseb', wx(a.x), wy(a.y), wx(b.x), wy(b.y), 1, 1); }
+        for (const b of S.b) pfxAt('cobomb', wx(b.x), wy(b.y) - (b.t < 0.2 ? (0.2 - b.t) * 60 : 0), 1, 1, wallT + b.x % 1); return; }
+      ctx.save(); ctx.strokeStyle = S.go ? 'rgba(255,190,80,0.95)' : 'rgba(255,150,60,0.4)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath(); S.b.forEach((b, i) => { if (i) ctx.lineTo(wx(b.x), wy(b.y)); else ctx.moveTo(wx(b.x), wy(b.y)); }); if (!S.go) ctx.lineTo(wx(P.x), wy(P.y)); ctx.stroke(); ctx.restore();
       for (const b of S.b) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(wx(b.x), wy(b.y) + 2, 14, 5, 0, 0, 6.283); ctx.fill(); drawIc('bomb', wx(b.x), wy(b.y) - 12 - (b.t < 0.2 ? (0.2 - b.t) * 60 : 0), 2); } } },
   brace: { name: '버티고 베기', ic: 'shield', rgb: '90,230,220', brief: '버티고 서면 크게 벤다', desc: '0.8초 서 있으면 다음 공격이 강베기 · 움직이면 사라진다<br>너비 1.6배 · 피해 1.8배<br>버티는 동안 맞으면 막아 낸 만큼 더 아프다',
     need() { return P.up.rooted ? 0.8 - 0.1 * (P.up.rooted | 0) : CO.brT; },
-    step(dt, S) { if (P.moving) { S.t = 0; S.store = 0; } else { const o = (S.t || 0) >= this.need(); S.t = (S.t || 0) + dt; if (!o && S.t >= this.need()) { addRing(P.x, P.y - 24, 60, 16, 0.25, '90,230,220', 6); sfx('', 'pc.crit'); } } },
+    step(dt, S) { if (P.moving) { S.t = 0; S.store = 0; } else { const o = (S.t || 0) >= this.need(); S.t = (S.t || 0) + dt; if (!o && S.t >= this.need()) { S.up = gt; if (!IMG.pfxp) addRing(P.x, P.y - 24, 60, 16, 0.25, '90,230,220', 6); sfx('', 'pc.crit'); } } },
     swing(hi, n, S) { S.now = (S.t || 0) >= this.need(); return S.now ? { R: CO.brR, dm: CO.brDm, add: Math.min(S.store || 0, P.dmg * 4) } : null; },
     swung(hi, n, hits, S) {
       if (!S.now) return; S.now = false; S.t = 0; S.store = 0; shake = Math.max(shake, 7); const R = P.rng * CO.brR;
-      if (!pfx('cobrace', P.x + P.ax * R * 0.5, P.y - 22 + P.ay * R * 0.5, R / 62, { ang: Math.atan2(P.ay, P.ax) })) addRing(P.x + P.ax * 40, P.y - 20 + P.ay * 40, 14, R, 0.25, '90,230,220', 9);
-      const m = P.up.cleave | 0; if (m) coreWave({ x: P.x + P.ax * 50, y: P.y + P.ay * 40, ux: P.ax, uy: P.ay, L: 260 + 60 * m, w: 46, dm: P.dmg * (0.4 + 0.2 * m), src: 'cleave', spr: 'cosplit', s: 2, sp: 700, ground: true, kb: 240 });
+      if (!pfx('cobrace', P.x + P.ax * 22, P.y - 22 + P.ay * 22, R / 138, { ang: Math.atan2(P.ay, P.ax) })) addRing(P.x + P.ax * 40, P.y - 20 + P.ay * 40, 14, R, 0.25, '90,230,220', 9);
+      const m = P.up.cleave | 0; if (m) coreWave({ x: P.x + P.ax * 50, y: P.y + P.ay * 40, ux: P.ax, uy: P.ay, L: 260 + 60 * m, w: 46, dm: P.dmg * (0.4 + 0.2 * m), src: 'cleave', spr: 'cosplit', s: 1, sp: 700, ground: true, kb: 240 });
     },
     hurt(raw, lost, S) { if (P.moving) return; S.store = (S.store || 0) + Math.max(0, raw - lost) * 3 + lost;
-      if (P.syn.tower && !(S.tw > gt)) { const t = nearestEnemy(P.rng * 2 + 60); if (t) { S.tw = gt + 3; S.t = 9; const dx = t.x - P.x, dy = t.y - t.r - (P.y - 18), d = Math.hypot(dx, dy) || 1; P.ax = dx / d; P.ay = dy / d; floatNum(P.x, P.y - 104, '강베기!', '#7ff0e6'); withSrc('basic', () => claw(0, 1)); } } },
+      if (P.syn.tower && !(S.tw > gt)) { const t = nearestEnemy(P.rng * 2 + 60); if (t) { S.tw = gt + 3; S.t = 9; const dx = t.x - P.x, dy = t.y - t.r - (P.y - 18), d = Math.hypot(dx, dy) || 1; P.ax = dx / d; P.ay = dy / d; floatNum(P.x, P.y - 104, '강베기!', '#7ff0e6'); S.up = gt; withSrc('basic', () => claw(0, 1)); } } },
     gauge(S) { const k = clamp((S.t || 0) / this.need(), 0, 1); return [k, '', k >= 1]; },
-    floor(wx, wy, S) { const k = clamp((S.t || 0) / this.need(), 0, 1); if (k > 0.1) { ctx.save(); ctx.strokeStyle = k >= 1 ? `rgba(150,255,245,${0.7 + 0.3 * Math.sin(wallT * 10)})` : 'rgba(90,230,220,0.5)'; ctx.lineWidth = k >= 1 ? 4 : 3; ctx.beginPath(); ctx.ellipse(wx(P.x), wy(P.y), 40, 15, 0, -1.571, -1.571 + 6.283 * k); ctx.stroke(); ctx.restore(); } } },
+    floor(wx, wy, S) { const k = clamp((S.t || 0) / this.need(), 0, 1), q = (gt - (S.up === undefined ? -9 : S.up)) / 0.55; if (q < 1) pfxP('coset', q, wx(P.x), wy(P.y) + 2, 1, 1); if (k > 0.05 && (k >= 1 ? pfxAt('coready', wx(P.x), wy(P.y) + 2, 1, 1) : pfxP('cocharge', k, wx(P.x), wy(P.y) + 2, 1, Math.min(1, k * 4)))) return; if (k > 0.1) { ctx.save(); ctx.strokeStyle = k >= 1 ? `rgba(150,255,245,${0.7 + 0.3 * Math.sin(wallT * 10)})` : 'rgba(90,230,220,0.5)'; ctx.lineWidth = k >= 1 ? 4 : 3; ctx.beginPath(); ctx.ellipse(wx(P.x), wy(P.y), 40, 15, 0, -1.571, -1.571 + 6.283 * k); ctx.stroke(); ctx.restore(); } } },
   flow: { name: '멈추지 않는 대검', ic: 'sword', rgb: '255,90,70', brief: '벨수록 빨라진다', desc: '적을 벨 때마다 다음 베기가 6% 빨라진다 · 최대 5단계<br>2초 동안 아무도 못 베면 처음으로 돌아간다',
     dur() { return CO.flT + 0.4 * (P.up.hotBlood | 0); },
     step(dt, S) { if (S.n > 0) { S.t -= dt; if (S.t <= 0) S.n = 0; } },
-    swung(hi, n, hits, S) { if (hits) { S.n = Math.min(CO.flMax, (S.n | 0) + 1); S.t = this.dur(); } },
+    swung(hi, n, hits, S) { if (hits) { const o = S.n | 0; S.n = Math.min(CO.flMax, o + 1); S.t = this.dur(); if (o < CO.flMax && S.n >= CO.flMax) pfx('coburst', P.x, P.y, 1, { fol: () => [P.x, P.y] }); } },
+    ents(list, S) { if (S.n > 0) list.push({ y: P.y - 1, co: (wx, wy) => pfxAt(S.n >= CO.flMax ? 'corage' : 'coheat', wx(P.x), wy(P.y) - 4, 1, S.n >= CO.flMax ? 0.95 : 0.25 + 0.16 * S.n) }); },
     aspd(S) { return 1 + CO.flK * (S.n | 0); },
     gauge(S) { return [S.n ? S.t / this.dur() : 0, `${S.n | 0}/${CO.flMax}`, (S.n | 0) >= CO.flMax]; } },
   pool: { name: '고이는 물', ic: 'wave', rgb: '90,190,255', brief: '벤 자리에 물이 고인다', desc: '벤 자리에 4초 동안 물이 고인다<br>물 위에서 베면 물결이 앞으로 뻗어 공격력의 120%',
     step(dt, S) { S.p = S.p || []; for (const z of S.p) z.t -= dt; S.p = S.p.filter(z => z.t > 0); S.in = S.p.some(z => Math.hypot(P.x - z.x, (P.y - z.y) * 1.4) < z.r + 8); },
     guard(d, S) { return S.in && P.up.clearWater ? d * (1 - 0.02 - 0.02 * P.up.clearWater) : d; },
     swung(hi, n, hits, S) {
-      if (S.in) coreWave({ x: P.x + P.ax * 40, y: P.y - 6 + P.ay * 30, ux: P.ax, uy: P.ay, L: 380, w: 50, dm: P.dmg * CO.poDm, src: 'co:pool', spr: 'cowater', s: 2, sp: 640, ground: true, kb: 160 });
+      if (S.in) coreWave({ x: P.x + P.ax * 40, y: P.y - 6 + P.ay * 30, ux: P.ax, uy: P.ay, L: 380, w: 50, dm: P.dmg * CO.poDm, src: 'co:pool', spr: 'cowater', s: 1, sp: 640, ground: true, kb: 160 });
       if (!hits) return; S.p = S.p || []; if (S.p.length >= CO.poMax) S.p.shift(); S.p.push({ x: P.x + P.ax * P.rng * 0.95, y: P.y + P.ay * P.rng * 0.75, r: CO.poR * (1 + 0.15 * (P.up.wideWater | 0)), t: CO.poT });
     },
-    smash(S) { if (!P.syn.river || !S.p) return; withSrc('river', () => { for (const z of S.p) { if (!pfx('cogush', z.x, z.y, z.r / 40)) addRing(z.x, z.y, 8, z.r + 30, 0.35, '90,190,255', 8); for (const e of enemies) if (e.hp > 0 && Math.hypot(e.x - z.x, e.y - z.y) < z.r + 24 + e.r) hurtEnemy(e, P.dmg * 0.6, 0, -1, 90); } }); },
+    smash(S) { if (!P.syn.river || !S.p) return; withSrc('river', () => { for (const z of S.p) { if (!pfx('cogush', z.x, z.y, z.r / 62)) addRing(z.x, z.y, 8, z.r + 30, 0.35, '90,190,255', 8); for (const e of enemies) if (e.hp > 0 && Math.hypot(e.x - z.x, e.y - z.y) < z.r + 24 + e.r) hurtEnemy(e, P.dmg * 0.6, 0, -1, 90); } }); },
     gauge(S) { return [S.p && S.p.length ? 1 : 0, S.p ? S.p.length + '' : '', !!S.in]; },
-    floor(wx, wy, S) { if (S.p) for (const z of S.p) if (!pfxAt('copool', wx(z.x), wy(z.y), z.r / 44, Math.min(1, z.t * 1.6) * 0.7, wallT + Math.abs(z.x) % 7)) { ctx.fillStyle = `rgba(70,170,255,${0.4 * Math.min(1, z.t)})`; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), z.r, z.r * 0.7, 0, 0, 6.283); ctx.fill(); } } },
+    floor(wx, wy, S) { if (S.p) for (const z of S.p) if (!pfxAt('copool', wx(z.x), wy(z.y), z.r / 62, Math.min(1, z.t * 1.6) * 0.9, wallT + Math.abs(z.x) % 7)) { ctx.fillStyle = `rgba(70,170,255,${0.4 * Math.min(1, z.t)})`; ctx.beginPath(); ctx.ellipse(wx(z.x), wy(z.y), z.r, z.r * 0.7, 0, 0, 6.283); ctx.fill(); } if (S.in) pfxAt('costep', wx(P.x), wy(P.y) + 3, 1, 1); } },
   // --- 아직 고르지 않은 길: 지금 하던 방식의 설명만 (갈고리 없음) ---
   slime: { plain: true, name: '독 자국', ic: 'skull', rgb: '125,255,90', brief: '지나간 자리에 독이 남는다' },
   magma: { plain: true, name: '용암탄', ic: 'fire', rgb: '255,120,40', brief: '맞은 자리에 용암이 고인다' },
@@ -10766,6 +10774,10 @@ const CORE_START = { wolf: ['claw', '발톱으로 할퀸다'], archer: ['arrow',
 const coreAt = (c, r, fin, form) => (form >= 2 && fin && CORE_MAP[`${c}:${r}:${fin}`]) || (form >= 1 && r && CORE_MAP[`${c}:${r}`]) || CORE_MAP[c] || null;
 const coreId = () => coreAt(P.char, P.route, P.fin, P.form);
 let coFx = [], coQ = [];
+function coBlood(x, y, to, life, bend) { coFx.push({ k: 'blood', x0: x, y0: y, to, t: 0, life, bend }); }   // 날아가는 핏덩이 (to = 매 프레임 도착점)
+const coBloodAt = (q, k) => { const [x1, y1] = q.to(), u = k * k * (3 - 2 * k), dx = x1 - q.x0, dy = y1 - q.y0, w = Math.sin(k * 3.1416) * (q.bend || 0) * 46, d = Math.hypot(dx, dy) || 1; return [q.x0 + dx * u - dy / d * w, q.y0 + dy * u + dx / d * w]; };
+function coSpr(k, x, y, s, a, f, t, p, ang) {   // 좌우를 뒤집을 수 있는 그림 (p = 진행도로 칸 고르기)
+  const L = PXL[k]; if (!L || !IMG[L.im]) return false; ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (f < 0) ctx.scale(-1, 1); const ok = p !== undefined ? pfxP(k, p, 0, 0, s, a, ang) : pfxAt(k, 0, 0, s, a, t, undefined, ang); ctx.restore(); return ok; }
 function coreSet() {   // 길이 정해지거나 바뀌면 새 패시브로 (상태는 처음부터)
   const id = coreId(); if (id === P.core) return; const first = P.core === undefined && P.form === 0;
   P.core = id; P.cs = {}; P.veil = 0; for (const e of enemies) { e.thief = false; e.wk = null; e.qn = null; }
@@ -10776,7 +10788,7 @@ function coreCall(k, a, b, c) { const C = CORES[P.core]; return C && C[k] ? (c !
 function coreStep(dt) {
   coreSet(); const C = CORES[P.core]; if (P.coreTip > 0) P.coreTip -= dt; if (P.thFast > 0) P.thFast -= dt;
   if (C && C.step && P.hp > 0) C.step(dt, P.cs);
-  for (const q of coFx) { q.t += dt; if (q.k === 'shade') { if (q.e.hp > 0) { q.x1 = q.e.x; q.y1 = q.e.y; } if (q.t >= q.life && !q.done) { q.done = true; if (!pfx('cobite', q.x1, q.y1 - 20, 1.7)) burst(q.x1, q.y1 - 20, 8, ['#6a4ad0', '#c8b0ff'], 200, 0.35); if (q.e.hp > 0) { const dx = q.x1 - q.x0, dy = q.y1 - q.y0, d = Math.hypot(dx, dy) || 1; withSrc('co:shades', () => hurtEnemy(q.e, q.dm, dx / d, dy / d, 120)); } } } }
+  for (const q of coFx) { q.t += dt; if (q.k === 'shade') { if (q.e.hp > 0) { q.x1 = q.e.x; q.y1 = q.e.y; } if (q.t >= q.life && !q.done) { q.done = true; if (!pfx('coshbite', q.x1, q.y1 - 22, 1)) burst(q.x1, q.y1 - 20, 8, ['#6a4ad0', '#c8b0ff'], 200, 0.35); pfx('coshfade', q.x1 + (q.x1 < q.x0 ? -14 : 14), q.y1, 1, { fl: q.x1 < q.x0 ? -1 : 1, a: 0.9 }); if (q.e.hp > 0) { const dx = q.x1 - q.x0, dy = q.y1 - q.y0, d = Math.hypot(dx, dy) || 1; withSrc('co:shades', () => hurtEnemy(q.e, q.dm, dx / d, dy / d, 120)); } } } }
   coFx = coFx.filter(q => q.t < q.life);
   for (const q of coQ) {
     const m = q.sp * dt; q.x += q.ux * m; q.y += q.uy * m; q.d += m; q.t += dt;
@@ -10792,12 +10804,15 @@ function coreFoe() {   // 나를 때린 적: 코앞의 적 → 가까운 마왕�
 }
 function coreFront() { let b = null, bd = 1e9; const cx = P.x + P.ax * P.rng * 0.6, cy = P.y + P.ay * P.rng * 0.6; for (const e of enemies) { if (e.hp <= 0 || e.invul) continue; const d = Math.hypot(e.x - cx, e.y - cy) - e.r - (pctTarget(e) ? 80 : 0); if (d < bd) { bd = d; b = e; } } return bd < 260 ? b : null; }
 const coreTrail = (S, i) => S.tr[Math.min(S.tr.length - 1, 5 + i * 5)] || [P.x, P.y, P.face];
-function coreShade(x, y, f, a, i) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(120,80,230,0.25)'; ctx.beginPath(); ctx.ellipse(x, y, 26, 9, 0, 0, 6.283); ctx.fill(); ctx.translate(Math.round(x), Math.round(y - 22 + Math.sin(wallT * 12 + i) * 2)); if (f < 0) ctx.scale(-1, 1); drawIc('shade', 0, 0, 3); ctx.restore(); }
+function coreShade(x, y, f, a, i, age) {   // 그림자 늑대: 솟아남 → 달리기 / 서 있기
+  if (age < 0.5 ? coSpr('coshrise', x, y, 1, 1, f, 0, age / 0.5) : coSpr(P.moving ? 'coshrun' : 'coshidle', x, y, 1, a, f, wallT + i * 0.17)) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(120,80,230,0.25)'; ctx.beginPath(); ctx.ellipse(x, y, 26, 9, 0, 0, 6.283); ctx.fill(); ctx.translate(Math.round(x), Math.round(y - 22 + Math.sin(wallT * 12 + i) * 2)); if (f < 0) ctx.scale(-1, 1); drawIc('shade', 0, 0, 3); ctx.restore(); }
 function thiefBack(S) {
   const q = S.th; S.th = null; q.e.thief = false; const b = P.hp; P.hp = Math.min(P.max, P.hp + q.amt); P.thFast = 3;
   if (P.up.overflow) P.veil = Math.min(P.max * CO.veil[Math.min(3, P.up.overflow)], (P.veil || 0) + q.amt * CO.veilK);
-  floatNum(P.x, P.y - 96, '+' + Math.max(1, Math.round(q.amt)), '#ff8a9a', 'drop', 1); sfx('item', 'sk.drain'); addRing(P.x, P.y - 24, 70, 12, 0.35, '255,50,80', 7);
-  for (let i = 0; i < 14; i++) { const t = 0.35 + rand() * 0.2, x = q.e.x + (rand() - 0.5) * 30, y = q.e.y - q.e.r + (rand() - 0.5) * 30; fx.push({ x, y, vx: (P.x - x) / t, vy: (P.y - 24 - y) / t, life: t, max: t, c: i % 3 ? '#ff2a44' : '#ffb0bc', s: 5 }); }
+  floatNum(P.x, P.y - 96, '+' + Math.max(1, Math.round(q.amt)), '#ff8a9a', 'drop', 1); sfx('item', 'sk.drain');
+  const e = q.e, x = e.x, y = e.y - e.r; for (let i = 0; i < 3; i++) coBlood(x, y, () => [P.x, P.y - 28], 0.34 + i * 0.07, i - 1);   // v11.23 핏덩이 셋이 휘어 돌아와 스며든다
+  if (!pfx('codrink', P.x, P.y - 28, 0.8, { dl: 0.16, fol: () => [P.x, P.y - 28] })) addRing(P.x, P.y - 24, 70, 12, 0.35, '255,50,80', 7);
 }
 function weakAng(e, sd) {   // 급소가 드러날 쪽: 지금 자리에서 조금 움직여야 하는 곳 · 보스방에서는 설 수 있는 곳만
   const b = Math.atan2(P.y - e.y, P.x - e.x), g = sd * (rand() < 0.5 ? -1 : 1);
@@ -10807,10 +10822,10 @@ function weakAng(e, sd) {   // 급소가 드러날 쪽: 지금 자리에서 조�
 const quMax = () => CO.quMax + 2 * (P.up.barbs | 0);
 const limbMax = () => Math.min(CO.lbCap, (P.form >= 1 ? 5 : 3) + Math.floor((P.oCards | 0) / 3));
 function limbSlam(q, S) {
-  if (!pfx('coslam', q.x, q.y, 2)) addRing(q.x, q.y, 8, CO.lbR, 0.3, '190,110,255', 6); shake = Math.max(shake, 3); sfx('', 'pc.ink');
+  if (!pfx('coslam', q.x, q.y, 1)) addRing(q.x, q.y, 8, CO.lbR, 0.3, '190,110,255', 6); shake = Math.max(shake, 3); sfx('', 'pc.ink');
   withSrc('co:limbs', () => { for (const e of enemies) { if (e.hp <= 0) continue; const dx = e.x - q.x, dy = e.y - q.y, d = Math.hypot(dx, dy) || 1; if (d > CO.lbR + e.r) continue;
     if (!(e.lbT > gt)) e.lbN = 0; e.lbT = gt + 0.55; const m = CO.lbMul[Math.min(2, e.lbN++)]; hurtEnemy(e, P.dmg * (q.k || CO.lbDm) * m * (!q.e || q.e === e || pctTarget(e) ? 1 : 0.4), dx / d, dy / d, 90);
-    if (P.syn.allSlam && e.hp > 0) { if (!(e.lsT > gt)) { e.lsN = 0; e.lsT = gt + 1; } if (++e.lsN >= 4 && !(e.lsC > gt)) { e.lsC = gt + 2; e.lsN = 0; if (!pfx('coslam', e.x, e.y, 3.6)) addRing(e.x, e.y, 14, 170, 0.45, '230,170,255', 12); shake = Math.max(shake, 9); sfx('boom'); withSrc('allSlam', () => { for (const o of enemies) if (o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 150 + o.r) hurtEnemy(o, P.dmg * 2.2, 0, 0, 0); }); } } } });
+    if (P.syn.allSlam && e.hp > 0) { if (!(e.lsT > gt)) { e.lsN = 0; e.lsT = gt + 1; } if (++e.lsN >= 4 && !(e.lsC > gt)) { e.lsC = gt + 2; e.lsN = 0; if (!pfx('coslamb', e.x, e.y, 1)) addRing(e.x, e.y, 14, 170, 0.45, '230,170,255', 12); shake = Math.max(shake, 9); sfx('boom'); withSrc('allSlam', () => { for (const o of enemies) if (o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 150 + o.r) hurtEnemy(o, P.dmg * 2.2, 0, 0, 0); }); } } } });
   if (P.up.inkPool) coreInk(S, q.x, q.y, 70 + 8 * P.up.inkPool, 2 + P.up.inkPool);
 }
 function coreInk(S, x, y, r, t) { S.ink = S.ink || []; if (S.ink.length >= 12) S.ink.shift(); S.ink.push({ x, y, r, t }); }
@@ -10828,14 +10843,14 @@ function tipStrike(e, base, ux, uy) {   // 창날이 맞을 때마다: 몇 번�
   let add = 0, big = false;
   if (P.up.edge) { P.tipN = (P.tipN | 0) + 1; if (P.tipN >= 5) { P.tipN = 0; big = true; add += Math.min(e.max * [0, 0.01, 0.013, 0.016][Math.min(3, P.up.edge)], P.dmg * 15); floatNum(e.x, e.y - e.r * 2 - 24, '날 끝!', '#e0c8ff'); } }
   if (P.yankT > gt) { P.yankT = 0; big = true; add += base * [0, 1, 1.3, 1.6][Math.min(3, P.up.yank | 0)]; }
-  if (!big) return; if (!pfx('cotip', e.x, e.y - e.r, 2.2, { ang: Math.atan2(uy, ux) })) burst(e.x, e.y - e.r, 12, ['#e0c8ff', '#ffffff'], 260, 0.35);
+  if (!big) return; if (!pfx('cotip', e.x, e.y - e.r, 1, { ang: Math.atan2(uy, ux) })) burst(e.x, e.y - e.r, 12, ['#e0c8ff', '#ffffff'], 260, 0.35);
   withSrc('tipCut', () => hurtEnemy(e, add, ux, uy, 60)); if (P.syn.gallows) (P.gal = P.gal || []).push({ e, t: 0.12, n: 2, dm: base * 0.6 + add * 0.25, a: Math.atan2(uy, ux) });
 }
 function tipStep(dt) {
   if (P.up.yank && P.moving) { P.dirX = P.dirX === undefined ? P.lastX : P.dirX; P.dirY = P.dirY === undefined ? P.lastY : P.dirY;
-    if (P.lastX * P.dirX + P.lastY * P.dirY < -0.17 && !(P.yankCd > gt)) { P.yankCd = gt + 2; P.yankT = gt + 1; addRing(P.x, P.y - 24, 14, 60, 0.22, '224,200,255', 5); P.dirX = P.lastX; P.dirY = P.lastY; }
+    if (P.lastX * P.dirX + P.lastY * P.dirY < -0.17 && !(P.yankCd > gt)) { P.yankCd = gt + 2; P.yankT = gt + 1; if (!pfx('coyank', P.x, P.y - 12, 1, { fol: () => [P.x, P.y - 12] })) addRing(P.x, P.y - 24, 14, 60, 0.22, '224,200,255', 5); P.dirX = P.lastX; P.dirY = P.lastY; }
     const k = Math.min(1, dt * 6); P.dirX += (P.lastX - P.dirX) * k; P.dirY += (P.lastY - P.dirY) * k; const l = Math.hypot(P.dirX, P.dirY) || 1; P.dirX /= l; P.dirY /= l; }
-  if (P.gal) { for (const q of P.gal) { q.t -= dt; if (q.t <= 0) { q.t = 0.12; q.n--; if (q.e.hp > 0) { q.a += 2.1; pfx('cotip', q.e.x, q.e.y - q.e.r, 1.9, { ang: q.a, a: 0.75 }); withSrc('gallows', () => hurtEnemy(q.e, q.dm, 0, 0, 0)); } } } P.gal = P.gal.filter(q => q.n > 0); if (!P.gal.length) P.gal = null; }
+  if (P.gal) { for (const q of P.gal) { q.t -= dt; if (q.t <= 0) { q.t = 0.12; q.n--; if (q.e.hp > 0) { q.a += 2.1; pfx('cogal', q.e.x, q.e.y - q.e.r, 1, { ang: q.a }); withSrc('gallows', () => hurtEnemy(q.e, q.dm, 0, 0, 0)); } } } P.gal = P.gal.filter(q => q.n > 0); if (!P.gal.length) P.gal = null; }
 }
 /* 화면 아래 패시브 칸: 아이콘 + 채워지는 막대 + 짧은 숫자 (스킬 버튼 왼쪽) */
 function drawCoreHud() {
@@ -10854,7 +10869,8 @@ function drawCoreFloor(wx, wy) { const C = CORES[P.core]; if (C && C.floor) C.fl
 function drawCoreTop(wx, wy) {
   const C = CORES[P.core]; if (C && C.top) C.top(wx, wy, P.cs);
   for (const q of coQ) if (!q.ground) drawCoreWave(q, wx, wy);
-  for (const q of coFx) if (q.k === 'shade' && q.t >= 0) { const k = clamp(q.t / q.life, 0, 1), x = q.x0 + (q.x1 - q.x0) * k, y = q.y0 + (q.y1 - q.y0) * k; coreShade(wx(x), wy(y) - Math.sin(k * 3.14) * 34, q.x1 < q.x0 ? -1 : 1, 1, 0); }
+  for (const q of coFx) if (q.k === 'shade' && q.t >= 0) { const k = clamp(q.t / q.life, 0, 1), x = q.x0 + (q.x1 - q.x0) * k, y = q.y0 + (q.y1 - q.y0) * k; const f = q.x1 < q.x0 ? -1 : 1, h = Math.sin(k * 3.14) * 34; if (!coSpr('coshleap', wx(x), wy(y) - h, 1, 1, f, q.t, undefined, clamp(Math.atan2(q.y1 - q.y0, Math.abs(q.x1 - q.x0) + 1), -0.9, 0.9))) coreShade(wx(x), wy(y) - h, f, 1, 0, 9); }
+    else if (q.k === 'blood' && q.t >= 0) { const k = clamp(q.t / q.life, 0, 1), [x, y] = coBloodAt(q, k), [x2, y2] = coBloodAt(q, Math.min(1, k + 0.04)); pfxAt('coblood', wx(x), wy(y), 1, 1, q.t, undefined, Math.atan2(y2 - y, x2 - x)); }
 }
 function drawCoreWave(q, wx, wy) {
   const a = Math.min(1, (q.L - q.d) / (q.L * 0.3)), ang = Math.atan2(q.uy, q.ux);
@@ -14009,17 +14025,18 @@ const PXLT = {"grfrost":{"im":"pfxt","w":101,"h":89,"ox":50,"oy":44,"fps":10,"fr
 Object.assign(PXL, PXLT);
 const PXLU = {"skbeam":{"im":"pfxu","w":16,"h":10,"ox":0,"oy":5,"fps":15,"fr":[[0,0],[17,0],[34,0],[51,0],[68,0],[85,0]]},"skwave":{"im":"pfxu","w":46,"h":70,"ox":44,"oy":35,"fps":20,"fr":[[102,0],[149,0],[196,0],[243,0],[290,0],[337,0]]},"skpillar":{"im":"pfxu","w":33,"h":114,"ox":16,"oy":108,"fps":18,"fr":[[384,0],[418,0],[452,0],[486,0],[520,0],[554,0],[588,0],[622,0],[656,0],[690,0],[724,0],[758,0],[792,0],[826,0],[860,0],[894,0],[928,0]]},"skspike":{"im":"pfxu","w":41,"h":65,"ox":20,"oy":60,"fps":18,"fr":[[962,0],[1004,0],[1046,0],[1088,0],[1130,0],[1172,0],[1214,0],[1256,0],[1298,0],[1340,0],[1382,0],[1424,0],[1466,0],[1508,0],[1550,0]]},"anjudge":{"im":"pfxu","w":16,"h":12,"ox":0,"oy":6,"fps":16,"fr":[[1592,0],[1609,0],[1626,0],[1643,0]]},"twarm":{"im":"pfxu","w":16,"h":15,"ox":0,"oy":7,"fps":1,"fr":[[1660,0]]},"twband":{"im":"pfxu","w":7,"h":19,"ox":3,"oy":9,"fps":1,"fr":[[1677,0]]},"twblade":{"im":"pfxu","w":16,"h":10,"ox":0,"oy":4,"fps":16,"fr":[[1685,0],[1702,0],[1719,0],[1736,0]]},"twbladed":{"im":"pfxu","w":16,"h":2,"ox":0,"oy":1,"fps":16,"fr":[[1753,0],[1770,0],[1787,0],[1804,0]]},"twpalm":{"im":"pfxu","w":147,"h":97,"ox":74,"oy":50,"fps":18,"fr":[[1821,0],[0,115],[148,115],[296,115],[444,115],[592,115],[740,115],[888,115],[1036,115],[1184,115]]},"twting":{"im":"pfxu","w":25,"h":29,"ox":12,"oy":14,"fps":20,"fr":[[1332,115],[1358,115],[1384,115],[1410,115],[1436,115],[1462,115],[1488,115]]},"twabsg":{"im":"pfxu","w":49,"h":52,"ox":25,"oy":25,"fps":20,"fr":[[1514,115],[1564,115],[1614,115],[1664,115],[1714,115],[1764,115],[1814,115],[1864,115],[1914,115]]},"twabsr":{"im":"pfxu","w":49,"h":52,"ox":25,"oy":25,"fps":20,"fr":[[1964,115],[0,213],[50,213],[100,213],[150,213],[200,213],[250,213],[300,213],[350,213]]},"twlink":{"im":"pfxu","w":16,"h":5,"ox":0,"oy":2,"fps":12,"fr":[[400,213],[417,213],[434,213],[451,213],[468,213],[485,213]]},"eylaser":{"im":"pfxu","w":16,"h":17,"ox":0,"oy":8,"fps":20,"fr":[[502,213],[519,213],[536,213],[553,213]]}};   // v11.08 마왕 기술 이펙트 4차 (pfxu · tools/pfx/hs/sk-*·an-judge·tw-*·ey-laser.js · specs_holy.json): 스켈레톤 결계선·참격파·영혼 불기둥·뼈 가시 · 타락천사 심판의 빛 · 쌍두천사 대리석 팔·금팔찌·칼날 빛·손바닥 강타·튕김·흡수·피눈물 실 · 마안 안광
 Object.assign(PXL, PXLU);
-const PXLP = {"comoon":{"im":"pfxp","w":55,"h":97,"ox":4,"oy":48,"fps":16,"fr":[[0,0],[56,0],[112,0],[168,0],[224,0]]},"coslash":{"im":"pfxp","w":55,"h":85,"ox":4,"oy":42,"fps":16,"fr":[[280,0],[336,0],[392,0],[448,0],[504,0]]},"cowater":{"im":"pfxp","w":55,"h":97,"ox":4,"oy":48,"fps":16,"fr":[[560,0],[616,0],[672,0],[728,0],[784,0]]},"cobite":{"im":"pfxp","w":67,"h":93,"ox":33,"oy":46,"fps":24,"fr":[[840,0],[908,0],[976,0],[1044,0],[1112,0],[1180,0],[1248,0],[1316,0],[1384,0]]},"coweak":{"im":"pfxp","w":32,"h":32,"ox":16,"oy":16,"fps":12,"fr":[[1452,0],[1485,0],[1518,0],[1551,0],[1584,0],[1617,0],[1650,0]]},"copop":{"im":"pfxp","w":127,"h":129,"ox":65,"oy":64,"fps":22,"fr":[[1683,0],[1811,0],[0,130],[128,130],[256,130],[384,130],[512,130],[640,130],[768,130],[896,130]]},"copull":{"im":"pfxp","w":123,"h":123,"ox":61,"oy":65,"fps":22,"fr":[[1024,130],[1148,130],[1272,130],[1396,130],[1520,130],[1644,130],[1768,130],[1892,130],[0,260],[124,260]]},"cocurse":{"im":"pfxp","w":123,"h":122,"ox":61,"oy":59,"fps":22,"fr":[[248,260],[372,260],[496,260],[620,260],[744,260],[868,260],[992,260],[1116,260],[1240,260],[1364,260]]},"coslam":{"im":"pfxp","w":108,"h":84,"ox":54,"oy":54,"fps":22,"fr":[[1488,260],[1597,260],[1706,260],[1815,260],[1924,260],[0,384],[109,384],[218,384],[327,384],[436,384]]},"coink":{"im":"pfxp","w":86,"h":56,"ox":41,"oy":27,"fps":8,"fr":[[545,384],[632,384],[719,384],[806,384],[893,384],[980,384],[1067,384]]},"copool":{"im":"pfxp","w":86,"h":56,"ox":41,"oy":27,"fps":8,"fr":[[1154,384],[1241,384],[1328,384],[1415,384],[1502,384],[1589,384],[1676,384]]},"cofrost":{"im":"pfxp","w":113,"h":113,"ox":56,"oy":56,"fps":22,"fr":[[1763,384],[1877,384],[0,498],[114,498],[228,498],[342,498],[456,498],[570,498],[684,498],[798,498],[912,498],[1026,498]]},"cobrace":{"im":"pfxp","w":75,"h":140,"ox":1,"oy":67,"fps":26,"fr":[[1140,498],[1216,498],[1292,498],[1368,498],[1444,498],[1520,498],[1596,498],[1672,498],[1748,498]]},"cosplit":{"im":"pfxp","w":74,"h":65,"ox":36,"oy":35,"fps":16,"fr":[[1824,498],[1899,498],[1974,498],[0,639],[75,639]]},"cogush":{"im":"pfxp","w":89,"h":109,"ox":44,"oy":86,"fps":20,"fr":[[150,639],[240,639],[330,639],[420,639],[510,639],[600,639],[690,639],[780,639],[870,639],[960,639],[1050,639]]},"cotip":{"im":"pfxp","w":97,"h":54,"ox":48,"oy":27,"fps":30,"fr":[[1140,639],[1238,639],[1336,639],[1434,639],[1532,639],[1630,639],[1728,639],[1826,639]]}};   // v11.21 핵심 패시브 이펙트
+const PXLP = {"cobrace":{"im":"pfxp","w":167,"h":306,"ox":33,"oy":144,"fps":24,"fr":[[0,0],[168,0],[336,0],[504,0],[672,0],[840,0],[1008,0],[1176,0],[1344,0]]},"cocurse":{"im":"pfxp","w":302,"h":291,"ox":143,"oy":145,"fps":20,"fr":[[1512,0],[1815,0],[2118,0],[2421,0],[2724,0],[3027,0],[3330,0],[3633,0],[0,307],[303,307]]},"cofrost":{"im":"pfxp","w":254,"h":279,"ox":129,"oy":148,"fps":20,"fr":[[606,307],[861,307],[1116,307],[1371,307],[1626,307],[1881,307],[2136,307],[2391,307],[2646,307],[2901,307]]},"copop":{"im":"pfxp","w":284,"h":275,"ox":140,"oy":146,"fps":22,"fr":[[3156,307],[3441,307],[3726,307],[0,599],[285,599],[570,599],[855,599],[1140,599],[1425,599]]},"copull":{"im":"pfxp","w":255,"h":263,"ox":132,"oy":123,"fps":22,"fr":[[1710,599],[1966,599],[2222,599],[2478,599],[2734,599],[2990,599],[3246,599],[3502,599],[3758,599]]},"coslamb":{"im":"pfxp","w":340,"h":252,"ox":159,"oy":169,"fps":18,"fr":[[0,875],[341,875],[682,875],[1023,875],[1364,875],[1705,875],[2046,875],[2387,875],[2728,875]]},"comoonup":{"im":"pfxp","w":323,"h":237,"ox":155,"oy":157,"fps":16,"fr":[[3069,875],[3393,875],[3717,875],[0,1128],[324,1128],[648,1128],[972,1128],[1296,1128],[1620,1128]]},"cohunt":{"im":"pfxp","w":219,"h":219,"ox":109,"oy":109,"fps":18,"fr":[[1944,1128],[2164,1128],[2384,1128],[2604,1128],[2824,1128],[3044,1128],[3264,1128],[3484,1128],[3704,1128],[0,1366]]},"coburst":{"im":"pfxp","w":235,"h":216,"ox":113,"oy":129,"fps":20,"fr":[[220,1366],[456,1366],[692,1366],[928,1366],[1164,1366],[1400,1366],[1636,1366],[1872,1366]]},"codrink":{"im":"pfxp","w":243,"h":203,"ox":121,"oy":101,"fps":20,"fr":[[2108,1366],[2352,1366],[2596,1366],[2840,1366],[3084,1366],[3328,1366],[3572,1366],[3816,1366],[0,1586],[244,1586],[488,1586]]},"cogush":{"im":"pfxp","w":183,"h":183,"ox":84,"oy":146,"fps":18,"fr":[[732,1586],[916,1586],[1100,1586],[1284,1586],[1468,1586],[1652,1586],[1836,1586],[2020,1586],[2204,1586]]},"comoon":{"im":"pfxp","w":100,"h":172,"ox":62,"oy":86,"fps":16,"fr":[[2388,1586],[2489,1586],[2590,1586],[2691,1586]]},"cowater":{"im":"pfxp","w":107,"h":172,"ox":66,"oy":86,"fps":16,"fr":[[2792,1586],[2900,1586],[3008,1586],[3116,1586]]},"cogal":{"im":"pfxp","w":185,"h":172,"ox":91,"oy":84,"fps":26,"fr":[[3224,1586],[3410,1586],[3596,1586],[3782,1586],[0,1790],[186,1790],[372,1790],[558,1790]]},"cobite":{"im":"pfxp","w":157,"h":170,"ox":72,"oy":85,"fps":24,"fr":[[744,1790],[902,1790],[1060,1790],[1218,1790],[1376,1790],[1534,1790],[1692,1790],[1850,1790],[2008,1790]]},"coslash":{"im":"pfxp","w":88,"h":160,"ox":53,"oy":79,"fps":16,"fr":[[2166,1790],[2255,1790],[2344,1790],[2433,1790]]},"corage":{"im":"pfxp","w":154,"h":151,"ox":75,"oy":119,"fps":12,"fr":[[2522,1790],[2677,1790],[2832,1790],[2987,1790],[3142,1790],[3297,1790],[3452,1790]]},"cobluff":{"im":"pfxp","w":170,"h":134,"ox":25,"oy":69,"fps":24,"fr":[[3607,1790],[3778,1790],[0,1963],[171,1963],[342,1963],[513,1963],[684,1963]]},"coraincirc":{"im":"pfxp","w":217,"h":130,"ox":108,"oy":65,"fps":8,"fr":[[855,1963],[1073,1963],[1291,1963],[1509,1963],[1727,1963],[1945,1963]]},"colimbup":{"im":"pfxp","w":154,"h":127,"ox":73,"oy":91,"fps":20,"fr":[[2163,1963],[2318,1963],[2473,1963],[2628,1963],[2783,1963],[2938,1963],[3093,1963],[3248,1963],[3403,1963]]},"coslam":{"im":"pfxp","w":182,"h":124,"ox":84,"oy":79,"fps":22,"fr":[[3558,1963],[3741,1963],[0,2098],[183,2098],[366,2098],[549,2098],[732,2098],[915,2098]]},"coset":{"im":"pfxp","w":196,"h":123,"ox":101,"oy":79,"fps":18,"fr":[[1098,2098],[1295,2098],[1492,2098],[1689,2098],[1886,2098],[2083,2098],[2280,2098],[2477,2098],[2674,2098]]},"coshbite":{"im":"pfxp","w":136,"h":114,"ox":69,"oy":68,"fps":24,"fr":[[2871,2098],[3008,2098],[3145,2098],[3282,2098],[3419,2098],[3556,2098],[3693,2098],[3830,2098],[0,2223]]},"coveil":{"im":"pfxp","w":119,"h":113,"ox":59,"oy":56,"fps":10,"fr":[[137,2223],[257,2223],[377,2223],[497,2223],[617,2223],[737,2223],[857,2223],[977,2223],[1097,2223],[1217,2223]]},"cotithe":{"im":"pfxp","w":109,"h":110,"ox":54,"oy":86,"fps":20,"fr":[[1337,2223],[1447,2223],[1557,2223],[1667,2223],[1777,2223],[1887,2223],[1997,2223],[2107,2223],[2217,2223]]},"cotip":{"im":"pfxp","w":195,"h":110,"ox":97,"oy":54,"fps":28,"fr":[[2327,2223],[2523,2223],[2719,2223],[2915,2223],[3111,2223],[3307,2223],[3503,2223]]},"cobmoon":{"im":"pfxp","w":111,"h":109,"ox":56,"oy":54,"fps":6,"fr":[[3699,2223],[3811,2223],[3923,2223],[0,2338],[112,2338],[224,2338],[336,2338]]},"corain":{"im":"pfxp","w":23,"h":109,"ox":11,"oy":101,"fps":16,"fr":[[448,2338],[472,2338],[496,2338]]},"coheat":{"im":"pfxp","w":113,"h":109,"ox":56,"oy":82,"fps":12,"fr":[[520,2338],[634,2338],[748,2338],[862,2338],[976,2338],[1090,2338],[1204,2338]]},"coink":{"im":"pfxp","w":168,"h":99,"ox":81,"oy":49,"fps":7,"fr":[[1318,2338],[1487,2338],[1656,2338],[1825,2338],[1994,2338],[2163,2338],[2332,2338]]},"coshrise":{"im":"pfxp","w":123,"h":98,"ox":64,"oy":80,"fps":18,"fr":[[2501,2338],[2625,2338],[2749,2338],[2873,2338],[2997,2338],[3121,2338],[3245,2338],[3369,2338],[3493,2338]]},"coready":{"im":"pfxp","w":135,"h":92,"ox":67,"oy":63,"fps":10,"fr":[[3617,2338],[3753,2338],[3889,2338],[0,2448],[136,2448],[272,2448],[408,2448],[544,2448]]},"coturn":{"im":"pfxp","w":89,"h":90,"ox":45,"oy":44,"fps":22,"fr":[[680,2448],[770,2448],[860,2448],[950,2448],[1040,2448],[1130,2448],[1220,2448]]},"cofhit":{"im":"pfxp","w":85,"h":90,"ox":37,"oy":38,"fps":22,"fr":[[1310,2448],[1396,2448],[1482,2448],[1568,2448],[1654,2448],[1740,2448]]},"coyank":{"im":"pfxp","w":180,"h":89,"ox":89,"oy":44,"fps":22,"fr":[[1826,2448],[2007,2448],[2188,2448],[2369,2448],[2550,2448],[2731,2448],[2912,2448],[3093,2448]]},"cosplit":{"im":"pfxp","w":149,"h":83,"ox":91,"oy":61,"fps":16,"fr":[[3274,2448],[3424,2448],[3574,2448],[3724,2448]]},"comark":{"im":"pfxp","w":121,"h":78,"ox":60,"oy":47,"fps":10,"fr":[[3874,2448],[0,2541],[122,2541],[244,2541],[366,2541],[488,2541],[610,2541],[732,2541]]},"copool":{"im":"pfxp","w":120,"h":75,"ox":57,"oy":36,"fps":8,"fr":[[854,2541],[975,2541],[1096,2541],[1217,2541],[1338,2541],[1459,2541],[1580,2541],[1701,2541]]},"coshleap":{"im":"pfxp","w":164,"h":62,"ox":108,"oy":59,"fps":16,"fr":[[1822,2541],[1987,2541],[2152,2541],[2317,2541]]},"codrop":{"im":"pfxp","w":45,"h":61,"ox":22,"oy":25,"fps":12,"fr":[[2482,2541],[2528,2541],[2574,2541],[2620,2541],[2666,2541],[2712,2541],[2758,2541]]},"coshrun":{"im":"pfxp","w":122,"h":60,"ox":66,"oy":55,"fps":16,"fr":[[2804,2541],[2927,2541],[3050,2541],[3173,2541],[3296,2541],[3419,2541],[3542,2541],[3665,2541]]},"coshidle":{"im":"pfxp","w":118,"h":60,"ox":64,"oy":56,"fps":6,"fr":[[3788,2541],[3907,2541],[0,2620],[119,2620],[238,2620],[357,2620]]},"coshfade":{"im":"pfxp","w":120,"h":58,"ox":64,"oy":54,"fps":16,"fr":[[476,2620],[597,2620],[718,2620],[839,2620],[960,2620],[1081,2620],[1202,2620]]},"cobomb":{"im":"pfxp","w":44,"h":55,"ox":15,"oy":49,"fps":12,"fr":[[1323,2620],[1368,2620],[1413,2620],[1458,2620],[1503,2620],[1548,2620]]},"cobeam":{"im":"pfxp","w":81,"h":54,"ox":0,"oy":26,"fps":12,"fr":[[1593,2620],[1675,2620],[1757,2620],[1839,2620],[1921,2620],[2003,2620],[2085,2620]]},"coweak":{"im":"pfxp","w":51,"h":51,"ox":25,"oy":25,"fps":12,"fr":[[2167,2620],[2219,2620],[2271,2620],[2323,2620],[2375,2620],[2427,2620],[2479,2620]]},"corainhit":{"im":"pfxp","w":89,"h":50,"ox":38,"oy":32,"fps":20,"fr":[[2531,2620],[2621,2620],[2711,2620],[2801,2620],[2891,2620],[2981,2620]]},"cocharge":{"im":"pfxp","w":115,"h":49,"ox":57,"oy":24,"fps":12,"fr":[[3071,2620],[3187,2620],[3303,2620],[3419,2620],[3535,2620],[3651,2620],[3767,2620],[3883,2620],[0,2681],[116,2681],[232,2681]]},"costep":{"im":"pfxp","w":90,"h":47,"ox":45,"oy":28,"fps":10,"fr":[[348,2681],[439,2681],[530,2681],[621,2681],[712,2681],[803,2681],[894,2681]]},"cocry":{"im":"pfxp","w":26,"h":30,"ox":12,"oy":14,"fps":10,"fr":[[985,2681],[1012,2681],[1039,2681],[1066,2681],[1093,2681],[1120,2681],[1147,2681]]},"cospear":{"im":"pfxp","w":48,"h":29,"ox":12,"oy":14,"fps":10,"fr":[[1174,2681],[1223,2681],[1272,2681]]},"coblood":{"im":"pfxp","w":90,"h":27,"ox":76,"oy":13,"fps":16,"fr":[[1321,2681],[1412,2681],[1503,2681],[1594,2681],[1685,2681],[1776,2681]]},"coback":{"im":"pfxp","w":124,"h":25,"ox":108,"oy":12,"fps":16,"fr":[[1867,2681],[1992,2681],[2117,2681],[2242,2681],[2367,2681],[2492,2681]]},"coquill":{"im":"pfxp","w":42,"h":19,"ox":6,"oy":6,"fps":10,"fr":[[2617,2681],[2660,2681],[2703,2681],[2746,2681],[2789,2681],[2832,2681]]},"cobolt":{"im":"pfxp","w":76,"h":17,"ox":39,"oy":8,"fps":10,"fr":[[2875,2681],[2952,2681],[3029,2681],[3106,2681]]},"cofuseb":{"im":"pfxp","w":32,"h":16,"ox":0,"oy":11,"fps":16,"fr":[[3183,2681],[3216,2681],[3249,2681],[3282,2681],[3315,2681],[3348,2681]]},"cochain":{"im":"pfxp","w":26,"h":13,"ox":0,"oy":6,"fps":10,"fr":[[3381,2681],[3408,2681],[3435,2681]]},"cofuse":{"im":"pfxp","w":32,"h":9,"ox":0,"oy":4,"fps":10,"fr":[[3462,2681],[3495,2681]]},"cothread":{"im":"pfxp","w":48,"h":8,"ox":0,"oy":3,"fps":12,"fr":[[3528,2681],[3577,2681],[3626,2681],[3675,2681],[3724,2681],[3773,2681]]}};
 Object.assign(PXL, PXLP);
+const pfxSm = (L, s, ang) => L.im === 'pfxp' && (!!ang || s % 1 !== 0);   // v11.23 화면 1배로 그린 시트(핵심 패시브)는 기울이거나 배율이 정수가 아닐 때만 부드럽게 (받은 도트와 같은 방식)
 function pfxAt(k, x, y, s, a, t, sy, ang) {   // v10.86 상태에 붙은 반복 이펙트를 그 자리에서 바로 그림 (pfx()는 한 번 터지는 큐) · pfxl은 어두운 테두리가 구워져 있음(tools/pfx/outline.py)
   const L = PXL[k], im = L && IMG[L.im || 'pfx']; if (!im) return false;
   const f = L.fr[Math.floor((t === undefined ? wallT : t) * L.fps) % L.fr.length];
-  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1); ctx.translate(Math.round(x), Math.round(y)); if (ang) ctx.rotate(ang); ctx.scale(s, sy || s);
+  ctx.save(); ctx.imageSmoothingEnabled = pfxSm(L, s, ang); ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1); ctx.translate(Math.round(x), Math.round(y)); if (ang) ctx.rotate(ang); ctx.scale(s, sy || s);
   ctx.drawImage(im, f[0], f[1], L.w, L.h, -L.ox, -L.oy, L.w, L.h); ctx.restore(); return true;
 }
 function pfxFr(k, i, x, y, s, ang, a) {   // v11.06 정해 둔 칸 하나 (쇠사슬 고리처럼 칸마다 모양이 다른 그림)
   const L = PXL[k], im = L && IMG[L.im || 'pfx']; if (!im) return false; const n = L.fr.length, f = L.fr[((i % n) + n) % n];
-  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1); ctx.translate(Math.round(x), Math.round(y)); if (ang) ctx.rotate(ang); ctx.scale(s, s);
+  ctx.save(); ctx.imageSmoothingEnabled = pfxSm(L, s, ang); ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1); ctx.translate(Math.round(x), Math.round(y)); if (ang) ctx.rotate(ang); ctx.scale(s, s);
   ctx.drawImage(im, f[0], f[1], L.w, L.h, -L.ox, -L.oy, L.w, L.h); ctx.restore(); return true;
 }
 function pfxArc(k, cx, cy, rx, ry, a0, a1, s, a, t) {   // v11.07 이어 붙이는 타일을 타원 호를 따라 (짧은 줄로 나눠 pfxLine)
@@ -14034,7 +14051,7 @@ function pfxLine(k, ax, ay, bx, by, s, a, t, i) {   // v11.06 이어 붙이는 �
   const len = Math.hypot(bx - ax, by - ay); if (len < 1) return true;
   const ext = 3 * s, n = Math.max(1, Math.round((len + ext * 2) / (L.w * s))), sx = (len + ext * 2) / (n * L.w), N = L.fr.length;
   const fi = i !== undefined ? i : Math.floor((t === undefined ? wallT : t) * L.fps), f = L.fr[((fi % N) + N) % N];
-  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1);
+  ctx.save(); ctx.imageSmoothingEnabled = L.im === 'pfxp'; ctx.globalAlpha = clamp(a === undefined ? 1 : a, 0, 1);
   ctx.translate(ax, ay); ctx.rotate(Math.atan2(by - ay, bx - ax)); ctx.scale(sx, s);
   for (let j = 0; j < n; j++) ctx.drawImage(im, f[0], f[1], L.w, L.h, -ext / sx + j * L.w - 0.3, -L.oy, L.w + 0.6, L.h);
   ctx.restore(); return true;
@@ -14055,7 +14072,7 @@ function drawPfx(wx, wy) {
   for (const q of pfxs) {
     if (q.t < 0) continue; const L = PXL[q.k], im = IMG[L.im || 'pfx']; if (!im) continue; const n = L.fr.length, i = q.life ? Math.floor(q.t * L.fps) % n : Math.min(n - 1, Math.floor(q.t * L.fps)), f = L.fr[i];
     const fade = q.life ? Math.max(0, Math.min(1, (q.life - q.t) / 0.3, q.t / 0.15)) : 1;
-    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = q.a * fade;
+    ctx.save(); ctx.imageSmoothingEnabled = pfxSm(L, q.s, q.ang); ctx.globalAlpha = q.a * fade;
     ctx.translate(Math.round(wx(q.x)), Math.round(wy(q.y))); if (q.ang) ctx.rotate(q.ang); ctx.scale(q.s * q.fl, q.s);
     ctx.drawImage(im, f[0], f[1], L.w, L.h, -L.ox, -L.oy, L.w, L.h);
     ctx.restore();
@@ -14961,6 +14978,7 @@ function render() {
       else { ctx.fillStyle = '#0a050f'; ctx.fillRect(-26, -2.2, 48, 4.4); }
     }
     else if (s.arrow && s.fxk) drawFxArrow(s);
+    else if (s.arrow && s.skel && !s.big && PXL.cobolt && IMG.pfxp) { const L = PXL.cobolt, f = L.fr[Math.floor(wallT * L.fps + s.x * 0.01) % L.fr.length], z = s.sz || 1; ctx.imageSmoothingEnabled = true; if (f) ctx.drawImage(IMG.pfxp, f[0], f[1], L.w, L.h, -L.ox * z, -L.oy * z, L.w * z, L.h * z); }   // v11.23 해골 궁수의 뼈촉 화살
     else if (s.arrow) {
       const z = s.sz || 1, th = theme();
       ctx.scale(z, z);
@@ -23698,6 +23716,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.23', '[이펙트] 핵심 패시브 이펙트를 전부 새로 그렸다 — 그림자 늑대(솟아남·달리기·덤벼듦·물어뜯기·흩어짐) · 피 도둑의 표식과 되돌아오는 피·피의 막 · 핏빛 달 · 왕의 공물 · 드러난 급소와 화살비 · 꽂힌 화살과 핏실 · 돌아오는 저주 화살 · 심연의 다리가 솟고 내려치는 자리 · 서리 결정과 불씨 폭발 · 허세 · 도화선 폭탄 · 버티고 베기 · 달아오르는 대검 · 고이는 물 · [그림] 사슬 악마의 사슬과 창날, 해골 궁수의 화살을 도트로 바꿨다'],
   ['v11.22', '[카드 정리] 단단한 피부를 지옥의 심장에(최대 체력 +16 · 받는 피해 -3%), 배움의 눈을 영혼 자석에(흡수 범위 +60% · 경험치 +10%) 합쳤다 · [★조합] 재료가 바뀌었다 — 화염 지옥(불길 오라 + 점화) · 철벽(수호의 방어막 + 지옥의 심장) · 흔들리지 않는 탑(뿌리내린 발 + 지옥의 심장) · 마력 흡수(깊은 뿌리 + 지옥의 심장) · 영혼 수확은 사라졌다'],
   ['v11.21', '[메인 화면] 캐릭터 카드를 이름 · 패시브 한 줄 · 체력 · 공격력 · 이속만 남기고 새로 꾸몄다 · 아래 아이콘은 진화 길마다의 패시브 · [핵심 패시브] 진화 길마다 싸우는 방법이 달라진다 — 늑대(피 도둑 사냥 · 그림자 늑대 · 나눠 무는 머리 · 핏빛 달 · 왕의 공물) · 궁수(드러난 급소 · 꽂고 뽑는 화살 · 돌아오는 화살) · 리자드(버티고 베기 · 멈추지 않는 대검 · 고이는 물) · 문어 마법사(땅에 심는 다리, 도는 구체 대신) · 악마 총잡이(서리탄과 불씨탄, 도탄과 서리 도탄 조합 대신) · 폭탄 달팽이(이어진 도화선) · [카드] 길 전용 카드와 ★조합을 새로 넣고 다른 길의 카드는 안 나오게 했다 · 사슬 악마 카드 [날 끝 감각] · [홱 당기기] · 조합 [처형의 고리] · [밸런스] 궁수 셋과 수호 · 물의 리자드가 마왕을 더 잘 잡는다 · 리자드의 체력 비례 피해는 넓은 베기로 바꿨다'],
   ['v11.20', '[글 줄이기] 스킬·스킬 카드·진화·성유물은 무엇을 하는지 한 줄로만 보여 준다 · 능력치와 수치는 카드를 누르거나 마우스를 올리면 나온다 · 전투 중 안내 글과 진화 조건, 일시정지 화면도 짧게'],

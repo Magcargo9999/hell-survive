@@ -1,0 +1,20 @@
+import { Cv, S, E, Rng, TAU, clamp, sm, fb, vn } from "./_hq.js";
+import { wolf, pose, LEAP } from "./_shadewolf.js";
+export const meta = { name: "HS shade wolf", desc: "그림자 늑대: run 달리기 · leap 덤벼듦 · rise 솟아남 · fade 흩어짐 · bite 물어뜯기", tags: ["hs"], size: [260, 200], origin: [130, 140], duration: 1, loop: false, fps: 16, bg: "ground", options: { m: "run", d: 0.5 } };
+const puddle = (cv, r, ph, k = 1) => { if (r < 3) return; cv.energy(-r - 4, -r * 0.4, r + 4, r * 0.4, E.violet, (x, y) => { const g = Math.atan2(y / 0.3, x), d = Math.hypot(x, y / 0.3) / (r * (0.86 + 0.24 * fb(Math.cos(g) * 1.4 + 5 + Math.cos(ph * TAU) * 0.4, Math.sin(g) * 1.4 + Math.sin(ph * TAU) * 0.4, 4))); const n = fb(x * 0.06, y * 0.2 - ph * 2, 6); return d > 1.05 ? 0 : 0.13 + Math.pow(clamp(d), 5) * (0.2 + n * 0.75) + (n > 0.62 ? 0.12 : 0); }, { soft: 1 }); };
+const smoke = (cv, seed, n, u, w, h) => { const G = new Rng(seed); for (let i = 0; i < n; i++) { const x = G.range(-w, w), v = G.range(0.4, 1) * h, s = G.range(0, 0.35), q = clamp((u - s) / 0.6), r = G.range(5, 11); if (q <= 0 || q >= 1) continue; const X = x * (1 + q * 0.25), Y = -v * Math.sin(q * 1.7), R = r * Math.sin(Math.PI * Math.pow(q, 0.6)); cv.energy(X - R - 2, Y - R - 2, X + R + 2, Y + R + 2, E.violet, (a, b) => { const d = Math.hypot(a - X, b - Y) / (R + 0.1), nn = fb(a * 0.11 + i, b * 0.11 + q * 2, i); return (1.05 - d) * 0.62 * (0.35 + nn) - q * 0.12; }); } };
+export function draw(p, t, o) {
+  const u = clamp(t / o.d), cv = new Cv(-125, -130, 125, 45), K = 1.45;
+  if (o.m === "run") wolf(cv, pose(u), K, u);
+  else if (o.m === "idle") { const b = Math.sin(u * TAU) * 0.7; wolf(cv, { ch: [11, -19 + b * 0.5], hp: [-11, -16 + b * 0.2], f: [[13, 0], [8.5, -0.4]], h: [[-13.5, 0], [-9, -0.4]], head: 0.02 + b * 0.05, tail: 3 + b * 2, jaw: 0.15 }, K, u); }
+  else if (o.m === "leap") { wolf(cv, LEAP(Math.sin(u * TAU)), K, u); const G = new Rng(3); for (let i = 0; i < 9; i++) { const y = G.range(-44, 2), L = G.range(16, 40), x = -20 - ((G.range(0, 60) + u * 60) % 60); cv.energy(x - L, y - 1, x, y + 1, E.violet, (a, b) => Math.abs(b - Math.round(y)) < 1 ? 0.75 * (a - x + L) / L : 0, { under: true }); } }
+  else if (o.m === "rise") { const q = clamp(u / 0.7), h = 40 * (1 - (1 - Math.pow(1 - q, 3))); puddle(cv, 52 * Math.sin(Math.PI * clamp(0.1 + u * 0.9)), u); if (q > 0.08) wolf(cv, Object.assign(LEAP(0), { f: [[20, -3], [15, 0]], h: [[-14, 0], [-10, 0]], jaw: q < 0.9 ? 0.8 : 0.2, head: -0.35 * (1 - q), ch: [11, -19], hp: [-11, -16] }), K, u, { y: h * K, cut: 1.5 - h, noSmoke: q < 0.8 }); smoke(cv, 4, 12, u, 46, 62); const G = new Rng(9); for (let i = 0; i < 26; i++) { const a = G.range(-50, 50), q2 = clamp((u - G.range(0, 0.3)) / 0.7); if (q2 > 0 && q2 < 1) cv.spark(a * (1 + q2 * 0.3), -Math.sin(q2 * 2) * G.range(30, 80), E.violet(0.9 - q2 * 0.5), q2 < 0.4 ? 1 : 0); } }
+  else if (o.m === "fade") wolf(cv, pose(0.05 + u * 0.3), K, u, { dis: u * 0.95 });
+  else {   // bite: 그림자 턱이 위아래에서 맞물린다
+    const g = u < 0.38 ? 40 * (1 - Math.pow(u / 0.38, 0.5)) + 1 : 1, dis = clamp((u - 0.55) / 0.45), G = new Rng(5);
+    if (u > 0.3) { const q = (u - 0.3) / 0.7; cv.slash(0, 0, 44 + q * 14, 24, -0.7, 1.7, E.violet, { dis: dis * 0.9 + 0.12, seed: 2, jag: 5 }); cv.slash(0, 0, 44 + q * 14, 24, 2.45, 4.85, E.violet, { dis: dis * 0.9 + 0.12, seed: 6, jag: 5 }); }
+    if (dis < 0.8) for (const s of [-1, 1]) for (let i = -4; i <= 4; i++) { const x = i * 9.4, L = (27 - Math.abs(i) * 2.6) * (i % 2 ? 0.8 : 1), y0 = s * (g + L - 3 + i * i * 0.4); if (dis > 0 && G.next() < dis * 1.1) continue; cv.spike(x, y0, s < 0 ? 1.571 : -1.571, L, 5.6, S.bone, { bend: -i * 0.9 }); cv.glow(x, y0, 9, E.violet, 0.9); }
+    if (u > 0.33) { const q = (u - 0.33) / 0.67; cv.rays(0, 0, 4 + q * 34, 30 + q * 48, 26, E.violet, { k: 1.1 - q * 0.6, seed: 4 }); if (q < 0.35) cv.flare(0, 0, 40 * (1 - q), 1.3, E.violet); for (let i = 0; i < 26; i++) { const a = G.range(0, TAU), d = Math.pow(q, 0.6) * G.range(24, 74); cv.spark(Math.cos(a) * d, Math.sin(a) * d, E.violet(1 - q * 0.6), q < 0.4 ? 1 : 0); } }
+  }
+  cv.flush(p, { out: "#05020c" });
+}

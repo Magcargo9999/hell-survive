@@ -1,16 +1,769 @@
-[{"im":"pfxp","name":"comoon","id":"hs/co-cres","fps":16,"margin":6},
-{"im":"pfxp","name":"coslash","id":"hs/co-cres","fps":16,"margin":6,"opts":{"thin":true,"k":"RED"}},
-{"im":"pfxp","name":"cowater","id":"hs/co-cres","fps":16,"margin":6,"opts":{"k":"SEA"}},
-{"im":"pfxp","name":"cobite","id":"hs/co-bite","fps":24,"margin":4},
-{"im":"pfxp","name":"coweak","id":"hs/co-weak","fps":12,"margin":2},
-{"im":"pfxp","name":"copop","id":"hs/co-pop","fps":22,"margin":4},
-{"im":"pfxp","name":"copull","id":"hs/co-pop","fps":22,"margin":4,"opts":{"k":"RED","n":8}},
-{"im":"pfxp","name":"cocurse","id":"hs/co-pop","fps":22,"margin":4,"opts":{"k":"VIO","n":10}},
-{"im":"pfxp","name":"coslam","id":"hs/co-slam","fps":22,"margin":4},
-{"im":"pfxp","name":"coink","id":"hs/co-pool","fps":8,"margin":2,"opts":{"k":"INK","b":4}},
-{"im":"pfxp","name":"copool","id":"hs/co-pool","fps":8,"margin":2,"opts":{"k":"SEA","b":5}},
-{"im":"pfxp","name":"cofrost","id":"hs/co-frost","fps":22,"margin":4},
-{"im":"pfxp","name":"cobrace","id":"hs/co-swing","fps":26,"margin":4},
-{"im":"pfxp","name":"cosplit","id":"hs/co-split","fps":16,"margin":4},
-{"im":"pfxp","name":"cogush","id":"hs/co-gush","fps":20,"margin":4},
-{"im":"pfxp","name":"cotip","id":"hs/co-tip","fps":30,"margin":4}]
+[
+{
+"im": "pfxp",
+"name": "coshrun",
+"id": "hs/co-shade",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.4376,
+"opts": {
+"m": "run",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "coshleap",
+"id": "hs/co-shade",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.1876,
+"opts": {
+"m": "leap",
+"d": 0.25
+}
+},
+{
+"im": "pfxp",
+"name": "coshrise",
+"id": "hs/co-shade",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5223,
+"opts": {
+"m": "rise",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "coshfade",
+"id": "hs/co-shade",
+"fps": 16,
+"margin": 2,
+"t0": 0.03125,
+"t1": 0.4688,
+"opts": {
+"m": "fade",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "coshbite",
+"id": "hs/co-shade",
+"fps": 24,
+"margin": 2,
+"t0": 0.020833333333333332,
+"t1": 0.3793,
+"opts": {
+"m": "bite",
+"d": 0.4
+}
+},
+{
+"im": "pfxp",
+"name": "comark",
+"id": "hs/co-blood",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.7001,
+"opts": {
+"m": "mark",
+"d": 0.8
+}
+},
+{
+"im": "pfxp",
+"name": "codrop",
+"id": "hs/co-blood",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.5168,
+"opts": {
+"m": "drop",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "coblood",
+"id": "hs/co-blood",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.3376,
+"opts": {
+"m": "orb",
+"d": 0.4
+}
+},
+{
+"im": "pfxp",
+"name": "codrink",
+"id": "hs/co-blood",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.5751,
+"opts": {
+"m": "drink",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "coveil",
+"id": "hs/co-blood",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.9001,
+"opts": {
+"m": "veil",
+"d": 1.0
+}
+},
+{
+"im": "pfxp",
+"name": "cobmoon",
+"id": "hs/co-blood",
+"fps": 6,
+"margin": 2,
+"t0": 0,
+"t1": 1.0334,
+"opts": {
+"m": "moon",
+"d": 1.2
+}
+},
+{
+"im": "pfxp",
+"name": "comoonup",
+"id": "hs/co-blood",
+"fps": 16,
+"margin": 2,
+"t0": 0.03125,
+"t1": 0.5688,
+"opts": {
+"m": "moonup",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "comoon",
+"id": "hs/co-blood",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.2376,
+"opts": {
+"m": "wave",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "coslash",
+"id": "hs/co-blood",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.2376,
+"opts": {
+"m": "offer",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "cotithe",
+"id": "hs/co-blood",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.4751,
+"opts": {
+"m": "tithe",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "cobite",
+"id": "hs/co-blood",
+"fps": 24,
+"margin": 2,
+"t0": 0.020833333333333332,
+"t1": 0.3993,
+"opts": {
+"m": "maw",
+"d": 0.42
+}
+},
+{
+"im": "pfxp",
+"name": "coweak",
+"id": "hs/co-bow",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.5168,
+"opts": {
+"m": "weak",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "cobeam",
+"id": "hs/co-bow",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.5168,
+"opts": {
+"m": "beam",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "copop",
+"id": "hs/co-bow",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.4374,
+"opts": {
+"m": "break",
+"d": 0.46
+}
+},
+{
+"im": "pfxp",
+"name": "corain",
+"id": "hs/co-bow",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.1376,
+"opts": {
+"m": "rain",
+"d": 0.2
+}
+},
+{
+"im": "pfxp",
+"name": "corainhit",
+"id": "hs/co-bow",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.3351,
+"opts": {
+"m": "rainhit",
+"d": 0.36
+}
+},
+{
+"im": "pfxp",
+"name": "coraincirc",
+"id": "hs/co-bow",
+"fps": 8,
+"margin": 2,
+"t0": 0,
+"t1": 0.6751,
+"opts": {
+"m": "circle",
+"d": 0.8
+}
+},
+{
+"im": "pfxp",
+"name": "cohunt",
+"id": "hs/co-bow",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5723,
+"opts": {
+"m": "hunt",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "coquill",
+"id": "hs/co-bow",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.5001,
+"opts": {
+"m": "quill",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "cothread",
+"id": "hs/co-bow",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.4168,
+"opts": {
+"m": "thread",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "copull",
+"id": "hs/co-bow",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.4374,
+"opts": {
+"m": "pull",
+"d": 0.46
+}
+},
+{
+"im": "pfxp",
+"name": "coback",
+"id": "hs/co-bow",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.3126,
+"opts": {
+"m": "back",
+"d": 0.375
+}
+},
+{
+"im": "pfxp",
+"name": "coturn",
+"id": "hs/co-bow",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.3374,
+"opts": {
+"m": "turn",
+"d": 0.36
+}
+},
+{
+"im": "pfxp",
+"name": "cocurse",
+"id": "hs/co-bow",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.5251,
+"opts": {
+"m": "curse",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "colimbup",
+"id": "hs/co-deep",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.4751,
+"opts": {
+"m": "up",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "coslam",
+"id": "hs/co-deep",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.3974,
+"opts": {
+"m": "slam",
+"d": 0.42
+}
+},
+{
+"im": "pfxp",
+"name": "coslamb",
+"id": "hs/co-deep",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5223,
+"opts": {
+"m": "big",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "coink",
+"id": "hs/co-deep",
+"fps": 7,
+"margin": 2,
+"t0": 0,
+"t1": 0.8572,
+"opts": {
+"m": "ink",
+"d": 1.0
+}
+},
+{
+"im": "pfxp",
+"name": "copool",
+"id": "hs/co-deep",
+"fps": 8,
+"margin": 2,
+"t0": 0,
+"t1": 0.8751,
+"opts": {
+"m": "pool",
+"d": 1.0
+}
+},
+{
+"im": "pfxp",
+"name": "cowater",
+"id": "hs/co-deep",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.2376,
+"opts": {
+"m": "wave",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "cogush",
+"id": "hs/co-deep",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5223,
+"opts": {
+"m": "gush",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "costep",
+"id": "hs/co-deep",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.6001,
+"opts": {
+"m": "step",
+"d": 0.7
+}
+},
+{
+"im": "pfxp",
+"name": "cocry",
+"id": "hs/co-gun",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.6001,
+"opts": {
+"m": "cry",
+"d": 0.7
+}
+},
+{
+"im": "pfxp",
+"name": "cofhit",
+"id": "hs/co-gun",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.3174,
+"opts": {
+"m": "hit",
+"d": 0.34
+}
+},
+{
+"im": "pfxp",
+"name": "cofrost",
+"id": "hs/co-gun",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.5251,
+"opts": {
+"m": "boom",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "cobluff",
+"id": "hs/co-gun",
+"fps": 24,
+"margin": 2,
+"t0": 0.020833333333333332,
+"t1": 0.2993,
+"opts": {
+"m": "bluff",
+"d": 0.32
+}
+},
+{
+"im": "pfxp",
+"name": "cobomb",
+"id": "hs/co-gun",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.4168,
+"opts": {
+"m": "bomb",
+"d": 0.5
+}
+},
+{
+"im": "pfxp",
+"name": "cofuse",
+"id": "hs/co-gun",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.1001,
+"opts": {
+"m": "rope",
+"d": 0.2
+}
+},
+{
+"im": "pfxp",
+"name": "cofuseb",
+"id": "hs/co-gun",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.3126,
+"opts": {
+"m": "lit",
+"d": 0.375
+}
+},
+{
+"im": "pfxp",
+"name": "cocharge",
+"id": "hs/co-liz",
+"fps": 12,
+"margin": 2,
+"t0": 0.041666666666666664,
+"t1": 0.9584,
+"opts": {
+"m": "charge",
+"d": 1.0
+}
+},
+{
+"im": "pfxp",
+"name": "coready",
+"id": "hs/co-liz",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.7001,
+"opts": {
+"m": "ready",
+"d": 0.8
+}
+},
+{
+"im": "pfxp",
+"name": "coset",
+"id": "hs/co-liz",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5223,
+"opts": {
+"m": "set",
+"d": 0.55
+}
+},
+{
+"im": "pfxp",
+"name": "cobrace",
+"id": "hs/co-liz",
+"fps": 24,
+"margin": 2,
+"t0": 0.020833333333333332,
+"t1": 0.3793,
+"opts": {
+"m": "cleave",
+"d": 0.4
+}
+},
+{
+"im": "pfxp",
+"name": "cosplit",
+"id": "hs/co-liz",
+"fps": 16,
+"margin": 2,
+"t0": 0,
+"t1": 0.2376,
+"opts": {
+"m": "split",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "coheat",
+"id": "hs/co-liz",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.5168,
+"opts": {
+"m": "heat",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "corage",
+"id": "hs/co-liz",
+"fps": 12,
+"margin": 2,
+"t0": 0,
+"t1": 0.5168,
+"opts": {
+"m": "rage",
+"d": 0.6
+}
+},
+{
+"im": "pfxp",
+"name": "coburst",
+"id": "hs/co-liz",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.4251,
+"opts": {
+"m": "burst",
+"d": 0.45
+}
+},
+{
+"im": "pfxp",
+"name": "coyank",
+"id": "hs/co-liz",
+"fps": 22,
+"margin": 2,
+"t0": 0.022727272727272728,
+"t1": 0.3974,
+"opts": {
+"m": "yank",
+"d": 0.42
+}
+},
+{
+"im": "pfxp",
+"name": "cogal",
+"id": "hs/co-liz",
+"fps": 26,
+"margin": 2,
+"t0": 0.019230769230769232,
+"t1": 0.3209,
+"opts": {
+"m": "gallows",
+"d": 0.34
+}
+},
+{
+"im": "pfxp",
+"name": "cotip",
+"id": "hs/co-liz",
+"fps": 28,
+"margin": 2,
+"t0": 0.017857142857142856,
+"t1": 0.2822,
+"opts": {
+"m": "tip",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "coshidle",
+"id": "hs/co-shade",
+"fps": 6,
+"margin": 2,
+"t0": 0,
+"t1": 0.8334,
+"opts": {
+"m": "idle",
+"d": 1.0
+}
+},
+{
+"im": "pfxp",
+"name": "cobolt",
+"id": "hs/co-bow",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.3001,
+"opts": {
+"m": "bolt",
+"d": 0.4
+}
+},
+{
+"im": "pfxp",
+"name": "cochain",
+"id": "hs/co-liz",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.2001,
+"opts": {
+"m": "chain",
+"d": 0.3
+}
+},
+{
+"im": "pfxp",
+"name": "cospear",
+"id": "hs/co-liz",
+"fps": 10,
+"margin": 2,
+"t0": 0,
+"t1": 0.2001,
+"opts": {
+"m": "spear",
+"d": 0.3
+}
+}
+]
