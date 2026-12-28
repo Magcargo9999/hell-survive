@@ -1,4 +1,4 @@
-"""v10.45 Lv.5 숙련: 5레벨 카드 20장 모두 5장째에 보상이 한 번만 적용되는지 · 문구 · 런타임 효과"""
+"""v10.45 Lv.5 숙련: 5레벨 카드 18장(v11.22) 모두 5장째에 보상이 한 번만 적용되는지 · 문구 · 런타임 효과"""
 import asyncio, json
 from playwright.async_api import async_playwright
 from h301 import newpage

@@ -1277,7 +1277,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.21';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.22';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -9242,7 +9242,7 @@ function startFw() {
   const S = SAVE.fw.snap; if (!S) return;
   curChar = S.char; audioInit(); reset(S.char);
   for (const k of SNAP_KEYS) if (S[k] !== undefined && k !== 'tier') P[k] = JSON.parse(JSON.stringify(S[k]));
-  if (P.char === 'octo') { P.orbsN = 0; P.oCards = P.oCards || 9; } if (P.syn.oReso) P.syn.oReso = false; if (P.syn.gCryo) P.syn.gCryo = false; coreSet();   // v11.21 옛 스펙 정리
+  if (P.char === 'octo') { P.orbsN = 0; P.oCards = P.oCards || 9; } if (P.syn.oReso) P.syn.oReso = false; if (P.syn.gCryo) P.syn.gCryo = false; for (const [a, b] of [['armor', 'heart'], ['exp', 'magnet']]) if (P.up[a]) { P.up[b] = Math.min(MAXLV, (P.up[b] | 0) + P.up[a]); delete P.up[a]; } delete P.up.harvest; coreSet();   // v11.21·v11.22 옛 스펙 정리
   if (P.orbD > 2) P.orbD = P.orbD >= 17 ? 0.95 : 0.55;   // v4.05 이전 스펙: 구슬 피해 고정값 → 배율
   let ft = S.tier || 0; while (ft > 0 && SAVE.shards < ft * 25) ft--;   // v5.00: 숨은 난이도도 참가비(단계×25)를 낸다 (없으면 단계를 낮춘다)
   P.tier = ft; P.fset = 'hell'; P.fee = ft * 25; if (P.fee) { SAVE.shards -= P.fee; saveSave(); }
@@ -10881,16 +10881,14 @@ const MASTER = {
   claw:   { txt: '효과 두 배', apply: p => { p.dmg *= 1.14; } },
   speed:  { txt: '효과 두 배', apply: p => { p.aspd += 0.12; } },
   move:   { txt: '효과 두 배', apply: p => { p.spd *= 1.075; } },
-  heart:  { txt: '효과 두 배 · 체력 전부 회복', apply: p => { p.max += 16; p.hp = p.max; } },
-  magnet: { txt: '효과 두 배', apply: p => { p.pickup *= 1.6; p.magPull = (p.magPull || 1) + 0.6; } },
+  heart:  { txt: '효과 두 배 · 체력 전부 회복', apply: p => { p.max += 16; p.hp = p.max; p.armor *= 0.97; } },
+  magnet: { txt: '효과 두 배', apply: p => { p.pickup *= 1.6; p.magPull = (p.magPull || 1) + 0.6; p.expMul += 0.1; } },
   range:  { txt: '효과 두 배', apply: p => { p.rng *= 1.12; } },
   orb:    { txt: '구슬 +1개 더 · 피해 +25%', apply: p => { p.orbsN++; } },
   shard:  { txt: '두 번 튕긴다', apply: () => {} },
   knock:  { txt: '효과 두 배', apply: p => { p.knock += 0.25; } },
   crit:   { txt: '효과 두 배', apply: p => { p.crit += 0.075; } },
   guard:  { txt: '막을 때 적을 밀쳐낸다', apply: () => {} },
-  armor:  { txt: '효과 두 배', apply: p => { p.armor *= 0.94; } },
-  exp:    { txt: '효과 두 배', apply: p => { p.expMul += 0.1; } },
   thunder: { txt: '낙뢰 피해 +20%', apply: () => {} },
   blade:  { txt: '칼날 크기 +25%', apply: () => {} },
   nova:   { txt: '충격파 피해 +20% · 둔화 2초', apply: () => {} },
@@ -10913,9 +10911,9 @@ const UPGRADES = [
     alt: { fish: ['빠른 물결', '공속 +12%'], gun: ['빠른 방아쇠', '사격 속도 +12%¦재장전 시간은 그대로다'], octo: ['고속 영창', '공속 +12%'], snail: ['빠른 분비', '공속 +12%'], archer: ['속사', '공속 +12%'], lizard: ['가벼운 휘두르기', '공속 +12%'], twins: ['빠른 손놀림', '사슬이 12% 빨리 돈다¦타격 간격 -11%'], ghost: ['빠른 손짓', '공속 +12%'], knight: ['빠른 칼놀림', '공속 +12%'] } },
   { id: 'move',   name: '질주',          txt: () => '이속 +7.5%',       apply: p => { p.spd *= 1.075; },
     alt: { octo: ['물결 걸음', '이속 +7.5%'], snail: ['미끄러운 점액', '이속 +7%'], archer: ['바람의 걸음', '이속 +7%'] } },
-  { id: 'heart',  name: '지옥의 심장',   txt: () => '최대 체력 +16',    apply: p => { p.max += 16; p.hp = Math.min(p.max, p.hp + 24); },
-    alt: { octo: ['두꺼운 먹물막', '최대 체력 +16'], snail: ['단단한 껍질', '최대 체력 +16'], archer: ['엘프의 끈기', '최대 체력 +16'] } },
-  { id: 'magnet', name: '영혼 자석',     txt: () => '구슬을 더 멀리서 끌어온다¦흡수 범위 +60% · 끌어당기는 속도 +60%',   apply: p => { p.pickup *= 1.6; p.magPull = (p.magPull || 1) + 0.6; }, alt: { octo: ['마력 끌림', '구슬을 더 멀리서 끌어온다¦흡수 범위 +60% · 끌어당기는 속도 +60%'] } },
+  { id: 'heart',  name: '지옥의 심장',   txt: () => '최대 체력 +16 · 받는 피해 -3%',    apply: p => { p.max += 16; p.hp = Math.min(p.max, p.hp + 24); p.armor *= 0.97; },   // v11.22 단단한 피부(-6%)를 합침
+    alt: { octo: ['두꺼운 먹물막', '최대 체력 +16 · 받는 피해 -3%'], snail: ['단단한 껍질', '최대 체력 +16 · 받는 피해 -3%'], archer: ['엘프의 끈기', '최대 체력 +16 · 받는 피해 -3%'] } },
+  { id: 'magnet', name: '영혼 자석',     txt: () => '흡수 범위 +60% · 경험치 +10%¦끌어당기는 속도 +60%',   apply: p => { p.pickup *= 1.6; p.magPull = (p.magPull || 1) + 0.6; p.expMul += 0.1; }, alt: { octo: ['마력 끌림', '흡수 범위 +60% · 경험치 +10%¦끌어당기는 속도 +60%'] } },   // v11.22 배움의 눈(경험치 +10%)을 합침
   { id: 'range',  name: '넓은 발톱',     txt: () => '범위 +12%',        apply: p => { p.rng *= 1.12; if (p.char === 'archer' && (p.up.range | 0) < 3) p.far += 0.3; },   // v8.86: 지옥엘프 궁수는 저격 시선과 합쳐져 먼 거리 피해도 오른다 (3장까지)
     alt: { fish: ['넓은 오라', '오라 크기 +12%'], gun: ['긴 총열', '사거리 +12%'], octo: ['먼 마법진', '마력탄 사거리 +12%'], lava: ['넓은 용암탄', '용암탄이 터지는 범위 +12%'], bomb: ['큰 화약', '폭탄 폭발 범위 +12%'], snail: ['넓은 독 침', '독 침이 터지는 범위 +12%'], archer: ['저격 시선', '사거리 +12% · 먼 적 피해 +30%¦260 넘게 떨어진 적 · 피해는 3장까지 오른다'], lizard: ['넓은 휘두르기', '범위 +12%'], twins: ['긴 사슬', '사슬 길이 +12%'], ghost: ['멀리 뿌리기', '사거리 +12%'], knight: ['긴 사브르', '참격 범위 +12%'] } },
   { id: 'orb', noChar: 'octo', name: '지옥불 구슬',   txt: () => '몸을 도는 불꽃 구슬 +1개¦공격력의 55%', apply: p => { p.orbsN++; } },   // v8.95 문어 마법사도 선택 가능
@@ -10924,8 +10922,6 @@ const UPGRADES = [
   { id: 'knock',  noChar: 'fish', name: '밀치기',        txt: () => '적을 더 멀리 밀친다¦넉백 +25%p (기본 70%)', apply: p => { p.knock += 0.25; }, alt: { octo: ['마력 충격', '적을 더 멀리 밀친다¦넉백 +25%p (기본 70%)'] } },
   { id: 'crit',   name: '급소 노리기',   txt: () => '치명타 +7.5%',     apply: p => { p.crit += 0.075; }, alt: { octo: ['약점 간파', '치명타 +7.5%'] } },
   { id: 'guard',  name: '수호의 방어막', txt: n => `한 번 막아 준다 · ${GD(n)}초마다`, apply: p => { if (!p.up.guard) p.guardT = 0; } },
-  { id: 'armor',  name: '단단한 피부',   txt: () => '받는 피해 -6%',    apply: p => { p.armor *= 0.94; }, alt: { octo: ['단단한 비늘', '받는 피해 -6%'] } },   // v6.22: -10% → -6%
-  { id: 'exp',    name: '배움의 눈',     txt: () => '경험치 +10%',      apply: p => { p.expMul += 0.1; }, alt: { octo: ['고서 해독', '경험치 +10%'] } },
   { id: 'thunder', name: '지옥 낙뢰',    txt: n => `낙뢰 ${TH(n).n}발 · ${TH(n).cd}초마다`,   apply: () => {} },
   { id: 'blade',  name: '회전 칼날',     txt: n => `칼날 ${BL(n).n}개 · ${BL(n).cd}초마다`,   apply: () => {} },
   { id: 'nova',   name: '충격파',        txt: n => `둘레를 밀쳐낸다 · ${NV(n).cd}초마다¦반경 ${NV(n).R}`,     apply: () => {} },
@@ -11035,13 +11031,12 @@ const SYNERGIES = [
   { id: 'shock',     name: '열충격',      txt: '얼면서 불타는 적이 터진다¦둘레에 공격력의 220%¦점화는 사라짐 · 적마다 3초에 한 번¦점화 중인 적은 빙결, 빙결 중인 적은 점화 확률 ×2', need: ['ignite', 'freeze'] },
   { id: 'blastwave', name: '화염 충격파', txt: '충격파에 맞은 적이 터진다¦0.5초 뒤 · 폭발 공격력 ×1.1 (불길 오라 안이면 ×1.5)¦마왕·미니 보스·유니크는 폭발마다 최대 체력의 0.5% 추가 (폭발 피해의 ×6까지)', need: ['nova', 'aura'] },   // v10.58
   { id: 'dnova',     name: '이중 충격파', txt: '충격파가 두 번 터진다¦더 멀리 밀쳐낸다',     need: ['nova', 'knock'] },
-  { id: 'inferno',   name: '화염 지옥',   txt: '오라가 넓고 뜨거워진다¦반경 +40% · 피해 +70%',       need: ['aura', 'armor'] },
+  { id: 'inferno',   name: '화염 지옥',   txt: '오라가 넓고 뜨거워진다¦반경 +40% · 피해 +70%',       need: ['aura', 'ignite'] },
   { id: 'deadeye',   name: '급소 사냥꾼', txt: '치명타 피해 ×2.3',                 need: ['crit', 'claw'], apply: p => { p.critD += 0.6; } },
-  { id: 'iron',      name: '철벽',        txt: '받는 피해 -10%¦맞은 뒤 무적 +0.3초', need: ['armor', 'heart'], apply: p => { p.armor *= 0.9; } },
-  { id: 'harvest',   name: '영혼 수확',   txt: '경험치 +30%¦흡수 범위 +30%',     need: ['exp', 'magnet'], apply: p => { p.expMul *= 1.3; p.pickup *= 1.3; } },
+  { id: 'iron',      name: '철벽',        txt: '받는 피해 -10%¦맞은 뒤 무적 +0.3초', need: ['guard', 'heart'], apply: p => { p.armor *= 0.9; } },
   // v5.17 문어 마법사 전용 조합
   { id: 'oBig',   name: '거대 마력탄', txt: '마력탄이 커진다¦크기 +35% · 피해 +25%',          need: ['range', 'claw'], only: 'octo' },
-  { id: 'oDrain', name: '마력 흡수',   txt: '마력탄을 맞히면 회복한다',  need: ['exp', 'heart'], only: 'octo' },
+  { id: 'oDrain', name: '마력 흡수',   txt: '마력탄을 맞히면 회복한다',  need: ['deepRoot', 'heart'], only: 'octo' },
   // v4.01 캐릭터 전용 조합 (각 캐릭터의 고유 방식을 바꾸는 것만)
   { id: 'spore',     name: '독가시 웅덩이', txt: '독가시가 독 자국을 남긴다', need: ['shard', 'spread'], only: 'snail',
     alt: { lava: ['용암 파편 웅덩이', '용암 파편이 흔적을 남긴다'] } },
@@ -11058,7 +11053,7 @@ const SYNERGIES = [
   { id: 'pendulum',  name: '충격 진자',   txt: '창날이 충격파를 일으킨다', need: ['heavy', 'knock'], only: 'twins' },
   { id: 'vortex',    name: '회오리 방벽', txt: '휘두르는 동안 덜 다친다¦받는 피해 -20%', need: ['whirl', 'move'], only: 'twins' },
   { id: 'quake',     name: '대지 진동',   txt: '내려찍기가 넓어진다¦범위 +30% · 맞은 적은 1.5초 느려진다', need: ['smash', 'knock'], only: 'lizard' },
-  { id: 'tower',     name: '흔들리지 않는 탑', txt: '버티다 맞으면 강베기가 바로 나간다¦3초에 한 번', need: ['rooted', 'armor'], only: 'lizard', core: 'brace', form: 2 },
+  { id: 'tower',     name: '흔들리지 않는 탑', txt: '버티다 맞으면 강베기가 바로 나간다¦3초에 한 번', need: ['rooted', 'heart'], only: 'lizard', core: 'brace', form: 2 },
   { id: 'blitz',     name: '피의 폭주',   txt: '5단계면 내려찍기가 두 번째마다 나온다', need: ['hotBlood', 'smash'], only: 'lizard', fin: 'rage', form: 2 },
   { id: 'river',     name: '밀려오는 강', txt: '땅을 내려찍으면 고인 물이 솟는다¦하나마다 공격력의 60%', need: ['wideWater', 'smash'], only: 'lizard', core: 'pool', form: 2 },
   { id: 'gallows',   name: '처형의 고리', txt: '강해진 창날이 두 번 더 벤다¦날 끝 감각 · 홱 당기기로 강해진 타격', need: ['edge', 'yank'], only: 'twins' },
@@ -23703,6 +23698,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.22', '[카드 정리] 단단한 피부를 지옥의 심장에(최대 체력 +16 · 받는 피해 -3%), 배움의 눈을 영혼 자석에(흡수 범위 +60% · 경험치 +10%) 합쳤다 · [★조합] 재료가 바뀌었다 — 화염 지옥(불길 오라 + 점화) · 철벽(수호의 방어막 + 지옥의 심장) · 흔들리지 않는 탑(뿌리내린 발 + 지옥의 심장) · 마력 흡수(깊은 뿌리 + 지옥의 심장) · 영혼 수확은 사라졌다'],
   ['v11.21', '[메인 화면] 캐릭터 카드를 이름 · 패시브 한 줄 · 체력 · 공격력 · 이속만 남기고 새로 꾸몄다 · 아래 아이콘은 진화 길마다의 패시브 · [핵심 패시브] 진화 길마다 싸우는 방법이 달라진다 — 늑대(피 도둑 사냥 · 그림자 늑대 · 나눠 무는 머리 · 핏빛 달 · 왕의 공물) · 궁수(드러난 급소 · 꽂고 뽑는 화살 · 돌아오는 화살) · 리자드(버티고 베기 · 멈추지 않는 대검 · 고이는 물) · 문어 마법사(땅에 심는 다리, 도는 구체 대신) · 악마 총잡이(서리탄과 불씨탄, 도탄과 서리 도탄 조합 대신) · 폭탄 달팽이(이어진 도화선) · [카드] 길 전용 카드와 ★조합을 새로 넣고 다른 길의 카드는 안 나오게 했다 · 사슬 악마 카드 [날 끝 감각] · [홱 당기기] · 조합 [처형의 고리] · [밸런스] 궁수 셋과 수호 · 물의 리자드가 마왕을 더 잘 잡는다 · 리자드의 체력 비례 피해는 넓은 베기로 바꿨다'],
   ['v11.20', '[글 줄이기] 스킬·스킬 카드·진화·성유물은 무엇을 하는지 한 줄로만 보여 준다 · 능력치와 수치는 카드를 누르거나 마우스를 올리면 나온다 · 전투 중 안내 글과 진화 조건, 일시정지 화면도 짧게'],
   ['v11.19', '[사슬 악마] 사슬 끝 창날 피해 +8% · 사슬 몸통 피해 -10%'],
