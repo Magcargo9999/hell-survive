@@ -1,3 +1,93 @@
-[{"im":"pfxf","name":"fwsurge","id":"hs/fw-surge","fps":20,"margin":4},
- {"im":"pfxf","name":"fwburst","id":"hs/fw-burst","fps":24,"margin":6},
- {"im":"pfxf","name":"fwbite","id":"hs/fw-bite","fps":25,"margin":4}]
+[
+{
+"im": "pfxf",
+"name": "fwsurge",
+"id": "hs/fw-px",
+"fps": 20,
+"margin": 2,
+"t0": 0,
+"t1": 0.3501,
+"opts": {
+"m": "surge",
+"d": 0.4
+}
+},
+{
+"im": "pfxf",
+"name": "fwbow",
+"id": "hs/fw-px",
+"fps": 20,
+"margin": 2,
+"t0": 0,
+"t1": 0.3501,
+"opts": {
+"m": "bow",
+"d": 0.4
+}
+},
+{
+"im": "pfxf",
+"name": "fwcrest",
+"id": "hs/fw-px",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.5723,
+"opts": {
+"m": "crest",
+"d": 0.6
+}
+},
+{
+"im": "pfxf",
+"name": "fwburst",
+"id": "hs/fw-px",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.5251,
+"opts": {
+"m": "burst",
+"d": 0.55
+}
+},
+{
+"im": "pfxf",
+"name": "fwcrash",
+"id": "hs/fw-px",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.7223,
+"opts": {
+"m": "crash",
+"d": 0.75
+}
+},
+{
+"im": "pfxf",
+"name": "fwshred",
+"id": "hs/fw-px",
+"fps": 18,
+"margin": 2,
+"t0": 0.027777777777777776,
+"t1": 0.4223,
+"opts": {
+"m": "shred",
+"d": 0.45
+}
+},
+{
+"im": "pfxf",
+"name": "fwbite",
+"id": "hs/fw-px",
+"fps": 20,
+"margin": 2,
+"t0": 0.025,
+"t1": 0.3751,
+"opts": {
+"m": "bite",
+"d": 0.4
+}
+}
+]
