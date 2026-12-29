@@ -61,3 +61,6 @@ cp tools/pfx/hs/*.js ~/ext/pixelfx/src/fx/hs/ && cp tools/pfx/{export.mjs,pack.p
 node export.mjs <저장소>/tools/pfx/specs_core.json /tmp/rawp && SORT=1 NOFADE=1 python3 pack.py <저장소>/src/assets/pfx /tmp/rawp pfxp 4096   # 1분쯤 · 시험 중엔 METHOD=2
 ```
 그리고 `pfxp.json`을 템플릿 `const PXLP =` 줄에 붙인다.
+
+## v11.26 플레이어 스킬 개편 시트
+`pfxq.webp`(폭 4096) · 사양 `specs_skill.json` · 표 `PXLQ`. 한 점 = 화면 2px(배율 2로만). 굽기 `bash tools/pfx/skill_bake.sh` — 표를 템플릿에 자동으로 넣는다.

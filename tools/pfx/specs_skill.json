@@ -1,0 +1,68 @@
+[
+ {
+  "im": "pfxq",
+  "name": "cbb",
+  "id": "hs/cb-b",
+  "fps": 20,
+  "margin": 4,
+  "t0": 0.099,
+  "t1": 0.56
+ },
+ {
+  "im": "pfxq",
+  "name": "vbb",
+  "id": "hs/vb-boom",
+  "fps": 20,
+  "margin": 4,
+  "t0": 0,
+  "t1": 0.66,
+  "opts": {
+   "part": "back"
+  }
+ },
+ {
+  "im": "pfxq",
+  "name": "vbf",
+  "id": "hs/vb-boom",
+  "fps": 20,
+  "margin": 4,
+  "t0": 0,
+  "t1": 0.66,
+  "opts": {
+   "part": "front"
+  }
+ },
+ {
+  "im": "pfxq",
+  "name": "vbp",
+  "id": "hs/vb-boom",
+  "fps": 20,
+  "margin": 4,
+  "t0": 0,
+  "t1": 0.45,
+  "opts": {
+   "part": "pop"
+  }
+ },
+ {
+  "im": "pfxq",
+  "name": "blpil",
+  "id": "hs/bl-pillar",
+  "fps": 12,
+  "margin": 20,
+  "t0": 0,
+  "t1": 1.6,
+  "opts": {
+   "palette": "PAL.blood"
+  }
+ },
+ {
+  "im": "pfxq",
+  "name": "howl2",
+  "id": "hs/howl2",
+  "fps": 15,
+  "margin": 10,
+  "t0": 0.13,
+  "t1": 1.0
+ }
+]
