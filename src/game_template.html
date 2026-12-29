@@ -1277,7 +1277,7 @@ const DEMO = false;   // v10.78 웹 데모 빌드 — `python3 src/build.py --de
 const DOTC = false;   // v10.76 도트 확인용 빌드 — `python3 src/build.py --dotcheck`가 true로 바꾼다 (마왕 목록 → 한 번 눌러 바로 마왕전 · 기본 캐릭터 · 체력 무한 · 그림은 본 게임과 같다 · 세이브 따로)
 const SAVE_KEY = DOTC ? 'hellSurvivorDotCheck1' : BRO ? 'hellSurvivorBossRush1' : MBL ? 'hellSurvivorMobile1' : 'hellSurvivorSave1';   // 본 게임 세이브 키는 절대 바꾸지 않는다 — 보스 러시 전용 빌드만 다른 키(본 게임 진행을 건드리지 않게)
 let bnHide = false; try { bnHide = localStorage.getItem('hsBnHide') === '1'; } catch (_) {}   // v10.12 보스전 안내 글씨 끄기 (H키, 이 설정만 따로 저장)
-const GAME_VER = 'v11.27';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
+const GAME_VER = 'v11.28';   // 설정 화면 버전 표시 — 새 버전마다 PATCH와 같이 올린다 (v10.67~v10.77 동안 안 올라가 있었다)
 const SAVE_DEF = () => ({
   shards: 0,
   perks: { hp: 0, spd: 0, dmg: 0, exp: 0, magnet: 0, banish: 0, revive: 0, regen: 0, shard: 0, critd: 0, choice: 0 },
@@ -23747,6 +23747,7 @@ function openAch() {
 }
 /* v8.71 간략 패치노트 (최근 버전만, 새 버전마다 맨 위에 한 줄 추가) */
 const PATCH = [
+  ['v11.28', '[그림] 새끼 늑대 도트의 색을 18개로 정리해 더 깔끔하게 보인다'],
   ['v11.27', '[그림] 새끼 늑대와 지하 43층 타락천사(1단계 · 흑화)를 디자인과 크기는 그대로 두고 진짜 도트로 바꿨다'],
   ['v11.26', '[이펙트] 스킬 넷을 가는 선과 빛으로 다시 그렸다 — 맹독 대폭파(솟는 독 왕관 · 실제 범위까지 퍼지는 고리) · 신성한 피의 비(기둥) · 삼두 연쇄 물기(마지막은 양쪽에서 무는 빛 늑대) · 지옥의 울부짖음(끝에 실제 범위 점선)'],
   ['v11.25', '[이펙트] 공허의 마해룡 포식자의 파도를 굵은 도트로 다시 그렸다 — 몸을 감싸고 펄럭이는 물띠 · 지나간 자리마다 말려 넘어가는 파도와 휘날리는 물자락 · 끝에서 사방으로 흩날리는 물줄기 · 이빨이 드러나는 물의 아가리'],
