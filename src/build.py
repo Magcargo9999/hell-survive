@@ -9,6 +9,7 @@ import re, base64, hashlib, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ASSETS = {
     '__ATLAS__': 'opt/atlas.webp',
+    '__WDOT__': 'wolf/wdot.webp',
     '__PUP__': 'opt/pup.webp',
     '__DARK__': 'final/dark.webp',
     '__TWIN__': 'final/twin.webp',
