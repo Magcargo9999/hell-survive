@@ -64,3 +64,6 @@ node export.mjs <저장소>/tools/pfx/specs_core.json /tmp/rawp && SORT=1 NOFADE
 
 ## v11.26 플레이어 스킬 개편 시트
 `pfxq.webp`(폭 4096) · 사양 `specs_skill.json` · 표 `PXLQ`. 한 점 = 화면 2px(배율 2로만). 굽기 `bash tools/pfx/skill_bake.sh` — 표를 템플릿에 자동으로 넣는다.
+
+## v11.29 검수에서 고른 새 그림
+`pfxr.webp`(플레이어 스킬 · `ln_spec.py` · 그림 `sk-ln.js`·`wv2.js`)와 `pfxx.webp`(마왕 · `boss_spec.py` · 그림 `bx-ln.js`). 굽기 `bash tools/pfx/ln_bake.sh`, `bash tools/pfx/ln_bake.sh boss2 pfxx PXLX`. 패시브는 `core_bake.sh`(파일이 `co-ln`이면 새 그림). 새로 그릴 땐 선이 아니라 속이 찬 덩어리와 빛으로 그린다.

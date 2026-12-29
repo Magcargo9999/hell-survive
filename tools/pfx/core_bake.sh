@@ -8,7 +8,9 @@ s=open('src/game_template.html').read(); import json
 t=json.load(open('src/assets/pfx/pfxp.json')); D=json.load(open('tools/pfx/core_list.json'))
 for k,v in D.items():
     if len(v)>5 and v[5]: t[k]['px']=v[5]
+    if v[0]=='co-ln': t[k]['nw']=1   # v11.29 검수에서 고른 새 그림
 j=json.dumps(t,separators=(',',':')); open('src/assets/pfx/pfxp.json','w').write(j)
 L=[l for l in s.split('\n') if l.startswith('const PXLP = ')]; assert len(L)==1
 s=s.replace(L[0],'const PXLP = '+j+';'); open('src/game_template.html','w').write(s); print('PXLP',len(j))
 P
+python3 tools/pfx/ln_outline.py src/assets/pfx/pfxp.json src/assets/pfx/pfxp.webp 1

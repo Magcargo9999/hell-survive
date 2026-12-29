@@ -1,0 +1,4 @@
+# 검수에서 고른 새 그림만 (v11.29)
+import json,os
+L=[('rgb', 'hs/sk-ln', 0.7, 20), ('rgf', 'hs/sk-ln', 0.55, 20), ('tdb', 'hs/sk-ln', 0.72, 20), ('tdf', 'hs/sk-ln', 0.72, 20), ('hlf', 'hs/sk-ln', 0.4, 20), ('hlo', 'hs/sk-ln', 0.35, 20), ('rsl', 'hs/sk-ln', 0.32, 24), ('rse', 'hs/sk-ln', 0.64, 20), ('rcy', 'hs/sk-ln', 0.5, 22), ('otw', 'hs/sk-ln', 0.9, 16), ('ots', 'hs/sk-ln', 0.34, 20), ('gcm', 'hs/sk-ln', 0.34, 20), ('lhf', 'hs/sk-ln', 0.75, 18), ('gsb', 'hs/sk-ln', 0.9, 16), ('dkm', 'hs/sk-ln', 0.3, 20), ('wps', 'hs/sk-ln', 0.42, 22), ('w2t', 'hs/wv2', 0.4, 20, 'trail'), ('w2f', 'hs/wv2', 0.4, 20, 'front'), ('w2c', 'hs/wv2', 0.61, 18, 'curl'), ('w2b', 'hs/wv2', 0.67, 18, 'burst'), ('wvm', 'hs/wv-line', 0.35, 20, 'bite')]
+json.dump([{"im":"pfxr","name":e[0],"id":e[1],"fps":e[3],"margin":1,"t0":0,"t1":round(e[2]-1/e[3]+.0005,4),"opts":{"part":e[4] if len(e)>4 else e[0]}} for e in L],open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'specs_ln.json'),'w'),indent=0)

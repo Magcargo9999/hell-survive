@@ -54,13 +54,13 @@
 {
 "im": "pfxp",
 "name": "coshbite",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 22,
-"margin": 2,
+"margin": 1,
 "t0": 0.022727272727272728,
 "t1": 0.3974,
 "opts": {
-"m": "bite",
+"m": "coshbite",
 "d": 0.42,
 "c": "violet"
 }
@@ -107,13 +107,13 @@
 {
 "im": "pfxp",
 "name": "codrink",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 18,
-"margin": 2,
+"margin": 1,
 "t0": 0.027777777777777776,
 "t1": 0.5723,
 "opts": {
-"m": "drink",
+"m": "codrink",
 "d": 0.6
 }
 },
@@ -200,13 +200,13 @@
 {
 "im": "pfxp",
 "name": "cobite",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 22,
-"margin": 2,
+"margin": 1,
 "t0": 0.022727272727272728,
 "t1": 0.3974,
 "opts": {
-"m": "bite",
+"m": "cobite",
 "d": 0.42
 }
 },
@@ -226,26 +226,26 @@
 {
 "im": "pfxp",
 "name": "cobeam",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 12,
-"margin": 2,
+"margin": 1,
 "t0": 0,
 "t1": 0.4168,
 "opts": {
-"m": "beam",
+"m": "cobeam",
 "d": 0.5
 }
 },
 {
 "im": "pfxp",
 "name": "copop",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 20,
-"margin": 2,
+"margin": 1,
 "t0": 0.025,
 "t1": 0.4351,
 "opts": {
-"m": "pop",
+"m": "copop",
 "d": 0.46
 }
 },
@@ -265,13 +265,13 @@
 {
 "im": "pfxp",
 "name": "corainhit",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 18,
-"margin": 2,
+"margin": 1,
 "t0": 0.027777777777777776,
 "t1": 0.3323,
 "opts": {
-"m": "rainhit",
+"m": "corainhit",
 "d": 0.36
 }
 },
@@ -291,13 +291,13 @@
 {
 "im": "pfxp",
 "name": "cohunt",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 17,
-"margin": 2,
+"margin": 1,
 "t0": 0.029411764705882353,
 "t1": 0.6207,
 "opts": {
-"m": "hunt",
+"m": "cohunt",
 "d": 0.65
 }
 },
@@ -330,91 +330,91 @@
 {
 "im": "pfxp",
 "name": "copull",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 20,
-"margin": 2,
+"margin": 1,
 "t0": 0.025,
 "t1": 0.4351,
 "opts": {
-"m": "pull",
+"m": "copull",
 "d": 0.46
 }
 },
 {
 "im": "pfxp",
 "name": "coback",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 14,
-"margin": 2,
+"margin": 1,
 "t0": 0,
 "t1": 0.3287,
 "opts": {
-"m": "back",
+"m": "coback",
 "d": 0.4
 }
 },
 {
 "im": "pfxp",
 "name": "coturn",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 22,
-"margin": 2,
+"margin": 1,
 "t0": 0.022727272727272728,
 "t1": 0.2974,
 "opts": {
-"m": "turn",
+"m": "coturn",
 "d": 0.32
 }
 },
 {
 "im": "pfxp",
 "name": "cocurse",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 16,
-"margin": 2,
+"margin": 1,
 "t0": 0.03125,
 "t1": 0.6189,
 "opts": {
-"m": "curse",
+"m": "cocurse",
 "d": 0.65
 }
 },
 {
 "im": "pfxp",
 "name": "colimbup",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 18,
-"margin": 2,
+"margin": 1,
 "t0": 0.027777777777777776,
 "t1": 0.4723,
 "opts": {
-"m": "up",
+"m": "colimbup",
 "d": 0.5
 }
 },
 {
 "im": "pfxp",
 "name": "coslam",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 20,
-"margin": 2,
+"margin": 1,
 "t0": 0.025,
 "t1": 0.4151,
 "opts": {
-"m": "slam",
+"m": "coslam",
 "d": 0.44
 }
 },
 {
 "im": "pfxp",
 "name": "coslamb",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 17,
-"margin": 2,
+"margin": 1,
 "t0": 0.029411764705882353,
 "t1": 0.5507,
 "opts": {
-"m": "big",
+"m": "coslamb",
 "d": 0.58
 }
 },
@@ -447,13 +447,13 @@
 {
 "im": "pfxp",
 "name": "cowater",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 16,
-"margin": 2,
+"margin": 1,
 "t0": 0,
 "t1": 0.2376,
 "opts": {
-"m": "wave",
+"m": "cowater",
 "d": 0.3,
 "c": "water"
 }
@@ -461,13 +461,13 @@
 {
 "im": "pfxp",
 "name": "cogush",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 17,
-"margin": 2,
+"margin": 1,
 "t0": 0.029411764705882353,
 "t1": 0.5207,
 "opts": {
-"m": "gush",
+"m": "cogush",
 "d": 0.55
 }
 },
@@ -500,39 +500,39 @@
 {
 "im": "pfxp",
 "name": "cofhit",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 22,
-"margin": 2,
+"margin": 1,
 "t0": 0.022727272727272728,
 "t1": 0.2974,
 "opts": {
-"m": "fhit",
+"m": "cofhit",
 "d": 0.32
 }
 },
 {
 "im": "pfxp",
 "name": "cofrost",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 18,
-"margin": 2,
+"margin": 1,
 "t0": 0.027777777777777776,
 "t1": 0.5723,
 "opts": {
-"m": "frost",
+"m": "cofrost",
 "d": 0.6
 }
 },
 {
 "im": "pfxp",
 "name": "cobluff",
-"id": "hs/co-px",
+"id": "hs/co-ln",
 "fps": 22,
-"margin": 2,
+"margin": 1,
 "t0": 0.022727272727272728,
 "t1": 0.2974,
 "opts": {
-"m": "bluff",
+"m": "cobluff",
 "d": 0.32
 }
 },
